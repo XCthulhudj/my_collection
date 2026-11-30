@@ -51,12 +51,16 @@ pip --version
 
 ```powershell
 # 国内 pip 镜像（一次性使用）
-pip install mujoco -i https://pypi.tuna.tsinghua.edu.cn/simple
+& $py -m pip install mujoco -i https://pypi.tuna.tsinghua.edu.cn/simple
 
-# 每个项目独立环境，别把包装进全局
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1     # 若被策略拦，先 Set-ExecutionPolicy -Scope Process Bypass
+# 推荐把环境放固定位置，所有项目共用一个，省得每处都装一遍
+python -m venv C:\Users\.venvs\ai_env
+C:\Users\.venvs\ai_env\Scripts\Activate.ps1   # 若被策略拦，先 Set-ExecutionPolicy -Scope Process Bypass
 ```
+
+用固定虚拟环境的好处：换项目不用重装，也不会污染全局解释器。本机就是 `C:\Users\.venvs\ai_env`（Python 3.13 + mujoco + pymupdf）。
+
+> 若某个包在新版本 Python 上装不上，再单独建 3.11/3.12 的虚拟环境，别退回去用全局。
 
 ## Git
 
@@ -170,16 +174,19 @@ arm-none-eabi-size --version
 **安装：**
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install mujoco
+# 用固定的虚拟环境（本机是 C:\Users\.venvs\ai_env）
+$py = "C:\Users\.venvs\ai_env\Scripts\python.exe"
+& $py -m pip install mujoco
+
+# 没有现成环境时先建一个
+python -m venv C:\Users\.venvs\ai_env
 ```
 
 **验证：**
 
 ```powershell
-python -c "import mujoco; print(mujoco.__version__)"
-python -m mujoco.viewer          # 打开查看器（需要 OpenGL）
+& $py -c "import mujoco; print(mujoco.__version__)"
+& $py -m mujoco.viewer          # 打开查看器（需要 OpenGL）
 ```
 
 **注意：**
@@ -193,11 +200,13 @@ python -m mujoco.viewer          # 打开查看器（需要 OpenGL）
 ## 装完统一检查
 
 ```powershell
-python --version
+$py = "C:\Users\.venvs\ai_env\Scripts\python.exe"
+
+& $py --version
 git --version
 cmake --version
 arm-none-eabi-gcc --version
-python -c "import mujoco; print(mujoco.__version__)"
+& $py -c "import mujoco; print(mujoco.__version__)"
 ```
 
 任何一条提示"不是内部或外部命令"，基本都是 **PATH 没配好**：改完 PATH 必须**重开终端**，PowerShell 里也可以先 `$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")` 临时刷新。

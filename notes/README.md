@@ -19,7 +19,9 @@
 | Windows 技巧 | [windows/](windows/README.md) | 文件夹里直接开 cmd/powershell（Alt+D → cmd）、地址栏与 Win+R 技巧 |
 | VS Code | [vscode/](vscode/README.md) | 扩展推荐（通用/C++/嵌入式/Python）、推荐设置、项目级推荐 |
 | ARM 启动汇编 | [arm-startup/](arm-startup/README.md) | 读懂 STM32 启动文件：指示 vs 指令、寄存器、向量表、.data/.bss 搬运、坑 |
-| NextPilot | [nextpilot/](nextpilot/README.md) | bsps 目录（ndt/px4/sitl+qemu）、QEMU 仿真链路、入门阅读顺序 |
+| NextPilot | [nextpilot/](nextpilot/README.md) | bsps 目录（ndt/px4/sitl+qemu）、QEMU 仿真链路、Kconfig 工具链、入门顺序 |
+| MuJoCo | [mujoco/](mujoco/README.md) | 五层 API（MjSpec/MjModel/MjData/可视化）、脚本对照表、7 个坑、自检脚本 |
+| MuJoCo XML | [mujoco-xml/](mujoco-xml/README.md) | MJCF 主要标签与常用属性写法（模型配置、asset、worldbody 等） |
 
 ## 新增主题的做法
 
