@@ -215,4 +215,5 @@ python -c "import curses; print('ok')"   # 验证
 - `bsps/sitl/qemu` 里就是 `SConstruct` + `SConscript`，编译命令也是 `scons -j10` → 见 [SCons 笔记](../scons/README.md)；
 - `link.lds` 和启动汇编是同一套启动流程 → 见 [ARM 启动汇编笔记](../arm-startup/README.md)；
 - 交叉编译工具链装法 → 见 [软件安装记录 · Arm GNU Toolchain](../../app/README.md)；
-- `menuconfig` 的配置项最终变成 `rtconfig.h` 里的宏，和 BSP 的编译裁剪直接相关 → 见第 1 节表格。
+- `menuconfig` 的配置项最终变成 `rtconfig.h` 里的宏，和 BSP 的编译裁剪直接相关 → 见第 1 节表格；
+- RT-Thread 官方的 QEMU + VS Code 开发笔记（AN0021）→ 收在 [websites.md](../../websites.md) 的参考文章里，和 `bsps/sitl/qemu` 是同一套思路，可对照阅读。
