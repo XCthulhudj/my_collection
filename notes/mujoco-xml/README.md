@@ -17,20 +17,32 @@
 
 > **xml一定要保证标签闭合(两种闭合方式)：** <br>
 > `<abc> 内容 </abc>` <br>
-> `<abc 内容 />`
+> `<abc 内容 />` <br>
+
+> 快速导航 <br>
+> - [`<mujoco>`](#1) <br>
+> - [`<compiler>`](#2) <br>
+> - [`<option>`](#3) <br>
+> - [`<visual>`](#4) <br>
+> - [`<asset>`](#5) <br>
+> - [`<texture>`](#6) <br>
+> - [`<mesh>`](#7) <br>
+> - [`<default>`](#8) <br>
+> - [`<worldbody>`](#9) <br>
+> - [`<actuator>`](#10) <br>
 
 ---
 
 ## 模型基本配置
 
-1.`<mujoco>`
+1. <a id="1">`<mujoco>`</a>
 
 ```xml
 <mujoco model="co2_laser_xy_gantry">
 ```
 > 定义模型名称
 
-2.`<compiler>`
+2. <a id="2">`<compiler>`</a>
 
 ```xml
 <compiler angle="radian" autolimits="true/>
@@ -39,7 +51,7 @@
 > angle="randian" 角度单位使用弧度 <br>
 > autolimits="true" 自动根据关节的range等参数启用相应的限位设置
 
-3.`<option>`
+3. <a id="3">`<option>`</a>
 
 ```xml
 <option timestep="0.002"
@@ -55,7 +67,7 @@
 
 ## 视觉与材质系统
 
-1.`<visual>`
+1. <a id="4">`<visual>`</a>
 
 ```xml
 <visual>
@@ -81,7 +93,7 @@
 > shadowsize 阴影贴图尺寸，这里是关闭阴影 <br>
 > znear/zfar 相机近裁剪和远裁剪面 <br>
 
-2.`<asset>`
+2. <a id="5">`<asset>`</a>
 
 ```xml
 <material name="table_dark"
@@ -107,7 +119,7 @@
 
 </details>
 
-#### texture 纹理定义
+#### <a id="6">texture 纹理定义</a>
 > 放到asset标签内部 <br>
 
 ```xml
@@ -122,7 +134,7 @@
 > width 纹理宽度 <br>
 > height 纹理高度 <br>
 
-#### mesh 网格
+#### <a id="7">mesh 网格</a>
 > 放到asset标签内部 <br>
 
 ```xml
@@ -150,7 +162,7 @@
 
 ---
 
-## 默认系统参数 `<default>`
+## 默认系统参数 <a id="8">`<default>`</a>
 
 #### 涉及Mujoco的默认属性继承机制
 
@@ -199,7 +211,7 @@
 
 ---
 
-## 机械结构主体`<worldbody>`
+## 机械结构主体<a id="9">`<worldbody>`</a>
 
 #### body之间采用嵌套关系，子body的坐标系是相对于父body定义的
 
@@ -256,7 +268,7 @@ worldbody
 
 ---
 
-## 执行器`<actuator>`
+## 执行器<a id="10">`<actuator>`</a>
 
 ```xml
 <actuator>
@@ -282,7 +294,7 @@ worldbody
 </actuator>
 ```
 
-> `<position` 代表位置执行器 <br>
+> `<position>` 代表位置执行器 <br>
 > dampratio="1" 表示阻尼比为1，即临界阻尼 <br>
 > ctrlrange 限制输入给执行器的目标位置 <br>
 > forcerange 限制执行器产生的广义力范围<sup>(因为这里是slide关节，所以对应的是力，单位为N)</sup> <br>
