@@ -41,8 +41,8 @@
 | VS Code | 扩展推荐、推荐设置、项目级推荐配置 | [notes/vscode/](notes/vscode/README.md) |
 | ARM 启动汇编 | 读懂 STM32 启动文件：向量表、Reset_Handler、.data/.bss 搬运 | [notes/arm-startup/](notes/arm-startup/README.md) |
 | NextPilot | bsps 目录说明（ndt/px4/sitl/qemu）、QEMU 仿真链路、入门顺序 | [notes/nextpilot/](notes/nextpilot/README.md) |
-| MuJoCo | 五层 API、脚本对照表、常见坑、API 自检脚本 | [notes/mujoco/](notes/mujoco/README.md) |
 | MuJoCo XML | MJCF 标签与属性写法 | [notes/mujoco-xml/](notes/mujoco-xml/README.md) |
+| Python | 常用库索引、MuJoCo API、日常随记（推导式/格式化/异常/文件） | [notes/python/](notes/python/README.md) |
 
 ## 使用建议
 
