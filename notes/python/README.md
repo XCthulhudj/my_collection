@@ -10,12 +10,13 @@
 | [图像处理](#6)  | `opencv-python`     | 摄像头、图像识别 |
 | [深度学习](#7)  | `torch`             | 神经网络、机器学习 |
 | [网络通信](#8)  | `socket`、`requests` | TCP/UDP、HTTP |
-| [多线程](#9)   | `threading`         | 并发执行 |
+| [多线程](#9)   | `threading`         | 并发、并行 |
 | [文件处理](#10)  | `json`、`pathlib`    | JSON、文件路径 |
 | [图形界面](#11)  | `PyQt6`、`tkinter`   | GUI 界面 |
+| [调试](#12) | `logging、sys` | 日志、环境交互 |
 
 **标准库**
-> <https://docs.python.org/3/library/?utm_source=chatgpt.com><sup>(python standard library)</sup> <br>
+> <sup>[ Official Standard Library Documentation](https://docs.python.org/3/library/?utm_source=chatgpt.com)</sup> <br>
 > **第一阶段：基础与工程开发** <br>
 > `os`、`sys`、`pathlib`、`json`、`argparse`、`logging`、`time`、`math` <sup>(优先掌握)</sup><br><br>
 > **第二阶段：机器人控制与通信** <br>
@@ -272,7 +273,10 @@ if __name__ == "__main__":
 
 ## <div align="center"><a id="8">网络通信</a> <sup>[top](#f)</sup></div>
 
-![套接字工作流程](./picture/套接字工作流程.png)
+<div align="center">
+    <img src="./picture/套接字工作流程.png" width="100%">
+    <img src="./picture/socket.png" width="100%">
+</div>
 
 > 1. 服务器端先初始化Socket，建立一个套接字 <br>
 > 1. 与端口绑定(bind)，用 bind 函数来绑定一个端口号和 IP 地址。 <br>
@@ -297,13 +301,14 @@ tcp_client_socket = socket(AF_INET, SOCK_STREAM)
 # 目的信息
 server_ip = input("请输入服务器ip:")
 server_port = int(input("请输入服务器port:"))
- 
-# 链接服务器
+
+# 链接服务器(会阻塞等待，可以设置超时时间socket.settimeout())
 tcp_client_socket.connect((server_ip, server_port))
  
 # 提示用户输入数据
 send_data = input("请输入要发送的数据：")
  
+# send()方法不一定能全部发送
 tcp_client_socket.send(send_data.encode("gbk"))
  
 # 关闭套接字
@@ -346,18 +351,182 @@ client_socket.close()
 
 </details>
 
-<https://blog.csdn.net/qq_19446965/article/details/105183552><sub>原文链接</sub>
+<details>
+<summary>综合示例</summary>
+
+```txt
+D:\Data\FPGA\co2_laser\sim\mujoco\src
+├─ start_simulation.bat      
+├─ co2_gantry_package\
+│  ├─ __init__.py            
+│  ├─ tcp_4241.py            
+│  ├─ control.py             
+│  ├─ model.py               
+│  ├─ marker.py              
+│  ├─ crc32c.py              
+│  └─ __pycache__\              
+└─ examples\
+   ├─ co2_gantry.py          
+   ├─ demo.py                
+   └─ __pycache__\                        
+```
+
+```python
+#tcp_4241.py
+
+import socket
+import logging
+
+logging.basicConfig(level=logging.INFO,
+                    format="%(asctime)s [%(levelname)s] %(message)s",
+                    datefmt="%Y-%m-%d %H:%M:%S",
+                    encoding="utf-8")
+
+class TcpServer:
+    def __init__(self):
+        self.logger = logging.getLogger(__name__)
+        self.address = ("127.0.0.1",4241)
+        self.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self.client_socket = None
+        self.client_addr = None
+
+    def creat(self):
+        self.logger.info("Created the socket")
+        self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        self.logger.info("Bound the IP: 127.0.0.1:4241")
+        self.socket.bind(self.address)
+        self.socket.settimeout(1)
+
+    def listening(self):
+        if self.client_addr == None or self.client_socket == None:
+            try:
+                self.logger.info("Waiting for client...")
+                self.socket.listen(128)
+                self.client_socket, self.client_addr = self.socket.accept()
+            except socket.timeout: return
+        else: return
+
+    def close(self):
+        if self.client_addr == None or self.client_socket == None:
+            return
+        else:
+            self.logger.info("Connection was closed")
+            self.client_socket.close()
+            self.client_addr, self.client_socket = None, None
+
+    def connecting(self):
+        if self.client_addr == None or self.client_socket == None:
+            return
+        try:
+            data = self.client_socket.recv(1024)
+            if data:
+                for line in data.split(b"\r\n"):
+                    if not line: continue
+                    self.logger.info("%r", line)
+
+                    line = line.strip()
+                    command = line.decode("utf-8", "ignore")
+                    if command.upper().startswith("GET_PARAM"):
+                        name = command[len("GET_PARAM"):].strip()
+                        reply = f"PARAM_GET_OK: {name}=10000\r\n"
+                    elif command.upper().startswith("OBTAIN_VERSION"):
+                        reply = "Version number is: SIM-CO2-1.0.0\r\n"
+                    else:
+                        reply = "ERROR: UNKNOWN_COMMAND\r\n"
+                    self.logger.info("%s -> %s", command, reply.strip())
+                    self.client_socket.sendall(reply.encode())
+            else:
+                self.close()
+        except socket.timeout:
+            return
+        except ConnectionResetError as e:
+            self.logger.warning("Connection Reset: %s", e)
+            self.close()
+        except OSError as e:
+            self.logger.error("Socket error: %s", e)
+            self.close()
+
+
+class TcpClient:
+    def __init__(self):
+        self.logger = logging.getLogger(__name__)
+        self.address = ("127.0.0.1",4241)
+		# IPv4地址族，TCP协议
+        self.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self.is_connected = False
+
+    def connecting(self):
+        if self.is_connected == False:
+            self.logger.info("Waiting for connection: 127.0.0.1:4241")
+            try:
+                # self.socket.connect(self.address)
+                # socket.create_connection()省去了 self.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                self.socket = socket.create_connection(self.address, timeout=5)
+                self.socket.settimeout(2)
+                self.is_connected = True
+                self.logger.info("Connected successfully")
+            except (socket.timeout, ConnectionError, OSError) as e:
+                self.logger.error("Connection failed: timeout=5s")
+        else:
+            self.socket.sendall(b"hello\r\n")
+            try:
+                data = self.socket.recv(1024)
+                if data:
+                    for line in data.split(b"\r\n"):
+                        if line:
+                            self.logger.info("%r", line)
+            except socket.timeout: return
+            
+
+```
+
+```python
+#demo.py
+
+import logging
+import time
+from co2_gantry_package import tcp_4241
+
+logging.basicConfig(level=logging.INFO,
+                    encoding="utf-8")
+
+def main():
+    tcp_server = tcp_4241.TcpServer()
+    tcp_server.creat()
+    while True:
+        tcp_server.listening()
+        tcp_server.connecting()
+        time.sleep(0.1)
+
+# def main():
+#     tcp_client = tcp_4241.TcpClient()
+#     while True:
+#         tcp_client.connecting()
+#         time.sleep(0.1)
+
+if __name__ == "__main__":
+    try: main()
+    except KeyboardInterrupt:
+        logging.info("exit")
+```
+
+</details>
+
+<sub>[原文链接](https://blog.csdn.net/qq_19446965/article/details/105183552 "csdn")</sub>
 
 ---
 
 ## <div align="center"><a id="9">多线程</a> <sup>[top](#f)</sup></div>
+
+
+<sub>[原文链接](https://blog.csdn.net/lam1006_csdn/article/details/123727136?ops_request_misc=elastic_search_misc&request_id=ddc96994f1e8e82aa542154911543c6d&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~all~top_positive~default-2-123727136-null-null.142^v102^pc_search_result_base8&utm_term=python%20%E7%BA%BF%E7%A8%8B&spm=1018.2226.3001.4187 "csdn")</sub>
 
 ---
 
 ## <div align="center"><a id="10">文件处理</a> <sup>[top](#f)</sup></div>
 
 <details>
-<summary>获取路径</summary>
+<summary>获取文件目录地址</summary>
 
 ```python
 # .parent或.parents[0]: .
@@ -371,6 +540,202 @@ BASE_DIR = Path(__file__).resolve().parent
 </details>
 
 ## <div align="center"><a id="11">图形界面</a> <sup>[top](#f)</sup></div>
+
+---
+
+## <div align="center"><a id="12">调试</a> <sup>[top](#f)</sup></div>
+
+
+### logging
+
+| Logger常用方法 | 日志级别 | 用途 |
+| --- | --- | --- |
+| debug() | 10 | 调试信息 |
+| info() | 20 | 普通运行信息 |
+| warning()<sub>~~warn()~~</sub> | 30 | 警告信息 |
+| error() | 40 | 错误信息 |
+| critical() | 50 | 严重错误 |
+
+| logging.basicConfig常用参数 | 作用 | 示例 |
+| --- | --- | --- |
+| [level](#c0) | 设置日志等级 | logging.INFO |
+| [format](#c1) | 设置日志输出格式 | %(asctime)s %(message)s |
+| [datefmt](#c2) | 设置时间格式 | %Y-%m-%d %H:%M:%S |
+| [filename](#c3) | 指定日志文件 | "xxx.log" |
+| [filemode](#c4) | 文件打开模式 | "a"或"w" |
+| [encoding](#c5) | 日志文件编码 | "utf-8" |
+| [stream](#c6) | 指定日志输出流 | sys.stdout |
+
+<details><summary>最简示例</summary>
+
+```python
+# myapp.py
+import logging
+import mylib
+logger = logging.getLogger(__name__) #获取一个Logger(日志记录器)对象
+
+def main():
+    #filename='myapp.log'则是把日志写进这个文件里，默认filemode='a'(追加)
+    #level = logging.INFO设置最低显示级别是INFO, 因此调用debug()则不会显示
+    logging.basicConfig(filename='myapp.log', level=logging.INFO) 
+    logger.info('Started')
+    mylib.do_something()
+    logger.info('Finished')
+
+if __name__ == '__main__':
+    main()
+
+# mylib.py
+import logging
+logger = logging.getLogger(__name__)
+
+def do_something():
+    logger.info('Doing something')
+```
+
+If you run myapp.py, you should see this in myapp.log:
+
+```bash
+INFO:__main__:Started
+INFO:mylib:Doing something
+INFO:__main__:Finished
+```
+
+</details>
+
+<details>
+<summary><c id="c0">level</c></summary>
+
+```
+logging.basicConfig(level=logging.INFO)
+```
+
+日志等级从低到高：
+
+| 等级       | 数值 | 用途     |
+| -------- | -- | ------ |
+| DEBUG    | 10 | 调试信息   |
+| INFO     | 20 | 正常运行信息 |
+| WARNING  | 30 | 警告信息   |
+| ERROR    | 40 | 错误信息   |
+| CRITICAL | 50 | 严重错误   |
+
+例如设置：
+
+```
+logging.basicConfig(level=logging.WARNING)
+```
+
+那么只会显示：
+
+```
+WARNING
+ERROR
+CRITICAL
+```
+
+</details>
+
+<details>
+<summary><c id="c1">format</c></summary>
+
+```
+logging.basicConfig(level=logging.INFO,
+					format="%(asctime)s [%(levelname)s] %(message)s")
+```
+
+输出：
+
+```
+2026-12-03 11:20:00 [INFO] TCP服务器启动
+2026-12-03 11:20:01 [WARNING] 等待客户端连接
+2026-12-03 11:20:05 [ERROR] 连接失败
+```
+
+常用格式占位符：
+
+| 占位符             | 含义        |
+| --------------- | --------- |
+| `%(asctime)s`   | 日志时间      |
+| `%(levelname)s` | 日志等级名称    |
+| `%(message)s`   | 日志内容      |
+| `%(name)s`      | Logger 名称 |
+| `%(filename)s`  | 文件名       |
+| `%(funcName)s`  | 函数名       |
+| `%(lineno)d`    | 代码行号      |
+| `%(process)d`   | 进程 ID     |
+| `%(thread)d`    | 线程 ID     |
+
+</details>
+
+<details>
+<summary><c id="c2">datefmt</c></summary>
+
+```
+logging.basicConfig(level=logging.INFO,
+					format="%(asctime)s [%(levelname)s] %(message)s",
+					datefmt="%Y-%m-%d %H:%M:%S")
+```
+
+常用时间格式：
+
+| 格式   | 含义      |
+| ---- | ------- |
+| `%Y` | 四位年份    |
+| `%m` | 月份      |
+| `%d` | 日期      |
+| `%H` | 24小时制小时 |
+| `%M` | 分钟      |
+| `%S` | 秒       |
+
+</details>
+
+<details>
+<summary><c id="c3">filename</c></summary>
+
+- `注意：指定filename后，默认输出到文件，而不是控制台。`
+
+</details>
+
+<details>
+<summary><c id="c4">filemode</c></summary>
+
+| 参数    | 含义               |
+| ----- | ---------------- |
+| `"a"` | 追加写入，保留原有内容（默认值） |
+| `"w"` | 覆盖写入，每次重新创建或清空文件 |
+
+</details>
+
+<details>
+<summary><c id="c5">encoding</c></summary>
+
+| 参数        | 含义                      |
+| --------- | ----------------------- |
+| `"utf-8"` | UTF-8 编码，推荐             |
+| `"gbk"`   | GBK 编码，常见于中文 Windows 环境 |
+
+</details>
+
+<details>
+<summary><c id="c6">stream</c></summary>
+
+```python
+import sys
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    stream=sys.stdout
+)
+```
+
+| 参数           | 含义             |
+| ------------ | -------------- |
+| `sys.stdout` | 标准输出，通常是控制台    |
+| `sys.stderr` | 标准错误输出，通常也是控制台 |
+
+</details>
 
 ---
 
@@ -405,5 +770,30 @@ var = VALUE1 if True else VALUE2
 # 如果不存在，则创建这个键，并将其值设置为空列表[]
 self.grid.setdefault((int(p[0] // self.cell), int(p[1] // self.cell)), []).append(float(p[0]), float(p[1]))
 ```
+
+</details>
+
+<details>
+<summary>文件打开模式</summary>
+
+| 模式   | 英文                 | 含义              |
+| ---- | ------------------ | --------------- |
+| `r`  | Read               | 只读，文件必须存在       |
+| `w`  | Write              | 写入，不存在则创建，存在则清空 |
+| `a`  | Append             | 追加，不存在则创建       |
+| `x`  | Exclusive creation | 独占创建，文件存在则报错    |
+| `r+` | Read + Write       | 读写，文件必须存在       |
+| `w+` | Write + Read       | 读写，存在则清空        |
+| `a+` | Append + Read      | 读写，写入始终追加       |
+
+组合使用：
+
+| 模式   | 含义       |
+| ---- | -------- |
+| `rb` | 二进制只读    |
+| `wb` | 二进制写入    |
+| `ab` | 二进制追加    |
+| `rt` | 文本只读（默认） |
+| `wt` | 文本写入     |
 
 </details>
