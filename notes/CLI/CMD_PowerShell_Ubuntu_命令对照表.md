@@ -1,13 +1,16 @@
-# CMD / PowerShell / Ubuntu 常用命令对照表
+# cmd / powershell / bash 常用命令对照表
 
-> 只收录三种终端都能直接敲的写法；PowerShell 一列优先用别名（`ls` / `rm` / `cp` / `mv` / `cat`），
-> 完整命令名（`Get-ChildItem` 之类）只在最后对照一次。
->
-> 前提：写法能直接敲，**参数不完全通用**，尤其删除类操作。
+| [cmd](#1) | [powershell](#2) | [bash](#3) |
+| --- | --- | --- |
+
+|[windows](#4) | [Ubuntu](#5) |
+| --- | --- |
+
+---
 
 ## 文件与文件夹
 
-| 操作 | CMD | PowerShell | Ubuntu |
+| 操作 | cmd | powershell | bash |
 |---|---|---|---|
 | 新建文件夹 | `mkdir test` | `mkdir test` | `mkdir test` |
 | 新建空文件 | `type nul > a.txt` | `New-Item a.txt` | `touch a.txt` |
@@ -20,7 +23,7 @@
 
 ## 目录与查看
 
-| 操作 | CMD | PowerShell | Ubuntu |
+| 操作 | cmd | powershell | bash |
 |---|---|---|---|
 | 进入目录 | `cd test` | `cd test` | `cd test` |
 | 返回上级目录 | `cd ..` | `cd ..` | `cd ..` |
@@ -33,7 +36,7 @@
 
 ## 查找与文本处理
 
-| 操作 | CMD | PowerShell | Ubuntu |
+| 操作 | cmd | powershell | bash |
 |---|---|---|---|
 | 查找文件 | `where /r . a.txt` | `ls -Recurse -Filter a.txt` | `find . -name a.txt` |
 | 搜索文件内容 | `findstr "xx" a.txt` | `sls "xx" a.txt` | `grep -n "xx" a.txt` |
@@ -41,7 +44,7 @@
 
 ## 系统与网络
 
-| 操作 | CMD | PowerShell | Ubuntu |
+| 操作 | cmd | powershell | bash |
 |---|---|---|---|
 | 查看进程 | `tasklist` | `ps` | `ps aux` |
 | 结束进程 | `taskkill /F /PID 1234` | `kill 1234` | `kill -9 1234` |
@@ -49,54 +52,39 @@
 | 测连通 | `ping 8.8.8.8` | `ping 8.8.8.8` | `ping 8.8.8.8` |
 | 查看命令帮助 | `help` | `help <cmd>` | `man <cmd>` |
 
-## 常用组合（直接抄）
+## 常用组合
 
-| 操作 | CMD | PowerShell | Ubuntu |
+| 操作 | cmd | powershell | bash |
 |---|---|---|---|
-| 递归复制整个目录 | `xcopy proj new /E /I` | `cp -r proj new` | `cp -r proj new` |
-| 打包压缩 | `tar -czf a.tar.gz dir` | `tar -czf a.tar.gz dir` | `tar -czf a.tar.gz dir` |
 | 查端口占用 | `netstat -ano \| findstr :80` | `netstat -ano \| findstr :80` | `ss -tlnp \| grep 80` |
 | 查命令装在哪 | `where python` | `where.exe python` | `which python` |
 
-## 记住这几条差别就够了
+---
 
-**1. PowerShell 的 `ls` / `rm` / `cp` / `mv` / `cat` / `pwd` / `echo` 全是别名**
-
-它们指向 `Get-ChildItem` / `Remove-Item` / `Copy-Item` / `Move-Item` / `Get-Content` / `Get-Location` / `Write-Output`。
-写法一样，**参数不一样**：`rm -rf` 在 PowerShell 会报错，要写 `rm -r -force` 或 `Remove-Item -Recurse -Force`。
-
-| PowerShell 别名 | 对应命令 |
-|---|---|
-| `ls` / `dir` / `gci` | `Get-ChildItem` |
-| `cd` / `chdir` | `Set-Location` |
-| `pwd` | `Get-Location` |
-| `rm` / `del` / `rd` / `rmdir` | `Remove-Item` |
-| `cp` / `copy` | `Copy-Item` |
-| `mv` / `move` | `Move-Item` |
-| `ren` | `Rename-Item` |
-| `cat` / `type` | `Get-Content` |
-| `echo` / `write` | `Write-Output` |
-| `cls` / `clear` | `Clear-Host` |
-| `sls` | `Select-String` |
-
-**2. CMD 没有 `rm` / `cp` / `mv` / `ls` / `pwd` / `cat`**
-
-分别用 `del` / `copy` / `move`（重命名用 `ren`）/ `dir` / `cd`（不带参数即显示路径）/ `type`。
-
-**3. 路径与大小写**
-
-Windows 用反斜杠 `\`（PowerShell 也认 `/`），Ubuntu 用 `/`；Windows 路径不区分大小写，Linux 区分。
-
-**4. 通配符由谁解析**
-
-CMD 交给程序自己处理；PowerShell 由 cmdlet 处理；Ubuntu 由 shell 展开。
-所以 `dir *.txt` 和 `ls *.txt` 在各自环境里都行，但跨环境照抄命令时要留意。
-
-**5. 最危险的一条**
-
-`del` / `rm` 默认都不进回收站，删了就没了；`rm -rf /` 能直接删掉系统。
-在服务器上永远先 `ls` 看清楚再删。
+# <a id="1">cmd</a>
 
 ---
 
-*同名 PDF：`CMD_PowerShell_Ubuntu_命令对照表.pdf`；生成脚本：`build_cmd_table_pdf.py`。*
+# <a id="2">powershell</a>
+
+---
+
+# <a id="3">bash</a>
+<sup>[原文链接](https://www.cnblogs.com/linuxws/p/9307187.html)</sup>
+
+---
+
+# <a id="4">Windows</a>
+
+## 环境变量
+
+| 环境变量 | 对应目录 | 用途 |
+| --- | --- | --- |
+| `%APPDATA%`      | `AppData\Roaming`           | 用户漫游配置       |
+| `%LocalAppData%` | `AppData\Local`             | 本地应用数据、缓存 |
+| `%TEMP%`         | 通常为 `AppData\Local\Temp`  | 临时文件          |
+| `%USERPROFILE%`  | `C:\Users\用户名`            | 用户主目录        |
+
+---
+
+# <a id="5">Ubuntu</a>

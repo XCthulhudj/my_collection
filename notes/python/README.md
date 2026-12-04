@@ -80,7 +80,8 @@ m = spec.compile()
 d = mujoco.MjData(m)
 ```
 
-[`MjSpec`](#51) [`MjModel`](#52) [`MjData`](#53)
+| [`MjSpec`](#51) | [`MjModel`](#52) | [`MjData`](#53) |
+| --- | --- | --- |
 
 <details>
 
@@ -273,15 +274,19 @@ if __name__ == "__main__":
 
 ## <div align="center"><a id="8">网络通信</a> <sup>[top](#f)</sup></div>
 
+| [socket](#81) | [requests](#82) |
+| --- | --- |
+
+### 1. <a id="81">socket</a>
+
 <div align="center">
     <img src="./picture/套接字工作流程.png" width="100%">
-    <img src="./picture/socket.png" width="100%">
 </div>
 
 > 1. 服务器端先初始化Socket，建立一个套接字 <br>
 > 1. 与端口绑定(bind)，用 bind 函数来绑定一个端口号和 IP 地址。 <br>
 > 1. 对端口进行监听(listen)，服务器调用 listen 函数，使服务器的这个端口和 IP 处于监听状态 <br>
-> 1. 服务器调用accept阻塞，等待客户端连接。等待客户机的连接。 <br>
+> 1. 服务器调用accept`阻塞`，等待客户端连接。等待客户机的连接。 <br>
 > 1. 客户机用 socket 函数建立一个套接字,设定远程 IP 和端口。 <br>
 > 1. 客户机调用 connect 函数连接远程计算机指定的端口。 <br>
 > 1. 服务器用 accept 函数来接受远程计算机的连接,建立起与客户机之间的通信。 <br>
@@ -289,8 +294,102 @@ if __name__ == "__main__":
 > 1. 服务器用 read 函数读取客户机发送来的数据,也可以用 write 函数来发送数据。 <br>
 > 1. 完成通信以后,用 close 函数关闭 socket 连接。 <br>
 
+<div align="center">
+	<img src="./picture/socket.png" width="100%">
+</div>
+
+
 <details>
-<summary>TCP客户端-发送数据</summary>
+<summary> socket模块常量 </summary>
+
+| 名称                    | 类型  | 作用                |
+| --- | --- | --- |
+| `socket.AF_INET`      | 常量  | 使用 IPv4 地址族       |
+| `socket.SOCK_STREAM`  | 常量  | 使用 TCP 流式套接字      |
+| `socket.SOL_SOCKET`   | 常量  | 表示套接字层级的选项        |
+| `socket.SO_REUSEADDR` | 常量  | 允许地址重用，常用于服务器快速重启 |
+| `socket.timeout`      | 异常类 | 套接字操作超时异常         |
+| `socket.AF_INET6`     | 常量  | 使用 IPv6 地址族       |
+| `socket.SOCK_DGRAM`   | 常量  | 使用 UDP 数据报套接字     |
+
+</details>
+
+<details>
+<summary>创建与配置套接字</summary>
+
+| 方法                           | 参数                      | 作用                | 代码示例                                                         |
+| ---------------------------- | ----------------------- | ----------------- | ------------------------------------------------------------ |
+| `socket.socket()`            | `family, type`          | 创建套接字对象           | `socket.socket(socket.AF_INET, socket.SOCK_STREAM)`          |
+| `socket.create_connection()` | `address, timeout`      | 创建 TCP 连接并返回套接字对象 | `socket.create_connection(("127.0.0.1", 4241), timeout=5)`   |
+| `setsockopt()`               | `level, optname, value` | 设置套接字选项           | `sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)` |
+| `settimeout()`               | `value`                 | 设置套接字操作超时时间，单位秒   | `sock.settimeout(2)`                                         |
+| `gettimeout()`               | 无                       | 获取当前超时时间          | `sock.gettimeout()`                                          |
+| `getsockopt()`               | `level, optname`        | 获取套接字选项           | `sock.getsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR)`    |
+
+</details>
+
+<details>
+<summary>TCP 服务器端方法</summary>
+
+| 方法         | 参数        | 作用                  | 代码示例                                         |
+| ---------- | --------- | ------------------- | -------------------------------------------- |
+| `bind()`   | `address` | 将套接字绑定到指定 IP 和端口    | `sock.bind(("127.0.0.1", 4241))`             |
+| `listen()` | `backlog` | 开始监听客户端连接           | `sock.listen(128)`                           |
+| `accept()` | 无         | 等待客户端连接，返回客户端套接字和地址 | `client_socket, client_addr = sock.accept()` |
+
+</details>
+
+<details>
+<summary>TCP 客户端方法</summary>
+
+| 方法                           | 参数                 | 作用          | 代码示例                                           |
+| ---------------------------- | ------------------ | ----------- | ---------------------------------------------- |
+| `connect()`                  | `address`          | 主动连接服务器     | `sock.connect(("127.0.0.1", 4241))`            |
+| `socket.create_connection()` | `address, timeout` | 创建套接字并连接服务器 | `socket.create_connection(address, timeout=5)` |
+
+</details>
+
+<details>
+<summary>TCP数据收发方法</summary>
+
+| 方法          | 参数        | 返回值     | 作用                 |
+| ----------- | --------- | ------- | ------------------ |
+| `send()`    | `data`    | 发送的字节数  | 发送数据，但不保证一次发送完毕    |
+| `sendall()` | `data`    | `None`  | 持续发送，直到数据全部发送或发生错误 |
+| `recv()`    | `bufsize` | `bytes` | 接收数据，最多接收指定字节数     |
+| `close()`   | 无         | `None`  | 关闭套接字              |
+
+</details>
+
+<details>
+<summary>异常类型</summary>
+
+| 异常                     | 作用          |
+| ---------------------- | ----------- |
+| `socket.timeout`       | 套接字操作超时     |
+| `ConnectionError`      | 连接相关错误的基类   |
+| `ConnectionResetError` | 对端强制重置连接    |
+| `OSError`              | 操作系统层面的错误基类 |
+
+</details>
+
+<details>
+<summary>扩展方法</summary>
+
+| 方法                  | 作用             |
+| ------------------- | -------------- |
+| `shutdown(how)`     | 禁止套接字的接收、发送或两者 |
+| `getsockname()`     | 获取本地套接字地址      |
+| `getpeername()`     | 获取远端套接字地址      |
+| `fileno()`          | 获取套接字对应的文件描述符  |
+| `getblocking()`     | 获取是否处于阻塞模式     |
+| `setblocking(flag)` | 设置阻塞或非阻塞模式     |
+| `makefile()`        | 创建与套接字关联的文件对象  |
+
+</details>
+
+<details>
+<summary>TCP客户端-发送数据示例</summary>
 
 ```python
 from socket import *
@@ -318,7 +417,7 @@ tcp_client_socket.close()
 </details>
 
 <details>
-<summary>TCP服务端-接收数据</summary>
+<summary>TCP服务器端-接收数据示例</summary>
 
 ```python
 import socket
@@ -514,10 +613,129 @@ if __name__ == "__main__":
 
 <sub>[原文链接](https://blog.csdn.net/qq_19446965/article/details/105183552 "csdn")</sub>
 
+### 2. <a id="82">requests</a>
+
 ---
 
 ## <div align="center"><a id="9">多线程</a> <sup>[top](#f)</sup></div>
 
+1. #### 基础
+
+> - 主线程会等待所有线程执行结束再结束 <br>
+> - 线程无序 <br>
+> - 守护主线程（主线程退出，子线程销毁不再执行）： <br>
+>> 1. `threading.Thread(target=子线程函数名, daemon=True)` <br>
+>> 2. `线程对象.setDaemon(True)`
+<details>
+<summary>该示例保证在触发ctrl+c时，所有线程能够退出</summary>
+
+```python
+import threading
+
+stop_event = threading.Event()
+
+def server():
+	while not stop_event.is_set():
+		print("server is alive")
+
+def simulator():
+	while not stop_event.is_set():
+		print("simulator is alive")
+
+if __name__ == "__main__"
+	server_thread = threading.Thread(target=server, daemon=True)
+	simulator_thread = threading.Thread(target=simulator, daemon=True)
+	server_thread.start()
+	simulator_thread.start()
+	
+	try:
+		while True:
+			print("Main thread is alive")
+	except KeyboardInterrupt:
+		stop_event.set()
+```
+
+</details>
+
+2. #### 多线程共享全局变量(互斥锁（避免死锁）)
+
+<details>
+<summary>简单示例（未加互斥锁）</summary>
+
+> 该示例中，子线程并未同时执行，因而未加互斥锁 <br>
+> `互斥锁` 有效避免多线程互相抢夺共享变量的情况<br>
+
+```python
+import threading
+
+# 定义全局变量
+my_list = list()
+
+# 写入数据任务
+def write_data():
+    for i in range(5):
+        my_list.append(i)
+    print("write_data:", my_list)
+
+# 读取数据任务
+def read_data():
+    print("read_data:", my_list)
+
+if __name__ == '__main__':
+    # 创建写入数据的线程
+    write_thread = threading.Thread(target=write_data)
+    # 创建读取数据的线程
+    read_thread = threading.Thread(target=read_data)
+
+    write_thread.start()
+
+    # 主线程等待写入线程执行完成以后代码在继续往下执行
+    write_thread.join()
+    print("开始读取数据啦")
+    read_thread.start()
+
+# 执行结果:
+
+# write_data: [0, 1, 2, 3, 4]
+# 开始读取数据啦
+# read_data: [0, 1, 2, 3, 4]
+```
+
+</details>
+
+<details>
+<summary>使用互斥锁</summary>
+
+| 互斥锁相关方法 | 用途 |
+| --- | --- |
+| mutex = threading.Lock() | 创建锁|
+| mutex.acquire() | 上锁|
+| mutex.release() | 释放锁|
+
+```python
+import threading
+
+shared_val = 0
+lock = threading.Lock()
+
+def task0():
+	lock.acquire()
+	shared_val += 1
+	print("task0: ", shared_val)
+	lock.release()
+	
+def task1():
+	lock.acquire()
+	shared_val += 1
+	print("task1: ", shared_val)
+	lock.release()
+
+if __name__ == "__main__":
+	threading.Thread(target=task0).start()
+	threading.Thread(target=task1).start()
+```
+
+</details>
 
 <sub>[原文链接](https://blog.csdn.net/lam1006_csdn/article/details/123727136?ops_request_misc=elastic_search_misc&request_id=ddc96994f1e8e82aa542154911543c6d&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~all~top_positive~default-2-123727136-null-null.142^v102^pc_search_result_base8&utm_term=python%20%E7%BA%BF%E7%A8%8B&spm=1018.2226.3001.4187 "csdn")</sub>
 
@@ -548,7 +766,7 @@ BASE_DIR = Path(__file__).resolve().parent
 
 ### logging
 
-| Logger常用方法 | 日志级别 | 用途 |
+| Logging常用方法 | 日志级别 | 用途 |
 | --- | --- | --- |
 | debug() | 10 | 调试信息 |
 | info() | 20 | 普通运行信息 |
@@ -556,15 +774,16 @@ BASE_DIR = Path(__file__).resolve().parent
 | error() | 40 | 错误信息 |
 | critical() | 50 | 严重错误 |
 
-| logging.basicConfig常用参数 | 作用 | 示例 |
-| --- | --- | --- |
-| [level](#c0) | 设置日志等级 | logging.INFO |
-| [format](#c1) | 设置日志输出格式 | %(asctime)s %(message)s |
-| [datefmt](#c2) | 设置时间格式 | %Y-%m-%d %H:%M:%S |
-| [filename](#c3) | 指定日志文件 | "xxx.log" |
+| logging.basicConfig常用参数 | 作用 | 示例 | 默认值 | 含义 |
+| --- | --- | --- | --- | --- |
+| [level](#c0) | 设置日志等级 | logging.INFO | `WARNING` | 显示 WARNING 及以上 |
+| [format](#c1) | 设置日志输出格式 | %(asctime)s %(message)s | `%(levelname)s:%(name)s:%(message)s` | 日志等级：名字：消息 |
+| [datefmt](#c2) | 设置时间格式 | %Y-%m-%d %H:%M:%S | `None` | 不显示时间
+| [filename](#c3) | 指定日志文件 | "xxx.log" | `None` | 输出到控制台 |
 | [filemode](#c4) | 文件打开模式 | "a"或"w" |
 | [encoding](#c5) | 日志文件编码 | "utf-8" |
-| [stream](#c6) | 指定日志输出流 | sys.stdout |
+| [stream](#c6) | 指定日志输出流 | sys.stdout | `sys.stderr` | 输出到标准错误流 |
+
 
 <details><summary>最简示例</summary>
 
@@ -795,5 +1014,76 @@ self.grid.setdefault((int(p[0] // self.cell), int(p[1] // self.cell)), []).appen
 | `ab` | 二进制追加    |
 | `rt` | 文本只读（默认） |
 | `wt` | 文本写入     |
+
+</details>
+
+<details>
+<summary>数据类型转换</summary>
+
+<table class="reference">
+<tbody>
+<tr><th>函数</th><th>描述</th></tr>
+<tr valign="top">
+<td><p>int(x [,base])</p></td>
+<td><p>将 x 转换为一个整数</p></td>
+</tr>
+<tr valign="top">
+<td><p>float(x)</p></td>
+<td><p>将 x 转换为一个浮点数</p></td>
+</tr>
+<tr valign="top">
+<td><p>complex(real [,imag])</p></td>
+<td><p>创建一个复数</p></td>
+</tr>
+<tr valign="top">
+<td><p>str(x)</p></td>
+<td><p>将对象 x 转换为字符串</p></td>
+</tr>
+<tr valign="top">
+<td><p>repr(x)</p></td>
+<td><p>将对象 x 转换为表达式字符串</p></td>
+</tr>
+<tr valign="top">
+<td><p>eval(str)</p></td>
+<td><p>计算字符串中的有效 Python 表达式，并返回一个对象</p></td>
+</tr>
+<tr valign="top">
+<td><p>tuple(s)</p></td>
+<td><p>将序列 s 转换为一个元组</p></td>
+</tr>
+<tr valign="top">
+<td><p>list(s)</p></td>
+<td><p>将序列 s 转换为一个列表</p></td>
+</tr>
+<tr valign="top">
+<td><p>set(s)</p></td>
+<td><p>转换为可变集合</p></td>
+</tr>
+<tr valign="top">
+<td><p>dict(d)</p></td>
+<td><p>创建一个字典。d 必须是一个 (key, value) 元组序列。</p></td>
+</tr>
+<tr valign="top">
+<td><p>frozenset(s)</p></td>
+<td><p>转换为不可变集合</p></td>
+</tr>
+<tr valign="top">
+<td><p>chr(x)</p></td>
+<td><p>将一个整数转换为对应的字符</p></td>
+</tr>
+<tr valign="top">
+<td><p>ord(x)</p></td>
+<td><p>将一个字符转换为它的整数值（Unicode 码点）</p></td>
+</tr>
+<tr valign="top">
+<td><p>hex(x)</p></td>
+<td><p>将一个整数转换为十六进制字符串</p></td>
+</tr>
+<tr valign="top">
+<td><p>oct(x)</p></td>
+<td><p>将一个整数转换为八进制字符串</p></td>
+</tr>
+</tbody>
+</table>
 
 </details>
