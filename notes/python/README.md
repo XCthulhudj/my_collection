@@ -3,7 +3,7 @@
 | 类别 | 常用库 | 主要用途 |
 | :---: | :---: | :---: |
 | [数学计算](#1)  | `math`、`numpy`      | 数学运算、矩阵计算 |
-| [数据处理](#2)  | `pandas`            | 表格、数据分析 |
+| [数据处理](#2)  | `struct`、`pandas`、`queue`   | 数据分析、表格、队列 |
 | [绘图](#3)    | `matplotlib`        | 曲线、数据可视化 |
 | [科学计算](#4)  | `scipy`             | 优化、积分、插值 |
 | [机器人仿真](#5) | `mujoco`            | 机器人动力学仿真 |
@@ -49,6 +49,94 @@ numpy.linalg.norm(seg)
 ---
 
 ## <div align="center"><a id="2">数据处理</a> <sup>[top](#f)</sup></div>
+
+| [struct](#21) | [pandas](#22) | [queue](#23) |
+| --- | --- | --- |
+
+### 1. <a id="21">struct</a>
+
+<details>
+<summary>简单示例</summary>
+
+> 把整数1000转换成4字节二进制数据 <br>
+> 输出： <br>
+> ```
+> b'\x00\x00\x03\xe8'
+> <class 'bytes'>
+> ```
+
+```python
+import struct
+
+data = struct.pack(">I", 1000)
+
+print(data)
+print(type(data))
+```
+
+<br>
+
+> 反向解析 <sub>`unpack()返回的是元组`</sub> <br>
+
+```python
+result = struct.unpack(">I", data)
+print(result)  # (1000,)
+```
+
+</details>
+
+<details>
+<summary>格式符</summary>
+
+| 格式符 | 含义         | 字节数 |
+| --- | --- | --- |
+| `B` | 无符号 8 位整数  | 1   |
+| `b` | 有符号 8 位整数  | 1   |
+| `H` | 无符号 16 位整数 | 2   |
+| `h` | 有符号 16 位整数 | 2   |
+| `I` | 无符号 32 位整数 | 4   |
+| `i` | 有符号 32 位整数 | 4   |
+| `f` | 32 位浮点数    | 4   |
+| `d` | 64 位浮点数    | 8   |
+
+</details>
+
+<details>
+<summary>字节序</summary>
+
+| 符号  | 含义                 |
+| --- | --- |
+| `>` | 大端序（Big-Endian）    |
+| `<` | 小端序（Little-Endian） |
+| `!` | 网络字节序（大端序）         |
+
+</details>
+
+<details>
+<summary>处理多数据</summary>
+
+    ┌────┬──────────────┬───────────────────────┬───────────────────────┐
+    │帧头│  数据长度     │      设备编号          │      浮点数据          │
+    │1 B │    2 B       │        4 B            │        4 B            │
+    └────┴──────────────┴───────────────────────┴───────────────────────┘
+     └──────────────── 11 字节 ─────────────────────────────────────────┘
+```python
+# 打包
+struct.pack(">BHIf", 0xAA, 100, 12345, 25.5)
+
+# 解析
+header, length, device_id, temperature = struct.unpack(">BHIf", frame)
+```
+
+</details>
+
+### 2. <a id="22">pandas</a>
+
+
+
+### 3. <a id="23">queue</a>
+
+
 
 ---
 
@@ -739,6 +827,97 @@ if __name__ == "__main__":
 
 <sub>[原文链接](https://blog.csdn.net/lam1006_csdn/article/details/123727136?ops_request_misc=elastic_search_misc&request_id=ddc96994f1e8e82aa542154911543c6d&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~all~top_positive~default-2-123727136-null-null.142^v102^pc_search_result_base8&utm_term=python%20%E7%BA%BF%E7%A8%8B&spm=1018.2226.3001.4187 "csdn")</sub>
 
+3. #### 信号量(semaphore)
+
+<details>
+<summary> 信号量综述</summary>
+
+用途：`线程/进程之间的通知&同步`、`限制并发访问`
+
+| 用途   | 初始值 | acquire() | release() |
+| ---- | --- | --------- | --------- |
+| 通知同步 | 0   | 等待通知      | 发送通知      |
+| 并发限制 | N   | 获取资源许可    | 释放资源许可    |
+
+| 同步机制           | 主要用途                |
+| -------------- | ------------------- |
+| Lock（互斥锁）      | 保证同一时间只有一个线程访问临界区   |
+| Semaphore（信号量） | 计数式同步，可以通知，也可以限制并发  |
+| Event（事件）      | 一个线程发出信号，其他线程等待这个信号 |
+
+- Python 的 `Semaphore` 是计数型的，连续调用 `release()` 可以累积许可 <br>
+-  `Event` 更像一个状态标志，`set()` 后一直保持触发状态，直到 `clear()`
+
+</details>
+
+> <details>
+> <summary>线程/进程之间的通知&同步</summary>
+> 
+> ```python
+> import threading
+> import time
+> 
+> sem = threading.Semaphore(0)
+> 
+> def producer():
+>     print("生产者：正在生产数据")
+>     time.sleep(2)
+> 
+>     print("生产者：数据生产完成，发送通知")
+>     sem.release()
+> 
+> def consumer():
+>     print("消费者：等待数据")
+>     sem.acquire()
+> 
+>     print("消费者：收到通知，开始处理数据")
+> 
+> threading.Thread(target=producer).start()
+> threading.Thread(target=consumer).start()
+> ```
+>> 执行逻辑
+>> 1. `信号量初始值为0, 代表没有通知，执行一次release()就加1`
+>> 2. 消费者调用 `acquire()`，因为没有许可，所以阻塞等待
+>> 3. 生产者完成数据生产，调用 `release()`
+>> 4. 信号量增加，消费者解除阻塞，继续执行
+> 
+> </details>
+
+> <details>
+> <summary>限制并发访问</summary>
+>
+> ```python
+> import threading
+> import time
+>
+> sem = threading.Semaphore(2)
+>
+> def worker():
+>     with sem:
+>         print(f"{threading.current_thread().name} 开始执行")
+>         time.sleep(2)
+>         print(f"{threading.current_thread().name} 执行结束")
+>
+> threads = []
+>
+> for i in range(5):
+>     t = threading.Thread(target=worker)
+>     threads.append(t)
+>     t.start()
+>
+> for t in threads:
+>     t.join() # 主线程等待各个子线程结束
+> ```
+>
+> - `Semaphore(2)`：初始化 2 个许可
+> - `sem.acquire()`：获取一个许可，没有许可就阻塞等待
+> - `sem.release()`：释放一个许可
+> - `with sem:`：自动获取和释放许可(会阻塞， 不想阻塞就用.acquire(blocking=False) 或 .release(block=False))
+>
+> **因此，最多只有两个线程能同时进入 `with sem` 代码块**
+>
+> </details>
+
 ---
 
 ## <div align="center"><a id="10">文件处理</a> <sup>[top](#f)</sup></div>
@@ -895,6 +1074,19 @@ logging.basicConfig(level=logging.INFO,
 					format="%(asctime)s [%(levelname)s] %(message)s",
 					datefmt="%Y-%m-%d %H:%M:%S")
 ```
+
+日志记录属性：
+
+| 占位符              | 对应属性         | 含义        |
+| ---------------- | ------------ | --------- |
+| `%(asctime)s`    | `asctime`    | 日志时间      |
+| `%(levelname)s`  | `levelname`  | 日志级别名称    |
+| `%(message)s`    | `message`    | 日志消息      |
+| `%(name)s`       | `name`       | Logger 名称 |
+| `%(filename)s`   | `filename`   | 文件名       |
+| `%(lineno)d`     | `lineno`     | 代码行号      |
+| `%(funcName)s`   | `funcName`   | 函数名称      |
+| `%(threadName)s` | `threadName` | 线程名称      |
 
 常用时间格式：
 
@@ -1085,5 +1277,101 @@ self.grid.setdefault((int(p[0] // self.cell), int(p[1] // self.cell)), []).appen
 </tr>
 </tbody>
 </table>
+
+</details>
+
+<details>
+<summary>异常处理</summary>
+
+> except 捕获的是指定异常类型及其所有子类，但一次异常只会匹配并执行第一个符合条件的 except <br>
+> 与C++ 中的异常继承及 catch 匹配机制类似 <br>
+
+```
+Exception
+  └── OSError
+       └── ConnectionError
+            ├── ConnectionAbortedError
+            ├── ConnectionRefusedError
+            └── ConnectionResetError
+```
+
+</details>
+
+<details>
+<summary>字典&元组&列表</summary>
+
+
+> <details>
+> <summary>zip()</summary>
+> 
+> - 给`zip()`传递的参数可以是任意可迭代（迭代就是可以用for循环取出来）对象，将对应位置的元素配对起来
+> ```python
+> keys = ("header", "length", "device_id")
+> values = (170, 100, 12345)
+>
+> result = zip(keys, values)
+>
+> print(list(result))
+> ```
+> 输出（`zip()`返回的是zip对象， print(type(result))输出是： `<class 'zip'>`，用list()转换成元组列表）：
+> ```
+> [('header', 170), ('length', 100), ('device_id', 12345)]
+> ```
+>
+> </details>
+
+> <details>
+> <summary>字典三个视图方法<sub>.keys()、.values()、.items()</sub></summary>
+> 
+> <br>
+> 
+> - ***字典视图对象设计目的***： 提供对字典键的动态查看，而不是存储一份独立的键列表。
+> - `.keys()`：获取键视图（dict_keys）
+> - `.values()`：获取值视图（dict_values）
+> - `.items()`：获取键值对视图（dict_items）
+> - 这三个返回的不是元组也不是列表，而是***字典视图对象***
+> - 需要索引的话，可以通过list()或tuple()转换
+> 
+> | 可迭代 | 可索引 | 可修改元素 | 动态反应字典变化 |
+> | --- | --- | --- | --- |
+> | 是 | 否 | 否 | 是 |
+> 
+> </details>
+
+> <details>
+> <summary>dict()</summary>
+> 
+> - dict()可接受 zip对象、键值对序列
+> 
+> ```
+> 键值对序列
+> ├── 元组列表
+> ├── 列表列表
+> └── 元组元组
+> ```
+> 
+> </details>
+
+```python
+import struct
+
+frame = struct.pack(">BHIf", 0xAA, 100, 12345, 25.5)
+
+# 事先准备字段字典
+fields = {
+    "header": None,
+    "length": None,
+    "device_id": None,
+    "temperature": None
+}
+
+# 获取字典的键
+keys = fields.keys()
+
+# 解包并赋值
+data = dict(zip(keys, struct.unpack(">BHIf", frame)))
+
+print(data)
+```
 
 </details>
