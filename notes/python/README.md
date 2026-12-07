@@ -258,6 +258,14 @@ name = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, 5)
 | `d.ncon` / `d.contact` | 接触点个数与数组（力、穿透深度） |
 | `d.time` | 仿真时间 |
 
+#### 获取关节位置
+
+```python
+def joint_pos(m, d, name):
+    jid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, name)
+    return d.qpos[m.jnt_qposadr[jid]]
+```
+
 ```python
 mujoco.mj_forward(m, d)     # 只算派生量（xpos/site_xpos/接触），不积分、不推进时间
 mujoco.mj_step(m, d)        # 一步完整仿真：力→加速度→积分→time += dt
