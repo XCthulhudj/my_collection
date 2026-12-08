@@ -1,4 +1,4 @@
-# <div align="center"> Git </div>
+# <div align="center"><a id="0"> Git </a></div>
 
 > 常见 Git 状态标记：
 > 
@@ -38,6 +38,7 @@ Git 目录索引
 - [12. 清理与忽略文件](#12-清理与忽略文件)
 - [13. 高级排查命令](#13-高级排查命令)
 - [Git 官方文档](https://git-scm.com/docs)
+- [常用指令](#常用指令)
 
 ---
 
@@ -591,3 +592,92 @@ git reset --hard def5678
 只要对应提交对象还存在，通常就能恢复。
 
 官方文档：[Git 官方命令文档](https://git-scm.com/docs?utm_source=chatgpt.com)
+
+---
+
+# <div align="center">[常用指令](#0)</div>
+
+```bash
+git clone --recurse-submodules URL
+git submodule add URL PATH
+git submodule update --init --recursive
+git submodule update --remote
+git submodule status
+git submodule init
+git submodule update
+git submodule foreach 'git fetch'
+git submodule foreach 'git status'
+
+git clean -f
+git clean -fd
+git clean -fdx
+git check-ignore -v 文件路径
+git rm --cached 文件路径
+git rm -r --cached .
+
+git branch -M name
+git branch
+git branch -a
+git branch -r
+git branch -v
+git switch dev
+git switch -c dev
+git branch -d dev
+git branch -D dev
+git branch -m old new
+
+git merge dev
+git merge --abort
+git merge --no-ff dev
+git rebase dev
+git rebase --abort
+
+git cherry-pick 提交ID
+git cherry-pick --abort
+git cherry-pick --no-commit 提交ID
+
+git remote add origin URL
+git remote remove origin
+git remote rename old new
+git remote set-url origin URL
+git remote set-head origin -a
+git remote show origin
+git ls-remote origin
+
+git fetch --all
+git pull --rebase
+git push -u 远程仓库名称 分支名称 (git push --set-upstream 远程仓库名称 分支名称)
+git push 远程仓库名称 --delete 分支名称
+git push --force-with-lease
+
+
+git log --oneline --graph --all
+git log -n 提交次数
+git log --author="张三"
+git log --since="2026-01-01"
+git show
+git show 提交ID
+git show --stat
+
+git restore .
+git restore --staged .
+git reset --soft HEAD~1
+git reset --mixed HEAD~1
+git reset --hard HEAD~1
+git revert 想要撤销的指定提交
+git commit --amend
+
+git stash push -m "描述"
+git stash list
+git stash pop
+git stash apply
+git stash drop
+git stash clear
+
+git tag
+git tag 标签名
+git tag -d 标签名
+git push origin 标签名
+git push origin --delete 标签名
+git push origin --tags
+```
