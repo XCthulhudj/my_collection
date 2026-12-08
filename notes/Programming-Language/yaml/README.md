@@ -1,6 +1,6 @@
 # YAML 笔记
 
-[← 返回笔记索引](../README.md)
+[← 返回笔记索引](../../README.md)
 
 YAML 常见于配置文件：CI、Ansible、Docker Compose、Kubernetes、Linux 设备树 binding 等。这里重点记语法符号、缩进规则和多行字符串，其他格式细节按需再补。
 

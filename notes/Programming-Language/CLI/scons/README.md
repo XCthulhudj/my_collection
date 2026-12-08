@@ -1,6 +1,6 @@
 # SCons 笔记
 
-[← 返回笔记索引](../README.md)
+[← 返回笔记索引](../../../README.md)
 
 SCons 是用 Python 写的构建工具：`SConstruct` 相当于 Makefile，但内容就是 Python 脚本，能直接调 `os`、`glob`、写函数。相比 make 最大的好处是不用管 Tab 缩进、依赖靠内容签名自动判断。
 
@@ -124,7 +124,7 @@ Return('program')                        # 把目标节点返回给主脚本
 
 ## 6. 实际构建输出
 
-在 `notes/scons/example/` 下执行 `scons -Q`，实测输出：
+在 `notes/Programming-Language/CLI/scons/example/` 下执行 `scons -Q`，实测输出：
 
 ```text
 g++ -o build\main.o -c -std=c++17 -Wall -O2 -DDEBUG -Iinc main.cpp
@@ -187,5 +187,5 @@ Install file: "build\main.exe" as "bin\main.exe"
 
 ## 10. 延伸
 
-- 入门外文：[SCons 使用教程（博客园）](https://www.cnblogs.com/dreamboy2000/p/15355410.html) —— 也收在 [websites.md](../../websites.md) 的参考文章里。
+- 入门外文：[SCons 使用教程（博客园）](https://www.cnblogs.com/dreamboy2000/p/15355410.html) —— 也收在 [websites.md](../../../../websites.md) 的参考文章里。
 - 官方文档：`man scons` 或 <https://scons.org/doc.php>，查某个 builder 的参数最准。

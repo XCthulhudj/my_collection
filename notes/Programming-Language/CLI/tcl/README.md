@@ -1,6 +1,6 @@
 # TCL 笔记
 
-[← 返回笔记索引](../README.md)
+[← 返回笔记索引](../../../README.md)
 
 Tcl（Tool Command Language）是一门脚本语言，主要在 EDA / FPGA 领域用得最多：Vivado、Vitis、Quartus 内部都自带 Tcl 解释器，Vivado 里几乎每个界面操作都有对应的 Tcl 命令，所以学 Zynq 绕不开它。
 

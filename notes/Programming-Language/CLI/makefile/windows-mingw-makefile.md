@@ -212,5 +212,5 @@ mingw32-make clean  # 清理后重建
 ## 12. 延伸
 
 - Makefile 基础（目标、依赖、变量、模式规则）：[makefile学习笔记.md](makefile学习笔记.md)
-- SCons（Python 语法的替代构建工具）：[notes/scons/](../scons/README.md)
+- SCons（Python 语法的替代构建工具）：[scons/](../scons/README.md)
 - 官方手册：<https://www.gnu.org/software/make/manual/make.html>

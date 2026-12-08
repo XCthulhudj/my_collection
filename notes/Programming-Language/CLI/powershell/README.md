@@ -1,6 +1,6 @@
 # PowerShell 脚本基础
 
-[← 返回笔记索引](../README.md)
+[← 返回笔记索引](../../../README.md)
 
 用最常见的 6 个语法写日常的项目构建、清理、复制、环境检查脚本。示例配合 [SCons 示例工程](../scons/example/) 讲解，脚本在 [example/](example/)，已实测运行。
 

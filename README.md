@@ -26,23 +26,32 @@
 
 ## 笔记与教程
 
+语言与命令行工具在 `notes/Programming-Language/` 下，系统 / 硬件 / 工程相关的在 `notes/` 顶层，完整结构见 [notes/README.md](notes/README.md)。
+
 | 主题 | 内容 | 入口 |
 |---|---|---|
-| Git | 常用命令速查（PDF，A4 两页） | [notes/git/](notes/git/README.md) |
+| ARM 启动汇编 | 读懂 STM32 启动文件：向量表、Reset_Handler、.data/.bss 搬运 | [notes/arm-startup/](notes/arm-startup/README.md) |
 | Linux / Ubuntu | 桌面快捷键速查（图片 + PDF，A4 单页） | [notes/linux/ubuntu/](notes/linux/ubuntu/README.md) |
-| Linux Shell | 常用命令速查：符号、文件、查找过滤、进程、网络、压缩、快捷键 | [notes/linux/shell/](notes/linux/shell/README.md) |
-| YAML | 语法符号、缩进、多行字符串、常见坑 | [notes/yaml/](notes/yaml/README.md) |
-| Tcl | 基本语法、列表与过程、Vivado 常用命令、常见坑 | [notes/tcl/](notes/tcl/README.md) |
-| Makefile | 基础语法 + Windows mingw32-make 实战（含可运行示例） | [notes/makefile/](notes/makefile/README.md) |
-| SCons | SConstruct/SConscript 写法、常用 API、可运行示例 | [notes/scons/](notes/scons/README.md) |
-| PowerShell | 输出/判断/循环/函数/删除/路径判断，含 clean.ps1 示例 | [notes/powershell/](notes/powershell/README.md) |
-| CMake | 最小工程、两种常用结构、常用函数与坑（含可运行示例） | [notes/cmake/](notes/cmake/README.md) |
+| NextPilot | bsps 目录说明（ndt/px4/sitl/qemu）、QEMU 仿真链路、入门顺序 | [notes/nextpilot/](notes/nextpilot/README.md) |
 | Windows 技巧 | 文件夹里直接开 cmd/powershell、地址栏与 Win+R 小技巧 | [notes/windows/](notes/windows/README.md) |
 | VS Code | 扩展推荐、推荐设置、项目级推荐配置 | [notes/vscode/](notes/vscode/README.md) |
-| ARM 启动汇编 | 读懂 STM32 启动文件：向量表、Reset_Handler、.data/.bss 搬运 | [notes/arm-startup/](notes/arm-startup/README.md) |
-| NextPilot | bsps 目录说明（ndt/px4/sitl/qemu）、QEMU 仿真链路、入门顺序 | [notes/nextpilot/](notes/nextpilot/README.md) |
-| MuJoCo XML | MJCF 标签与属性写法 | [notes/mujoco-xml/](notes/mujoco-xml/README.md) |
-| Python | 常用库索引、MuJoCo API、日常随记（推导式/格式化/异常/文件） | [notes/python/](notes/python/README.md) |
+
+### 编程语言与工具（`notes/Programming-Language/`）
+
+| 主题 | 内容 | 入口 |
+|---|---|---|
+| Python | 常用库索引、MuJoCo API、日常随记（推导式/格式化/异常/文件） | [python/](notes/Programming-Language/python/README.md) |
+| C / C++ | 待补充 | [C_Cplusplus/](notes/Programming-Language/C_Cplusplus/README.md) |
+| MuJoCo XML | MJCF 标签与属性写法 | [mujoco-xml/](notes/Programming-Language/mujoco-xml/README.md) |
+| YAML | 语法符号、缩进、多行字符串、常见坑 | [yaml/](notes/Programming-Language/yaml/README.md) |
+| Bash | Shell 常用命令速查 | [bash.md](notes/Programming-Language/CLI/bash.md) |
+| CMD / PowerShell / Ubuntu 对照 | 三个平台常用命令对照 | [对照表](notes/Programming-Language/CLI/CMD_PowerShell_Ubuntu_命令对照表.md) |
+| Git | 常用命令速查（PDF）与进阶笔记 | [git/](notes/Programming-Language/CLI/git/README.md) |
+| Makefile | 基础语法 + Windows mingw32-make 实战（含可运行示例） | [makefile/](notes/Programming-Language/CLI/makefile/README.md) |
+| CMake | 最小工程、两种常用结构、常用函数与坑（含可运行示例） | [cmake/](notes/Programming-Language/CLI/cmake/README.md) |
+| SCons | SConstruct/SConscript 写法、常用 API、可运行示例 | [scons/](notes/Programming-Language/CLI/scons/README.md) |
+| PowerShell | 输出/判断/循环/函数/删除/路径判断，含 clean.ps1 示例 | [powershell/](notes/Programming-Language/CLI/powershell/README.md) |
+| Tcl | 基本语法、列表与过程、Vivado 常用命令、常见坑 | [tcl/](notes/Programming-Language/CLI/tcl/README.md) |
 
 ## 使用建议
 
@@ -55,7 +64,7 @@
 ## 维护约定
 
 - **加网站：** 直接在 [websites.md](websites.md) 对应分类的表格里加一行，不需要新建文件。
-- **加笔记：** 在 `notes/` 下按主题建目录（英文小写短名，如 `git`、`stm32`），目录内放 `README.md` 做索引，再更新本页表格，写法见 [notes/README.md](notes/README.md)。
+- **加笔记：** 语言 / 工具类放 `notes/Programming-Language/`，其余放 `notes/` 顶层；按主题建目录（英文小写短名，如 `bash`、`stm32`），目录内放 `README.md` 做索引，再更新本页表格，写法见 [notes/README.md](notes/README.md)。
 - **加软件安装：** 在 [app/README.md](app/README.md) 里按「用途 / 版本选择 / 安装步骤 / 验证」四段补一节。
 - 生成的中间文件（PDF 预览图、日志等）不要提交；辅助脚本和临时产物统一放 `build/`，该目录已被 `.gitignore` 排除。
 - 改完 Markdown 后可跑一次 `powershell -ExecutionPolicy Bypass -File build\scripts\check-links.ps1` 校验本地链接。

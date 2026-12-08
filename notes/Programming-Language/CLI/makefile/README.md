@@ -1,6 +1,6 @@
 # Makefile 笔记
 
-[← 返回笔记索引](../README.md)
+[← 返回笔记索引](../../../README.md)
 
 Make 是 C/C++ 项目最常见的构建工具，这里放两篇：一篇是基础语法，一篇是 Windows 下 mingw32-make 的实战写法（带可运行示例）。
 

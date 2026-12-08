@@ -1,39 +1,67 @@
 # 笔记与教程
 
-按主题分目录存放，一个主题一个文件夹：`notes/<主题>/`。
-每个主题目录里放一份 `README.md` 作为入口说明，笔记正文和生成的文件都放在该目录内。
+按主题分目录存放。语言与命令行工具统一放在 `notes/Programming-Language/` 下，系统 / 硬件 / 工程相关的放在 `notes/` 顶层。
 
-## 现有主题
+## 目录结构
+
+```text
+notes/
+├── Programming-Language/          # 编程语言与命令行工具
+│   ├── CLI/                       # 各类命令行 / 构建工具
+│   │   ├── bash.md
+│   │   ├── CMD_PowerShell_Ubuntu_命令对照表.md
+│   │   ├── cmake/
+│   │   ├── git/
+│   │   ├── makefile/
+│   │   ├── powershell/
+│   │   ├── scons/
+│   │   └── tcl/
+│   ├── mujoco-xml/                # MJCF 模型描述
+│   ├── python/                    # Python 常用库与随记
+│   ├── C_Cplusplus/               # C / C++（待补充）
+│   └── yaml/
+├── arm-startup/                   # 读懂 STM32 启动文件
+├── linux/ubuntu/                  # Ubuntu 桌面快捷键
+├── nextpilot/                     # NextPilot bsps 与 QEMU 仿真
+├── Theory-Study/                  # 理论笔记（暂未成文）
+│   ├── Control-Theory/            # Classic / Modern / Robotic-Arm
+│   └── Mathematics/               # Practical-Mathematics / Signal-Analysis
+├── vscode/                        # 扩展推荐与设置
+└── windows/                       # Windows 使用技巧
+```
+
+## 主题索引
 
 | 主题 | 目录 | 内容 |
 |---|---|---|
-| Git | [git/](git/README.md) | 常用命令速查（PDF + HTML 源文件） |
+| ARM 启动汇编 | [arm-startup/](arm-startup/README.md) | 指示 vs 指令、寄存器、向量表、`.data/.bss` 搬运、常见坑 |
 | Linux / Ubuntu | [linux/ubuntu/](linux/ubuntu/README.md) | 桌面快捷键速查（图片 + PDF + HTML 源文件） |
-| Linux Shell | [linux/shell/](linux/shell/README.md) | 常用命令速查：符号、文件、查找过滤、进程、网络、压缩、快捷键 |
-| YAML | [yaml/](yaml/README.md) | 语法符号、缩进规则、多行字符串、常见坑 |
-| Tcl | [tcl/](tcl/README.md) | 基本语法、列表与过程、运行方式、Vivado 常用命令、常见坑 |
-| PowerShell | [powershell/](powershell/README.md) | 输出/判断/循环/函数/删除/路径判断，含 clean.ps1 实测示例 |
-| Makefile | [makefile/](makefile/README.md) | 基础语法 + Windows mingw32-make 实战（含可运行示例） |
-| SCons | [scons/](scons/README.md) | SConstruct/SConscript 写法、常用 API、增量构建、可运行示例 |
-| CMake | [cmake/](cmake/README.md) | 最小工程、单可执行/可执行+库两种结构、常用函数、现代写法与坑 |
-| Windows 技巧 | [windows/](windows/README.md) | 文件夹里直接开 cmd/powershell（Alt+D → cmd）、地址栏与 Win+R 技巧 |
+| NextPilot | [nextpilot/](nextpilot/README.md) | bsps 目录（ndt/px4/sitl+qemu）、QEMU 仿真链路、Kconfig 工具链 |
 | VS Code | [vscode/](vscode/README.md) | 扩展推荐（通用/C++/嵌入式/Python）、推荐设置、项目级推荐 |
-| ARM 启动汇编 | [arm-startup/](arm-startup/README.md) | 读懂 STM32 启动文件：指示 vs 指令、寄存器、向量表、.data/.bss 搬运、坑 |
-| NextPilot | [nextpilot/](nextpilot/README.md) | bsps 目录（ndt/px4/sitl+qemu）、QEMU 仿真链路、Kconfig 工具链、入门顺序 |
-| MuJoCo XML | [mujoco-xml/](mujoco-xml/README.md) | MJCF 主要标签与常用属性写法（模型配置、asset、worldbody 等） |
-| Python | [python/](python/README.md) | 常用库索引、MuJoCo API（第 5 节）、日常随记（推导式/格式化/异常/文件等） |
+| Windows 技巧 | [windows/](windows/README.md) | 文件夹里直接开 cmd/powershell、地址栏与 Win+R 技巧 |
+| 理论笔记 | `Theory-Study/` | 控制理论（经典 / 现代 / 机械臂）、数学（工程数学 / 信号分析），目录已建、内容待补 |
+
+### 编程语言与工具（`Programming-Language/`）
+
+| 主题 | 入口 | 内容 |
+|---|---|---|
+| Python | [python/](Programming-Language/python/README.md) | 常用库索引、MuJoCo API（第 5 节）、日常随记 |
+| C / C++ | [C_Cplusplus/](Programming-Language/C_Cplusplus/README.md) | 待补充 |
+| MuJoCo XML | [mujoco-xml/](Programming-Language/mujoco-xml/README.md) | MJCF 主要标签与属性写法 |
+| YAML | [yaml/](Programming-Language/yaml/README.md) | 语法符号、缩进规则、多行字符串、常见坑 |
+| Bash | [bash.md](Programming-Language/CLI/bash.md) | Shell 常用命令速查 |
+| CMD / PowerShell / Ubuntu 对照 | [对照表](Programming-Language/CLI/CMD_PowerShell_Ubuntu_命令对照表.md) | 三个平台常用命令对照 |
+| Git | [git/](Programming-Language/CLI/git/README.md) | 常用命令速查（PDF）与进阶笔记 |
+| Makefile | [makefile/](Programming-Language/CLI/makefile/README.md) | 基础语法 + Windows `mingw32-make` 实战（含可运行示例） |
+| CMake | [cmake/](Programming-Language/CLI/cmake/README.md) | 最小工程、单可执行 / 可执行+库、常用函数与坑（含示例） |
+| SCons | [scons/](Programming-Language/CLI/scons/README.md) | `SConstruct` / `SConscript` 写法、常用 API、可运行示例 |
+| PowerShell | [powershell/](Programming-Language/CLI/powershell/README.md) | 输出/判断/循环/函数/删除/路径判断，含 `clean.ps1` 示例 |
+| Tcl | [tcl/](Programming-Language/CLI/tcl/README.md) | 基本语法、列表与过程、Vivado 常用命令、常见坑 |
 
 ## 新增主题的做法
 
-```
-notes/
-└─ 新主题/
-   ├─ README.md          # 主题说明 + 笔记索引
-   ├─ 笔记正文.md         # 可多篇
-   └─ 附件/              # 图片、PDF 等
-```
-
-1. 建目录时用英文小写短名（如 `git`、`stm32`、`pcb`），避免中文路径在命令里转义麻烦。
-2. 在 `README.md` 里写清：这个主题记什么、有哪些文件、如何更新。
-3. 由 HTML / Markdown 生成的 PDF，请把源文件一并保留，方便以后修改。
-4. 回到本页面的「现有主题」表格补一行。
+1. 语言、命令行工具类放 `notes/Programming-Language/` 下；系统、硬件、工程类放 `notes/` 顶层。
+2. 一个主题一个目录，目录内放 `README.md` 作入口，笔记正文和生成的文件（PDF、图片、示例工程）都放进去。
+3. 目录名用英文小写短名（如 `bash`、`stm32`、`pcb`），避免中文路径在命令里转义麻烦。
+4. 由 HTML / Markdown 生成的 PDF，把源文件一并保留，方便以后修改。
+5. 回到本页面的索引表格补一行。

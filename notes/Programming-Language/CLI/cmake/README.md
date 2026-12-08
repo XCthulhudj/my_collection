@@ -1,6 +1,6 @@
 # CMake 笔记
 
-[← 返回笔记索引](../README.md)
+[← 返回笔记索引](../../../README.md)
 
 CMake 不直接编译，而是**读 `CMakeLists.txt` 生成别的构建系统**（Windows 上默认生成 Visual Studio 工程或 Ninja 文件），再交给真正的构建工具去编。所以流程永远是两步：先 configure（生成），再 build（编译）。
 

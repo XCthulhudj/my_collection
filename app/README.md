@@ -12,6 +12,7 @@
 | [Git](#git) | 最新稳定 2.x | 版本控制、拉代码 | 官网 Git for Windows |
 | [CMake](#cmake) | 3.20 以上（新项目 3.27+） | 生成构建文件（配合 make / VS / Ninja） | 官网 msi 安装包 |
 | [Arm GNU Toolchain](#arm-gnu-toolchain) | 13.x rel（arm-none-eabi） | 交叉编译 STM32 等 Cortex-M 裸机程序 | 官方 zip/msi，解压后加 PATH |
+| [RT-Thread Env](#rt-thread-env) | Env 2.x（Python 3） | RT-Thread 的命令行开发环境：`scons` 编译、`menuconfig` 配置、`pkgs` 装软件包 | 官网下载 Env 工具（绿色包，自带 Python/SCons/GCC） |
 | [MuJoCo](#mujoco) | PyPI 最新稳定版 | 物理仿真、机器人 / 强化学习 | `pip install mujoco` |
 
 > 版本号会变，这里记的是"选哪个系列"的原则；具体小版本以官网为准。
@@ -124,7 +125,7 @@ cmake -S . -B build          # 配置
 cmake --build build          # 编译
 ```
 
-详见 [CMake 笔记](../notes/cmake/README.md)。
+详见 [CMake 笔记](../notes/Programming-Language/CLI/cmake/README.md)。
 
 ## Arm GNU Toolchain
 
@@ -160,6 +161,54 @@ arm-none-eabi-size --version
 ```
 
 **配套工具：** `arm-none-eabi-objcopy`（转 bin/hex）、`arm-none-eabi-size`（看 flash/ram 占用）、`arm-none-eabi-objdump`（反汇编）。
+
+## RT-Thread Env
+
+**干什么用：** RT-Thread 官方的一体化命令行开发环境（绿色包，解压即用）。里面打包好了 `scons`、Python、ARM GCC 交叉编译器和 `kconfiglib`，主要干三件事：
+
+| 命令 | 作用 |
+|---|---|
+| `scons` / `scons -j10` | 按当前 BSP 的 `SConstruct` / `SConscript` 编译工程，产出 `.elf` / `.bin` |
+| `menuconfig` | 图形化配置界面（Kconfig），改完生成 `.config` 和 `rtconfig.h` |
+| `pkgs --update` | 拉取 / 更新软件包（在线包管理） |
+
+所以它本质上是**"RT-Thread 版的构建 + 配置工具链"**。NextPilot 这类基于 RT-Thread 的项目也是靠它编的，例如 `bsps/sitl/qemu` 里的 `scons -j10`（见 [NextPilot 笔记](../notes/nextpilot/README.md)）。
+
+**选哪个版本：** Env 的版本和 Python 版本是绑定的，必须和 RT-Thread 内核版本对上，否则 `scons` / `menuconfig` 会直接报语法错或模块找不到。
+
+| Env 版本 | Python | RT-Thread 适用情况 |
+|---|---|---|
+| Env 1.2.3 | Python 2 | 较早期版本 |
+| Env 1.5.x | Python 2 | RT-Thread 5.1.0 及以前版本 |
+| Env 2.x | Python 3 | RT-Thread 5.1.0 之后及 master |
+
+为什么不能混：Env 内置的 `scons`、`kconfiglib`、菜单脚本都是 Python 代码，Python 2 和 Python 3 的语法、字符串处理、依赖模块不兼容。拿 Env 1.5.x 去编 5.1.0 之后的源码（或反过来）常见两类症状：`SyntaxError`、`ModuleNotFoundError`、menuconfig 打不开或打开后选项错乱。
+
+**选型建议：**
+
+- 新工程 / 拉 master 分支：直接用 **Env 2.x**；
+- 维护老工程（≤ RT-Thread 5.1.0）：用 **Env 1.5.x**；
+- 记不清内核版本时，先看工程目录 `rtthread.h` 里的版本号，再决定 Env 版本。
+
+**安装与使用：**
+
+1. 官网下载 Env 工具包（绿色版）解压，例如 `D:\Tools\env`；
+2. 双击 `env.exe`（或在工程目录右键「ConEmu Here」）打开它的终端，**所有命令都在这个终端里敲**；
+3. `cd` 到 BSP 目录（如 `bsp\stm32\stm32f427-xxx`），执行 `menuconfig` 配置、`scons -j10` 编译。
+
+**验证：**
+
+```text
+scons --version          # 能打印 SCons 版本
+python --version         # Env 自带的 Python 版本（2.x 或 3.x）
+menuconfig               # 能正常打开配置界面
+```
+
+**注意：**
+
+- **别和自己另装的 Python（如 `C:\Users\.venvs\ai_env`）混用**：Env 的脚本依赖它自带的解释器和包，混着用容易出现"pip 装了但 Env 找不到"的情况；
+- `menuconfig` 在 Windows 上依赖 `curses`（用的是 Env 内置的 `windows-curses`），如果是自己配的 Python 环境跑 kconfiglib，需要 `pip install windows-curses`；
+- Env 里的 GCC 版本较老，编新版芯片或需要 C++17 时，可以改成用自己装的 [Arm GNU Toolchain](#arm-gnu-toolchain)，在 `rtconfig.py` 里指定工具链前缀与路径。
 
 ## MuJoCo
 
