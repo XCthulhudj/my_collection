@@ -63,6 +63,41 @@
 
 # <a id="1">cmd</a>
 
+<details>
+<summary>通过.bat脚本运行程序：</summary>
+
+> `start` 用来启动一个应用，使用方式：start 程序名 <br>
+> `cmd /k` cmd后面的命令执行完后不关闭窗口 <br>
+> `cmd /c` 执行完cmd命令后关闭窗口 <br>
+
+```bat
+start cmd /k "cd/d D:\AA\service\redis &&redis-server.exe redis.windows.conf &&taskkill /f /t /im cmd.exe"
+
+start cmd /k "cd/d D:\AA\service\zookeeper-3.4.8\bin &&zkServer.cmd &&taskkill /f /t /im cmd.exe"
+
+start cmd /c "cd/d D:\tmp\tomcat8\bin &&startup.bat"
+```
+
+> 打开vscode <br>
+
+```bat
+@echo off
+
+start code "D:\Data\FPGA\co2_laser"
+
+start code "D:\Data\FPGA\AI"
+
+start code "D:\Data\Vscode\Demo_Project"
+
+start code "D:\Data\Vscode\my_collection"
+
+pause
+
+exit
+```
+
+</details>
+
 ---
 
 # <a id="2">powershell</a>

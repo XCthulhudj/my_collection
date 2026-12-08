@@ -18,16 +18,3 @@
 3. `-u` / `-m` / `-M` / `commit -m` 参数辨析
 4. 两种典型场景：本地项目首次上传、云端改名后改远程地址
 5. 提交说明的常见写法
-
-## 重新生成 PDF
-
-在仓库根目录执行：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File build\scripts\html-to-pdf.ps1 `
-  -InputHtml notes\git\git-cheatsheet.html `
-  -OutputPdf "notes\git\Git常用命令速查.pdf"
-```
-
-排版说明：PDF 分页由 HTML 里的 `@page` 规则与 `page-break-before` 控制，
-第二页固定从「三、三个容易混淆的参数」开始。
