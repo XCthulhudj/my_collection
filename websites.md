@@ -87,6 +87,7 @@
 | Ubuntu 更换国内镜像源（CSDN · 番茄牛肉~） | <https://blog.csdn.net/weixin_42419823/article/details/137748486> | 换源实操：备份 `/etc/apt/sources.list` → `sed` 批量替换或手动写入阿里 / 清华 / 中科大 / 网易源 → `apt update && upgrade`。附带各版本代号（noble / jammy / focal / bionic）和 vim 无权限保存的 `:w !sudo tee %` 技巧。 |
 | 【Ubuntu 20.04】如何安装软件（CSDN · 猫巳） | <https://blog.csdn.net/qq_31635851/article/details/123895109> | 装软件的五种方式：软件商店、`apt`（含 apt 与 apt-get 对照表、`apt -f install` 修复损坏包）、`snap`、`dpkg -i` 装 deb 包、源码 `./configure && make && sudo make install`。换源之后按这篇装软件最顺手。 |
 | 使用 VS Code 开发 RT-Thread（RT-Thread 官方文档 · AN0021） | <https://www.rt-thread.org/document/site/#/rt-thread-version/rt-thread-standard/application-note/setup/qemu/vscode/an0021-qemu-vscode> | RT-Thread 应用笔记 AN0021：用 QEMU 跑 RT-Thread 并配 VS Code 开发环境（工程配置、编译、调试），没有开发板也能把 RTOS 跑起来。和 NextPilot 的 `bsps/sitl/qemu` 是同一套思路，可对照看。 |
+| 路径规划算法学习路线（CSDN · gitblog_00508） | <https://blog.csdn.net/gitblog_00508/article/details/160248799> | 机器人路径规划入门路线：A\* / Dijkstra / D\* Lite / RRT / RRT\* / BFS·DFS 按场景选型、复杂度与路径质量对比、四步学习计划，并以开源的 PathPlanning 项目（30+ 算法带动画演示）为主线讲模块结构与示例代码。**注意**：原文声明部分内容由 AI 辅助生成，具体实现以项目源码为准。 |
 
 ---
 
