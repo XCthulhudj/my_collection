@@ -161,7 +161,7 @@ screen /dev/ttyUSB0 115200   # 串口终端（也可 minicom）
 | `Ctrl+U` / `Ctrl+K` / `Ctrl+W` | 删到行首 / 删到行尾 / 删一个词 |
 | `!!` / `sudo !!` | 重复上一条 / 用 sudo 重跑上一条 |
 
-> **终端里的复制粘贴是 `Ctrl+Shift+C` / `Ctrl+Shift+V`**，因为 `Ctrl+C` 被"中断当前命令"占用了。这条踩坑最多，详见 [Ubuntu 快捷键笔记](../../linux/ubuntu/README.md)。
+> **终端里的复制粘贴是 `Ctrl+Shift+C` / `Ctrl+Shift+V`**，因为 `Ctrl+C` 被"中断当前命令"占用了。这条踩坑最多，详见 [Ubuntu 快捷键笔记](../ubuntu/README.md)。
 
 ## 面试最容易被追问的
 
