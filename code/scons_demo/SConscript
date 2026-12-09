@@ -1,0 +1,13 @@
+Import('env')
+
+src_files = [
+    'main.cpp',
+    'src/usr_math.c'
+]
+
+program = env.Program(
+    '../build/main', # 可执行文件位置 main是名称
+    src_files
+)
+
+Return('program')
