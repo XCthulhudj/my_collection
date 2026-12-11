@@ -11,6 +11,21 @@
 
 #### 2. S曲线（S-curve Acceleration）
 
+> 梯形：加速->匀速->减速 <br>
+> S曲线：加加速（T<sub>1</sub>）->匀加速（T<sub>2</sub>）->减加速（T<sub>3</sub>）->匀速（T<sub>4</sub>）->加减速（T<sub>5</sub>）->匀减速（T<sub>6</sub>）->减减速（T<sub>7</sub>） <br>
+> ![trajectory4](./pictures/trajectory4.png) <br>
+> ![trajectory5](./pictures/trajectory5.jpg) <br>
+> <br>
+> **加速度与时间的关系函数（作为分段函数处理，可以引入tau变量作为相对某一时刻而言的时间）:** <br>
+> <br>
+> ![trajectory6](./pictures/trajectory6.PNG) <br>
+> 上式中：J > 0，tau<sub>3</sub> = t - t<sub>2</sub> <br>
+> <br>
+> **确定整个运动过程，只需三个最基本的系统参数：**<br>
+> - `最大速度` ***v<sub>max</sub>*** : 反映了系统的最大运行能力 <br>
+> - `最大加速度` ***a<sub>max</sub>*** : 反映了系统的最大加减速能力 <br>
+> - `加加速度` ***J*** : 反映了系统的柔性（柔性越大，过充越大，运行时间越短） <br>
+
 #### 3. 直线插补（Linear Interpolation）
 
 计算运动过程每个时刻的目标坐标 <br>
@@ -36,8 +51,37 @@
 
 #### 4. 圆弧插补（Circular Interpolation）
 
+> ![trajectory7](./pictures/trajectory7.PNG) <br>
+> ![trajectory8](./pictures/trajectory8.PNG) <br>
 
 #### 5. 多项式轨迹规划（Polynomial Trajectory Planning）
+
+五次多项式规划的位移方程：
+```
+s = c0 + c1 * t + c2 * t^2 + c3 * t^3 + c4 * t^4 + c5 * t^5
+```
+
+6个系数，需要六个方程联立求解，方程组可以通过以下6个条件得到：
+```
+s(0) = 0 %起始位移为零
+s(T) = s %终点位移为s
+v(0) = 0 %起始速度为零（零速启动）
+v(T) = 0 %终点速度为零（零速停止）
+a(0) = 0 %起始加速度为零（零加速度启动，柔顺、冲击小）
+a(T) = 0 %终点加速度为零（零加速度停止，柔顺、冲击小）
+```
+
+同时需要计算未知数`T`，即**运动时间**：
+
+> 1. 计算速度最大值（始末时刻及速度导数等于零的时刻），得到位移、运动时间T_v和速度最大值的关系； <br>
+
+> 2. 计算加速度最大值（始末时刻及加速度导数等于零的时刻），得到位移、运动时间T_a和加速度最大值的关系； <br>
+
+> 3. 计算跃度最大值（始末时刻及跃度导数等于零的时刻），得到位移、运动时间T_j和跃度最大值的关系。 <br>
+
+```
+https://zhuanlan.zhihu.com/p/693958852
+```
 
 #### 6. 速度前瞻（Look-ahead Planning）
 
