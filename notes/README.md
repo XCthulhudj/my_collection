@@ -23,9 +23,10 @@ notes/
 ├── arm-startup/                   # 读懂 STM32 启动文件
 ├── linux/ubuntu/                  # Ubuntu 桌面快捷键
 ├── nextpilot/                     # NextPilot bsps 与 QEMU 仿真
-├── Theory-Study/                  # 理论笔记（暂未成文）
-│   ├── Control-Theory/            # Classic / Modern / Robotic-Arm
-│   └── Mathematics/               # Practical-Mathematics / Signal-Analysis
+├── Theory-Study/                  # 理论笔记
+│   ├── Basic-Defination/          # 力、电等基础定义
+│   ├── Control-Theory/            # 经典 / 现代 / 机械臂 / 轨迹规划（含 sim/ MATLAB 程序）
+│   └── Mathematics/               # Practical-Mathematics / Signal-Analysis（待补）
 ├── vscode/                        # 扩展推荐与设置
 └── windows/                       # Windows 使用技巧
 ```
@@ -39,7 +40,7 @@ notes/
 | NextPilot | [nextpilot/](nextpilot/README.md) | bsps 目录（ndt/px4/sitl+qemu）、QEMU 仿真链路、Kconfig 工具链 |
 | VS Code | [vscode/](vscode/README.md) | 扩展推荐（通用/C++/嵌入式/Python）、推荐设置、项目级推荐 |
 | Windows 技巧 | [windows/](windows/README.md) | 文件夹里直接开 cmd/powershell、地址栏与 Win+R 技巧 |
-| 理论笔记 | `Theory-Study/` | 控制理论（经典 / 现代 / 机械臂）、数学（工程数学 / 信号分析），目录已建、内容待补 |
+| 理论笔记 | `Theory-Study/` | 控制理论（经典 / 现代 / 机械臂 / [轨迹规划](Theory-Study/Control-Theory/trajectory-planning.md) + [MATLAB 仿真](Theory-Study/Control-Theory/sim/README.md)）、基础定义；数学目录待补 |
 
 ### 编程语言与工具（`Programming-Language/`）
 

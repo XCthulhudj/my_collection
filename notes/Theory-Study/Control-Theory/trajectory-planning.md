@@ -24,7 +24,7 @@
 > **确定整个运动过程，只需三个最基本的系统参数：**<br>
 > - `最大速度` ***v<sub>max</sub>*** : 反映了系统的最大运行能力 <br>
 > - `最大加速度` ***a<sub>max</sub>*** : 反映了系统的最大加减速能力 <br>
-> - `加加速度` ***J*** : 反映了系统的柔性（柔性越大，过充越大，运行时间越短） <br>
+> - `加加速度` ***J*** : 反映了系统的柔性（柔性越大，过冲越大，运行时间越短） <br>
 
 #### 3. 直线插补（Linear Interpolation）
 
@@ -79,10 +79,18 @@ a(T) = 0 %终点加速度为零（零加速度停止，柔顺、冲击小）
 
 > 3. 计算跃度最大值（始末时刻及跃度导数等于零的时刻），得到位移、运动时间T_j和跃度最大值的关系。 <br>
 
+对于某一款机器人，都有其运动性能参数，如最大速度v_max、最大加速度a_max和最大跃度j_max。分别假设运动过程中达到了最大速度、最大加速度和最大跃度，可以得到三种时间，公式如下：
 ```
-https://zhuanlan.zhihu.com/p/693958852
+T_v = 15 * s / (8 * v_max); 
+T_a = sqrt(10 * s / (sqrt(3) * a_max)); 
+T_j = (60 * s / j_max) ^ (1/3);
 ```
+
+此时再去解方程组，即可得到多项式系数，完成5次多项式规划的创建，更新时只需将时间t代入位移方程即可得到每个时刻的位移。
 
 #### 6. 速度前瞻（Look-ahead Planning）
 
-
+> ![trajectory9](./pictures/trajectory9.PNG) <br>
+> ![trajectory10](./pictures/trajectory10.PNG) <br>
+> ![trajectory11](./pictures/trajectory11.PNG) <br>
+> ![trajectory12](./pictures/trajectory12.PNG) <br>

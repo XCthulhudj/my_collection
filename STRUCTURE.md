@@ -52,9 +52,10 @@ notes/
 ├── arm-startup/                     # 读懂 STM32 启动文件（汇编）
 ├── linux/ubuntu/                    # Ubuntu 桌面快捷键（md + png + pdf + html）
 ├── nextpilot/                       # NextPilot bsps 与 QEMU 仿真
-├── Theory-Study/                    # 理论笔记（目录已建，内容待补）
-│   ├── Control-Theory/              # Classic / Modern / Robotic-Arm
-│   └── Mathematics/                 # Practical-Mathematics / Signal-Analysis
+├── Theory-Study/                    # 理论笔记
+│   ├── Basic-Defination/            # 力、电等基础定义
+│   ├── Control-Theory/              # 经典 / 现代 / 机械臂 / 轨迹规划，sim/ 放 MATLAB 程序
+│   └── Mathematics/                 # Practical-Mathematics / Signal-Analysis（待补）
 ├── vscode/                          # VS Code 扩展推荐与设置
 └── windows/                         # Windows 使用技巧
 ```
@@ -107,7 +108,7 @@ Python 统一用虚拟环境 `C:\Users\.venvs\ai_env`（已装 mujoco、pymupdf�
 
 | 项 | 状态 |
 |---|---|
-| `notes/Theory-Study/` | 目录已建（控制理论、数学），还没有正文 |
+| `notes/Theory-Study/` | 控制理论已有轨迹规划笔记 + `sim/` 下的 MATLAB 程序（自带 `selftest_trajectory` 自检）；数学目录待补 |
 | `notes/Programming-Language/C_Cplusplus/` | 刚开始写（C 语法 / 官方库） |
 | `notes/Programming-Language/CLI/bash.md` | 内含一处指向 `../ubuntu/README.md` 的相对链接，目标目录已移到 `notes/linux/ubuntu/`；按"不改手写笔记"约定保留原样，校验脚本会报这一条 |
 | `rt-thread/` | 子模块（v5.1.x），初始化后约 4.6 万个文件，不计入链接校验 |
