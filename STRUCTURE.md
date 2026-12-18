@@ -94,7 +94,7 @@ powershell -ExecutionPolicy Bypass -File build\scripts\check-links.ps1
 | `scripts/check-links.ps1` | 校验所有 Markdown 里的本地相对链接 |
 | `config/` | 脚本配套的配置样例 |
 
-Python 统一用虚拟环境 `C:\Users\.venvs\ai_env`（已装 mujoco、pymupdf），不要用全局解释器。
+Python 统一用虚拟环境 `.venv`
 
 ## 7. 维护约定
 

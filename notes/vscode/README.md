@@ -108,7 +108,7 @@ VS Code 里装了上表的 `editorconfig.editorconfig` 扩展后自动生效，�
 | Pylance | `ms-python.vscode-pylance` | 类型检查与补全，Python 体验的一半靠它 |
 | Jupyter | `ms-toolsai.jupyter` | 直接在 VS Code 里跑 `.ipynb`，做仿真数据分析很方便 |
 
-装 MuJoCo 时建议用虚拟环境，VS Code 右下角选解释器指向 `.venv\Scripts\python.exe`，别用全局的。
+项目统一使用仓库根目录的 `.venv`：装 MuJoCo 等包都用它，VS Code 右下角选解释器指向 `.venv\Scripts\python.exe`，别用全局的。
 
 ## 6. 配置 / 文档 / 其他
 

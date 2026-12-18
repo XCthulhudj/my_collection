@@ -48,6 +48,7 @@
 | 网站 | 链接 | 主要用途 |
 |---|---|---|
 | 石头干货箱（QQStone） | <https://qqstone.top/> | 软件与技术资源整理网站，包含 Windows 常用软件、科研工具、开发编程工具以及部分使用教程。下载软件时建议核对软件来源、版本和授权信息，优先选择软件官方渠道。 |
+| Netlify（团队 xcthulhudj 的 Projects 控制台） | <https://app.netlify.com/teams/xcthulhudj/projects> | Web 应用 / 静态网站托管与部署平台：连接 Git 仓库后推送即可自动构建部署，支持 Deploy Previews、CDN、Serverless / Edge Functions 等。当前链接为团队 xcthulhudj 的 Projects 列表，需登录 Netlify 账号。 |
 
 ## 代码托管与协作
 
@@ -90,6 +91,8 @@
 | 使用 VS Code 开发 RT-Thread（RT-Thread 官方文档 · AN0021） | <https://www.rt-thread.org/document/site/#/rt-thread-version/rt-thread-standard/application-note/setup/qemu/vscode/an0021-qemu-vscode> | RT-Thread 应用笔记 AN0021：用 QEMU 跑 RT-Thread 并配 VS Code 开发环境（工程配置、编译、调试），没有开发板也能把 RTOS 跑起来。和 NextPilot 的 `bsps/sitl/qemu` 是同一套思路，可对照看。 |
 | 路径规划算法学习路线（CSDN · gitblog_00508） | <https://blog.csdn.net/gitblog_00508/article/details/160248799> | 机器人路径规划入门路线：A\* / Dijkstra / D\* Lite / RRT / RRT\* / BFS·DFS 按场景选型、复杂度与路径质量对比、四步学习计划，并以开源的 PathPlanning 项目（30+ 算法带动画演示）为主线讲模块结构与示例代码。**注意**：原文声明部分内容由 AI 辅助生成，具体实现以项目源码为准。 |
 | WSL2 安装教程（知乎专栏） | <https://zhuanlan.zhihu.com/p/475021546> | Windows 上装 WSL2：开启 WSL 与虚拟机平台（`dism`/`启用或关闭 Windows 功能`）、安装 WSL2 内核更新、用 `wsl --set-default-version 2` 切到 WSL2、装 Linux 发行版并配置，常见报错（虚拟化未开、0x80370102 等）的处理。 |
+| Windows 终极开发环境：WSL2 从零到一实战指南（知乎 · 香生享IT） | <https://zhuanlan.zhihu.com/p/1961718875029758545> | WSL2 入门到实战：概念与轻量级 Hyper-V 原理、Windows 11 下 `wsl --install` 一键安装、`\\wsl$` 与 `/mnt/` 文件互通、VS Code Remote - WSL 开发、localhost 端口转发，以及 `wsl --update` / `--shutdown` / `--status` 日常维护。 |
+| WSL 修改默认安装目录到其他盘（博客园 · 闲云-野鹤） | <https://www.cnblogs.com/tl542475736/p/14855863.html> | 把 WSL 发行版从系统盘迁到其他盘：`wsl -l --all -v` 查分发版 → `wsl --export` 导出为 tar 备份 → `wsl --unregister` 注销 → `wsl --import` 重新导入到目标目录（如 `D:\wsl-ubuntu20.04`）→ `ubuntu2004 config --default-user` 恢复默认登录用户。注意 `--unregister` 会注销原分发版，操作前务必备份。 |
 | KiCad 官方文档（中 / 英） | <https://docs.kicad.org/> | 开源 EDA 的官方手册：入门教程、原理图 / PCB 设计、符号与封装库、`kicad-cli` 命令行、Python 脚本接口。按版本分 9.0 / 10.0 等目录，也有简体中文。 |
 | 华秋 KiCad 发行版 | <https://kicad.eda.cn/> | 基于官方的 KiCad 国内发行版，下载源在国内（速度快），版本说明见站点里的发布页；配套嘉立创插件方便出 Gerber / BOM 和打样下单。 |
 

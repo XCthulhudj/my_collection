@@ -51,16 +51,18 @@ pip --version
 
 **常用配置：**
 
+项目统一使用仓库根目录下的 `.venv`（解释器 `.venv\Scripts\python.exe`，已在 `.gitignore` 中忽略，不入库），不要用全局解释器。
+
 ```powershell
+# 在仓库根目录创建项目虚拟环境
+python -m venv .venv
+.venv\Scripts\Activate.ps1   # 若被策略拦，先 Set-ExecutionPolicy -Scope Process Bypass
+
+$py = ".venv\Scripts\python.exe"
+
 # 国内 pip 镜像（一次性使用）
 & $py -m pip install mujoco -i https://pypi.tuna.tsinghua.edu.cn/simple
-
-# 推荐把环境放固定位置，所有项目共用一个，省得每处都装一遍
-python -m venv C:\Users\.venvs\ai_env
-C:\Users\.venvs\ai_env\Scripts\Activate.ps1   # 若被策略拦，先 Set-ExecutionPolicy -Scope Process Bypass
 ```
-
-用固定虚拟环境的好处：换项目不用重装，也不会污染全局解释器。本机就是 `C:\Users\.venvs\ai_env`（Python 3.13 + mujoco + pymupdf）。
 
 > 若某个包在新版本 Python 上装不上，再单独建 3.11/3.12 的虚拟环境，别退回去用全局。
 
@@ -207,7 +209,7 @@ menuconfig               # 能正常打开配置界面
 
 **注意：**
 
-- **别和自己另装的 Python（如 `C:\Users\.venvs\ai_env`）混用**：Env 的脚本依赖它自带的解释器和包，混着用容易出现"pip 装了但 Env 找不到"的情况；
+- **别和项目虚拟环境 `.venv` 里的 Python 混用**：Env 的脚本依赖它自带的解释器和包，混着用容易出现"pip 装了但 Env 找不到"的情况；
 - `menuconfig` 在 Windows 上依赖 `curses`（用的是 Env 内置的 `windows-curses`），如果是自己配的 Python 环境跑 kconfiglib，需要 `pip install windows-curses`；
 - Env 里的 GCC 版本较老，编新版芯片或需要 C++17 时，可以改成用自己装的 [Arm GNU Toolchain](#arm-gnu-toolchain)，在 `rtconfig.py` 里指定工具链前缀与路径。
 
@@ -223,13 +225,15 @@ menuconfig               # 能正常打开配置界面
 
 **安装：**
 
-```powershell
-# 用固定的虚拟环境（本机是 C:\Users\.venvs\ai_env）
-$py = "C:\Users\.venvs\ai_env\Scripts\python.exe"
-& $py -m pip install mujoco
+在仓库根目录执行：
 
-# 没有现成环境时先建一个
-python -m venv C:\Users\.venvs\ai_env
+```powershell
+# 没有现成环境时先建一个项目虚拟环境
+python -m venv .venv
+
+# 项目统一使用仓库根目录的 .venv
+$py = ".venv\Scripts\python.exe"
+& $py -m pip install mujoco
 ```
 
 **验证：**
@@ -288,8 +292,10 @@ kicad-cli --version                 # 命令行可用（若不在 PATH，去安�
 
 ## 装完统一检查
 
+在仓库根目录执行：
+
 ```powershell
-$py = "C:\Users\.venvs\ai_env\Scripts\python.exe"
+$py = ".venv\Scripts\python.exe"
 
 & $py --version
 git --version
