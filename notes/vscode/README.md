@@ -36,6 +36,46 @@ code --list-extensions > my-extensions.txt
 
 > Error Lens 装上会明显提高可读性；GitLens 功能多，嫌重可以只在需要看 blame 的时候开。
 
+### 2.1 EditorConfig 是干什么的
+
+EditorConfig 是一套**编辑器中立**的风格约定：项目根目录放一个 `.editorconfig`，所有编辑器打开项目文件时照着它设置缩进、换行符、编码。解决的是"A 用 Tab、B 用 4 空格、C 提交了 CRLF"这种无意义的 diff。
+
+它**只管编辑器行为**（缩进、换行、编码、行尾空格、末尾空行、行宽），不排版代码、不检查语法，也替代不了 clang-format / Prettier——开了 `editor.formatOnSave` 时真正排版的是格式化器，EditorConfig 只负责"用哪种风格"。
+
+规则按区间匹配，从文件所在目录往上找，越近越优先；`root = true` 表示不再往上找。仓库根目录可以放这样一份：
+
+```ini
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Markdown 的硬换行靠行尾空格，不能删
+[*.md]
+trim_trailing_whitespace = false
+
+# Makefile 必须 Tab —— 这条能防住最容易踩的坑
+[Makefile]
+indent_style = tab
+
+# JSON / YAML 通常 2 空格
+[*.{json,yml,yaml}]
+indent_size = 2
+```
+
+VS Code 里装了上表的 `editorconfig.editorconfig` 扩展后自动生效，无需配置；支持 `indent_style`、`indent_size`、`tab_width`、`end_of_line`、`charset`、`trim_trailing_whitespace`、`insert_final_newline`、`max_line_length`。
+
+三点注意：
+
+- VS Code **本身不解析** `.editorconfig`，不装扩展就完全不生效（Visual Studio 完整版 IDE、JetBrains 系原生支持）；
+- `trim_trailing_whitespace`、`insert_final_newline` 是**保存时**由扩展处理的；
+- 就算有 `[Makefile] indent_style = tab`，从别处粘贴进 Makefile 的内容仍可能被改写，改完还是要确认缩进是 Tab（配合 `renderWhitespace: boundary` 一眼就能看出来）。
+
 ## 3. C / C++ 与构建
 
 | 扩展 | 扩展 ID | 作用 | 备注 |
