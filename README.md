@@ -8,7 +8,7 @@
 |---|---|
 | [websites.md](websites.md) | 网站收藏，按 6 类分节，顶部有快速索引 |
 | [notes/](notes/README.md) | 笔记与教程，一个主题一个目录 |
-| [code/](code/README.md) | 代码示例：`cmake_demo`、`makefile_demo`、`scons_demo`、`python_demo`、`vscode_c_demo`、`simulation`（matlab / mujoco） |
+| [code/](code/README.md) | 代码示例：`cmake_demo`、`html_demo`、`makefile_demo`、`scons_demo`、`python_demo`、`vscode_c_demo`、`simulation`（matlab / mujoco） |
 | [app/](app/README.md) | 软件安装记录：选哪个版本、干什么用、怎么装 |
 | `build/` | 本地工作目录（脚本、临时产物），已在 `.gitignore` 中排除 |
 | `rt-thread/` | Git 子模块：RT-Thread v5.1.x 源码 |

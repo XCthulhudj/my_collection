@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML 示例页面</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 2rem;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      color: #222;
+      background: #f7f7f5;
+    }
+    header.site {
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #333;
+    }
+    article {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 1.5rem 2rem;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+    section.demo span.hl {
+      color: #c0392b;
+      font-weight: 600;
+    }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.3rem; color: #2c3e50; }
+    h3 { font-size: 1.15rem; }
+    h4 { font-size: 1.0rem; }
+    h5 { font-size: 0.95rem; font-style: italic; }
+    h6 { font-size: 0.85rem; color: #666; }
+  </style>
+</head>
+<body>
+  <article>
+    <header class="site">
+      <h1>HTML 示例页面</h1>
+      <p>用最小篇幅演示常用标签：<code>&lt;header&gt;</code>、<code>&lt;article&gt;</code>、<code>&lt;section&gt;</code>、<code>&lt;h1&gt;</code> 到 <code>&lt;h6&gt;</code>、<code>&lt;p&gt;</code>、<code>&lt;span&gt;</code>。</p>
+    </header>
+
+    <section class="demo">
+      <h2>一、标题层级</h2>
+      <h1>h1 一级标题</h1>
+      <h2>h2 二级标题</h2>
+      <h3>h3 三级标题</h3>
+      <h4>h4 四级标题</h4>
+      <h5>h5 五级标题</h5>
+      <h6>h6 六级标题</h6>
+    </section>
+
+    <section class="demo">
+      <h2>二、段落与行内元素</h2>
+      <p>段落标签 <code>&lt;p&gt;</code> 表示一段文本，浏览器会在段落之间自动换行并留出间距。</p>
+      <p><span class="hl">span 是行内元素</span>，本身不换行，通常配合 class 或 style 只给一段文字加样式。</p>
+      <p>同一段落里可以混排<strong>加粗</strong>、<em>斜体</em>、<code>代码</code> 和 <a href="../../../websites.md">链接</a>。</p>
+    </section>
+
+    <section class="demo">
+      <h2>三、语义化容器</h2>
+      <p><code>&lt;article&gt;</code> 表示一篇独立内容，<code>&lt;section&gt;</code> 表示文章内的一个主题分节，<code>&lt;header&gt;</code> 表示头部区域。</p>
+    </section>
+  </article>
+</body>
+</html>

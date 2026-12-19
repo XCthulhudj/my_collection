@@ -13,6 +13,7 @@
 | 代码示例 | `code/` | 可运行的最小工程：构建工具、Python、VS Code 配置、仿真 |
 | 软件安装记录 | `app/README.md` | 每款软件：用途 / 版本选择 / 安装 / 验证 |
 | 工作目录 | `build/` | 本机脚本与临时产物，**不进仓库** |
+| 上下文记录 | `log/` | 按 CONTEXT.md 模板记录的进度日志（由 AGENTS.md 的「上下文记录目录」启用） |
 
 ## 2. 顶层布局
 
@@ -26,7 +27,7 @@ my_collection/
 ├── log/                   # 上下文与进度记录（AGENTS.md 的「上下文记录目录」）
 ├── app/
 │   └── README.md          # 软件安装记录
-├── code/                  # 代码示例：cmake_demo / makefile_demo / scons_demo / python_demo / vscode_c_demo / simulation（总索引 code/README.md）
+├── code/                  # 代码示例：cmake_demo / html_demo / makefile_demo / scons_demo / python_demo / vscode_c_demo / simulation（总索引 code/README.md）
 ├── notes/                 # 笔记与教程（详见第 3 节）
 ├── rt-thread/             # Git 子模块：RT-Thread v5.1.x 源码
 ├── .gitmodules            # 子模块定义（rt-thread → github.com/RT-Thread/rt-thread）
@@ -77,7 +78,7 @@ notes/
 
 **笔记**：语言、命令行、构建工具放 `notes/Programming-Language/`；系统、硬件、工程类放 `notes/` 顶层。每个主题目录里 `README.md` 是入口，正文、生成的 PDF / 图片、示例工程都放同一目录。
 
-**示例工程**：笔记自带的可运行示例用 `example-*/` 命名（如 `cmake/example-basic`、`scons/example`、`makefile/example-windows`）；独立的可运行示例放在 `code/` 下（`cmake_demo`、`makefile_demo`、`scons_demo`、`python_demo`、`vscode_c_demo`、`simulation/`），入口见 [code/README.md](code/README.md)，各配 `.gitignore` 忽略 `build/`、`bin/` 等产物。
+**示例工程**：笔记自带的可运行示例用 `example-*/` 命名（如 `cmake/example-basic`、`scons/example`、`makefile/example-windows`）；独立的可运行示例放在 `code/` 下（`cmake_demo`、`html_demo`、`makefile_demo`、`scons_demo`、`python_demo`、`vscode_c_demo`、`simulation/`），入口见 [code/README.md](code/README.md)，各配 `.gitignore` 忽略 `build/`、`bin/` 等产物。
 
 ## 5. 命名与链接约定
 
@@ -120,6 +121,5 @@ Python 统一用虚拟环境 `.venv`
 |---|---|
 | `notes/Theory-Study/` | 有 README 入口；轨迹规划有笔记 + `sim/` 下 MATLAB 程序（自带 `selftest_trajectory` 自检）；Physics 有内容；Electricity / classic / modern / robotic-arm 仍是 0 字节占位，Mathematics 目录待补 |
 | `notes/Programming-Language/C_Cplusplus/` | 进行中（C 语法 / 官方库） |
-| `code/simulation/` | 暂无自己的 README（matlab / mujoco 两个子目录，已在 `code/README.md` 登记） |
-| `code/python_demo/` | 文件暂为空（`main.py`、`package/`），待补充 |
+| `code/simulation/mujoco/src/start_simulation.bat` | 启动脚本路径有误（激活的 `.venv` 位置不对、`examples.test_demo` 源码缺失），已在 `code/simulation/README.md` 记录，待确认后修 |
 | `rt-thread/` | 子模块（v5.1.x），初始化后约 4.6 万个文件，不计入链接校验 |
