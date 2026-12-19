@@ -1,6 +1,6 @@
 # 个人收藏与笔记
 
-存放日常收藏的**网站**、**笔记教程**和**软件安装记录**：网站集中在一个 `websites.md`，笔记按主题放 `notes/`，软件安装放 `app/`，辅助脚本和临时产物放本地工作目录 `build/`（不进仓库）。
+存放日常收藏的**网站**、**笔记教程**、**代码示例**和**软件安装记录**：网站集中在一个 `websites.md`，笔记按主题放 `notes/`，代码示例放 `code/`，软件安装放 `app/`，辅助脚本和临时产物放本地工作目录 `build/`（不进仓库）。
 
 ## 仓库结构
 
@@ -8,8 +8,14 @@
 |---|---|
 | [websites.md](websites.md) | 网站收藏，按 6 类分节，顶部有快速索引 |
 | [notes/](notes/README.md) | 笔记与教程，一个主题一个目录 |
+| [code/](code/README.md) | 代码示例：`cmake_demo`、`makefile_demo`、`scons_demo`、`python_demo`、`vscode_c_demo`、`simulation`（matlab / mujoco） |
 | [app/](app/README.md) | 软件安装记录：选哪个版本、干什么用、怎么装 |
 | `build/` | 本地工作目录（脚本、临时产物），已在 `.gitignore` 中排除 |
+| `rt-thread/` | Git 子模块：RT-Thread v5.1.x 源码 |
+| [STRUCTURE.md](STRUCTURE.md) | 结构说明：各类内容怎么用、命名与维护约定 |
+| [AGENTS.md](AGENTS.md) | 工作区 AI 约束：修改范围、流程、交付格式 |
+| [CONTEXT.md](CONTEXT.md) | 上下文与进度记录模板；是否启用由 AGENTS.md 的「上下文记录目录」决定 |
+| `log/` | 上下文与进度记录（AGENTS.md 的「上下文记录目录」） |
 
 ## 网站收藏
 
@@ -41,17 +47,20 @@
 | 主题 | 内容 | 入口 |
 |---|---|---|
 | Python | 常用库索引、MuJoCo API、日常随记（推导式/格式化/异常/文件） | [python/](notes/Programming-Language/python/README.md) |
-| C / C++ | 待补充 | [C_Cplusplus/](notes/Programming-Language/C_Cplusplus/README.md) |
+| C / C++ | C 语言语法与官方库（进行中） | [C_Cplusplus/](notes/Programming-Language/C_Cplusplus/README.md) |
+| HTML | 常用标签与用途 | [html/](notes/Programming-Language/html/README.md) |
 | MuJoCo XML | MJCF 标签与属性写法 | [mujoco-xml/](notes/Programming-Language/mujoco-xml/README.md) |
 | YAML | 语法符号、缩进、多行字符串、常见坑 | [yaml/](notes/Programming-Language/yaml/README.md) |
 | Bash | Shell 常用命令速查 | [bash.md](notes/Programming-Language/CLI/bash.md) |
 | CMD / PowerShell / Ubuntu 对照 | 三个平台常用命令对照 | [对照表](notes/Programming-Language/CLI/CMD_PowerShell_Ubuntu_命令对照表.md) |
 | Git | 常用命令速查（PDF）与进阶笔记 | [git/](notes/Programming-Language/CLI/git/README.md) |
 | Makefile | 基础语法 + Windows mingw32-make 实战（含可运行示例） | [makefile/](notes/Programming-Language/CLI/makefile/README.md) |
+| pip 镜像源 | 常用 PyPI 镜像源、临时 `-i` 与永久配置 | [pip/](notes/Programming-Language/CLI/pip/README.md) |
 | CMake | 最小工程、两种常用结构、常用函数与坑（含可运行示例） | [cmake/](notes/Programming-Language/CLI/cmake/README.md) |
 | SCons | SConstruct/SConscript 写法、常用 API、可运行示例 | [scons/](notes/Programming-Language/CLI/scons/README.md) |
 | PowerShell | 输出/判断/循环/函数/删除/路径判断，含 clean.ps1 示例 | [powershell/](notes/Programming-Language/CLI/powershell/README.md) |
 | Tcl | 基本语法、列表与过程、Vivado 常用命令、常见坑 | [tcl/](notes/Programming-Language/CLI/tcl/README.md) |
+| Vim | 三种模式、常用按键、Git 默认编辑器、最小 vimrc | [vim/](notes/Programming-Language/CLI/vim/README.md) |
 
 ## 使用建议
 

@@ -10,6 +10,7 @@
 |---|---|---|
 | 网站收藏 | `websites.md` | 单个文件，按用途分 6 类，顶部有索引 |
 | 笔记与教程 | `notes/` | 按主题分目录，每目录一份 `README.md` 做入口 |
+| 代码示例 | `code/` | 可运行的最小工程：构建工具、Python、VS Code 配置、仿真 |
 | 软件安装记录 | `app/README.md` | 每款软件：用途 / 版本选择 / 安装 / 验证 |
 | 工作目录 | `build/` | 本机脚本与临时产物，**不进仓库** |
 
@@ -20,14 +21,19 @@ my_collection/
 ├── README.md              # 总入口：仓库结构、网站分类、笔记索引、维护约定
 ├── websites.md            # 网站收藏（6 类 + 参考文章）
 ├── STRUCTURE.md           # 本文件：结构说明
+├── AGENTS.md              # 工作区 AI 约束（顶层规则）
+├── CONTEXT.md             # 上下文与进度记录模板（从属于 AGENTS.md，是否启用看 AGENTS.md 里的目录设置）
+├── log/                   # 上下文与进度记录（AGENTS.md 的「上下文记录目录」）
 ├── app/
 │   └── README.md          # 软件安装记录
+├── code/                  # 代码示例：cmake_demo / makefile_demo / scons_demo / python_demo / vscode_c_demo / simulation（总索引 code/README.md）
 ├── notes/                 # 笔记与教程（详见第 3 节）
 ├── rt-thread/             # Git 子模块：RT-Thread v5.1.x 源码
 ├── .gitmodules            # 子模块定义（rt-thread → github.com/RT-Thread/rt-thread）
 ├── .gitignore             # 忽略 build/、.venv/、__pycache__、日志等
 ├── build/                 # 工作目录：脚本 + 临时产物（本地，不推送）
-└── .venv/                 # 本机 Python 虚拟环境（忽略）
+├── .vscode/               # VS Code 工作区设置（cmake.sourceDirectory → code/cmake_demo）
+└── .venv/                 # 本机 Python 虚拟环境（忽略，Python 3.13）
 ```
 
 ## 3. notes 布局
@@ -42,17 +48,20 @@ notes/
 │   │   ├── cmake/                   # CMake 笔记 + example-basic / example-lib
 │   │   ├── git/                     # Git 常用命令（PDF）+ 进阶笔记
 │   │   ├── makefile/                # 基础 + Windows mingw32-make + example-windows
+│   │   ├── pip/                     # PyPI 镜像源（临时 -i / 永久配置）
 │   │   ├── powershell/              # PowerShell 基础 + clean.ps1 示例
 │   │   ├── scons/                   # SCons 写法 + example
-│   │   └── tcl/                     # Tcl 基础 + Vivado 命令
-│   ├── C_Cplusplus/                 # C 语言笔记（进行中）
+│   │   ├── tcl/                     # Tcl 基础 + Vivado 命令
+│   │   └── vim/                     # Vim 模式、常用按键、Git 默认编辑器
+│   ├── C_Cplusplus/                 # C 语言笔记（语法 / 官方库，进行中）
+│   ├── html/                        # HTML 常用标签与用途
 │   ├── mujoco-xml/                  # MJCF 模型标签与属性
 │   ├── python/                      # Python 常用库 + MuJoCo API + 随记（含 picture/）
 │   └── yaml/                        # YAML 语法与常见坑
 ├── arm-startup/                     # 读懂 STM32 启动文件（汇编）
 ├── linux/ubuntu/                    # Ubuntu 桌面快捷键（md + png + pdf + html）
 ├── nextpilot/                       # NextPilot bsps 与 QEMU 仿真
-├── Theory-Study/                    # 理论笔记
+├── Theory-Study/                    # 理论笔记（入口 README.md）
 │   ├── Basic-Defination/            # 力、电等基础定义
 │   ├── Control-Theory/              # 经典 / 现代 / 机械臂 / 轨迹规划，sim/ 放 MATLAB 程序
 │   └── Mathematics/                 # Practical-Mathematics / Signal-Analysis（待补）
@@ -64,11 +73,11 @@ notes/
 
 **网站收藏**：`websites.md` 一个文件到底，分类加锚点。加新站不需要建文件，在对应分类表里加一行。
 
-**软件安装**：`app/README.md` 按软件分节，每节固定四段——干什么用 / 选哪个版本 / 怎么装 / 怎么验证。目前覆盖 Python、Git、CMake、Arm GNU Toolchain、RT-Thread Env、MuJoCo。
+**软件安装**：`app/README.md` 按软件分节，每节固定四段——干什么用 / 选哪个版本 / 怎么装 / 怎么验证。目前覆盖 Python、Git、CMake、Arm GNU Toolchain、RT-Thread Env、MuJoCo、KiCad。
 
 **笔记**：语言、命令行、构建工具放 `notes/Programming-Language/`；系统、硬件、工程类放 `notes/` 顶层。每个主题目录里 `README.md` 是入口，正文、生成的 PDF / 图片、示例工程都放同一目录。
 
-**示例工程**：笔记自带的可运行示例用 `example-*/` 命名（如 `cmake/example-basic`、`scons/example`、`makefile/example-windows`），各配 `.gitignore` 忽略 `build/`、`bin/` 等产物。
+**示例工程**：笔记自带的可运行示例用 `example-*/` 命名（如 `cmake/example-basic`、`scons/example`、`makefile/example-windows`）；独立的可运行示例放在 `code/` 下（`cmake_demo`、`makefile_demo`、`scons_demo`、`python_demo`、`vscode_c_demo`、`simulation/`），入口见 [code/README.md](code/README.md)，各配 `.gitignore` 忽略 `build/`、`bin/` 等产物。
 
 ## 5. 命名与链接约定
 
@@ -101,14 +110,16 @@ Python 统一用虚拟环境 `.venv`
 - **加网站**：`websites.md` 对应分类表加一行。
 - **加软件**：`app/README.md` 加一节，四段齐全。
 - **加笔记**：`notes/` 下建主题目录 + `README.md` 入口，再更新 `notes/README.md` 和根 `README.md` 的索引表。
-- **不动手写笔记的内容**：`python/`、`C_Cplusplus/`、`mujoco-xml/`、`bash.md`、`CMD_PowerShell_Ubuntu_命令对照表.md`、`makefile学习笔记.md` 属于个人手写内容，整理时只在索引里描述，不改正文；需要改先确认。
+- **加代码示例**：放 `code/<主题>_demo/`，自带源码 + 简短 README，并在 [code/README.md](code/README.md) 登记一行；构建产物不进库（`build/`、`bin/` 已被 `.gitignore` 忽略）。
+- **不动手写笔记的内容**：`python/`、`C_Cplusplus/`、`mujoco-xml/`、`html/`、`bash.md`、`CMD_PowerShell_Ubuntu_命令对照表.md`、`makefile学习笔记.md` 属于个人手写内容，整理时只在索引里描述，不改正文；需要改先确认。
 - 提交前跑一次 `check-links.ps1`。
 
 ## 8. 当前已知待办
 
 | 项 | 状态 |
 |---|---|
-| `notes/Theory-Study/` | 控制理论已有轨迹规划笔记 + `sim/` 下的 MATLAB 程序（自带 `selftest_trajectory` 自检）；数学目录待补 |
-| `notes/Programming-Language/C_Cplusplus/` | 刚开始写（C 语法 / 官方库） |
-| `notes/Programming-Language/CLI/bash.md` | 内含一处指向 `../ubuntu/README.md` 的相对链接，目标目录已移到 `notes/linux/ubuntu/`；按"不改手写笔记"约定保留原样，校验脚本会报这一条 |
+| `notes/Theory-Study/` | 有 README 入口；轨迹规划有笔记 + `sim/` 下 MATLAB 程序（自带 `selftest_trajectory` 自检）；Physics 有内容；Electricity / classic / modern / robotic-arm 仍是 0 字节占位，Mathematics 目录待补 |
+| `notes/Programming-Language/C_Cplusplus/` | 进行中（C 语法 / 官方库） |
+| `code/simulation/` | 暂无自己的 README（matlab / mujoco 两个子目录，已在 `code/README.md` 登记） |
+| `code/python_demo/` | 文件暂为空（`main.py`、`package/`），待补充 |
 | `rt-thread/` | 子模块（v5.1.x），初始化后约 4.6 万个文件，不计入链接校验 |

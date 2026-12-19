@@ -49,6 +49,7 @@
 |---|---|---|
 | 石头干货箱（QQStone） | <https://qqstone.top/> | 软件与技术资源整理网站，包含 Windows 常用软件、科研工具、开发编程工具以及部分使用教程。下载软件时建议核对软件来源、版本和授权信息，优先选择软件官方渠道。 |
 | Netlify（团队 xcthulhudj 的 Projects 控制台） | <https://app.netlify.com/teams/xcthulhudj/projects> | Web 应用 / 静态网站托管与部署平台：连接 Git 仓库后推送即可自动构建部署，支持 Deploy Previews、CDN、Serverless / Edge Functions 等。当前链接为团队 xcthulhudj 的 Projects 列表，需登录 Netlify 账号。 |
+| 链动小铺 · 美实卡 codex 验证码（短效接码） | <https://wzyp.cn/item/kyp8m9> | 自动发卡平台（链动小铺 ldxp.cn）的商品页：美实卡 codex 验证码、短效接码服务，约 ¥3.2，拍下自动发卡。**注意**：第三方平台，页面写明售后标准严格（风控/连带号码不售后）；接码涉及第三方账号注册，注意合规与账号安全风险。 |
 
 ## 代码托管与协作
 
