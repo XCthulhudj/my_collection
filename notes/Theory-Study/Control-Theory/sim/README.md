@@ -16,8 +16,6 @@
 | `demo_trajectory.m` | 全部 | 演示脚本：6 张图（五种曲线、梯形、S 曲线、三者对比、直线、圆弧） |
 | `selftest_trajectory.m` | — | 自检：终点位移、速度/加速度/加加速度是否超限、积分一致性、插补端点和半径 |
 
-> `trapezoidal_v.m` 是空文件（原有占位），没有改动；需要的功能已写在 `trapezoidal_traj.m` 里。
-
 ## 使用
 
 ```matlab

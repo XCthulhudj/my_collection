@@ -24,12 +24,12 @@ notes/
 │   ├── html/                      # HTML 常用标签
 │   └── yaml/
 ├── arm-startup/                   # 读懂 STM32 启动文件
-├── linux/ubuntu/                  # Ubuntu 桌面快捷键
+├── linux/ubuntu/                  # Ubuntu 桌面快捷键 + 终端命令（apt/dpkg）
 ├── nextpilot/                     # NextPilot bsps 与 QEMU 仿真
 ├── Theory-Study/                  # 理论笔记
-│   ├── Basic-Defination/          # 力、电等基础定义
+│   ├── Basic-Defination/          # 力、电等基础定义（Electricity 待补）
 │   ├── Control-Theory/            # 经典 / 现代 / 机械臂 / 轨迹规划（含 sim/ MATLAB 程序）
-│   └── Mathematics/               # Practical-Mathematics / Signal-Analysis（待补）
+│   └── Mathematics/               # Practical-Mathematics / Signal-Analysis（待建）
 ├── vscode/                        # 扩展推荐与设置
 └── windows/                       # Windows 使用技巧
 ```
@@ -39,11 +39,11 @@ notes/
 | 主题 | 目录 | 内容 |
 |---|---|---|
 | ARM 启动汇编 | [arm-startup/](arm-startup/README.md) | 指示 vs 指令、寄存器、向量表、`.data/.bss` 搬运、常见坑 |
-| Linux / Ubuntu | [linux/ubuntu/](linux/ubuntu/README.md) | 桌面快捷键速查（图片 + PDF + HTML 源文件） |
+| Linux / Ubuntu | [linux/ubuntu/](linux/ubuntu/README.md) | 桌面快捷键（[shortcuts.md](linux/ubuntu/shortcuts.md)，含图片 + PDF + HTML 源文件）、终端命令（[terminal-commands.md](linux/ubuntu/terminal-commands.md)，apt / dpkg） |
 | NextPilot | [nextpilot/](nextpilot/README.md) | bsps 目录（ndt/px4/sitl+qemu）、QEMU 仿真链路、Kconfig 工具链 |
-| VS Code | [vscode/](vscode/README.md) | 扩展推荐（通用/C++/嵌入式/Python）、推荐设置、项目级推荐 |
+| VS Code | [vscode/](vscode/README.md) | 扩展推荐（通用/C++/嵌入式/Python + 当前工作区已装清单）、推荐设置、项目级推荐 |
 | Windows 技巧 | [windows/](windows/README.md) | 文件夹里直接开 cmd/powershell、地址栏与 Win+R 技巧 |
-| 理论笔记 | [Theory-Study/](Theory-Study/README.md) | 控制理论（[轨迹规划](Theory-Study/Control-Theory/trajectory-planning.md) + [MATLAB 仿真](Theory-Study/Control-Theory/sim/README.md)，classic / modern / robotic-arm 待补）、基础定义（Physics 有内容、Electricity 待补）；数学目录待补 |
+| 理论笔记 | [Theory-Study/](Theory-Study/README.md) | 控制理论（[轨迹规划](Theory-Study/Control-Theory/trajectory-planning.md) + [MATLAB 仿真](Theory-Study/Control-Theory/sim/README.md)，classic / modern / robotic-arm 待补）、基础定义（Physics 有内容、Electricity 待补）；数学目录待建 |
 
 ### 编程语言与工具（`Programming-Language/`）
 

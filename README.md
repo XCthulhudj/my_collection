@@ -9,13 +9,13 @@
 | [websites.md](websites.md) | 网站收藏，按 6 类分节，顶部有快速索引 |
 | [notes/](notes/README.md) | 笔记与教程，一个主题一个目录 |
 | [code/](code/README.md) | 代码示例：`cmake_demo`、`html_demo`、`makefile_demo`、`scons_demo`、`python_demo`、`vscode_c_demo`、`simulation`（matlab / mujoco） |
-| [app/](app/README.md) | 软件安装记录：选哪个版本、干什么用、怎么装 |
+| [app/](app/README.md) | 软件安装记录（索引）：工具链 [toolchains.md](app/toolchains.md)（含 Git）、pip 包 [pip-package.md](app/pip-package.md)、应用软件 [software.md](app/software.md) |
 | `build/` | 本地工作目录（脚本、临时产物），已在 `.gitignore` 中排除 |
 | `rt-thread/` | Git 子模块：RT-Thread v5.1.x 源码 |
 | [STRUCTURE.md](STRUCTURE.md) | 结构说明：各类内容怎么用、命名与维护约定 |
 | [AGENTS.md](AGENTS.md) | 工作区 AI 约束：修改范围、流程、交付格式 |
 | [CONTEXT.md](CONTEXT.md) | 上下文与进度记录模板；是否启用由 AGENTS.md 的「上下文记录目录」决定 |
-| `log/` | 上下文与进度记录（AGENTS.md 的「上下文记录目录」） |
+| [log/](log/INDEX.md) | 上下文与进度记录索引（AGENTS.md 的「上下文记录目录」） |
 
 ## 网站收藏
 
@@ -37,10 +37,11 @@
 | 主题 | 内容 | 入口 |
 |---|---|---|
 | ARM 启动汇编 | 读懂 STM32 启动文件：向量表、Reset_Handler、.data/.bss 搬运 | [notes/arm-startup/](notes/arm-startup/README.md) |
-| Linux / Ubuntu | 桌面快捷键速查（图片 + PDF，A4 单页） | [notes/linux/ubuntu/](notes/linux/ubuntu/README.md) |
+| Linux / Ubuntu | 桌面快捷键速查（图片 + PDF，A4 单页）+ 终端命令（apt / dpkg） | [notes/linux/ubuntu/](notes/linux/ubuntu/README.md) |
 | NextPilot | bsps 目录说明（ndt/px4/sitl/qemu）、QEMU 仿真链路、入门顺序 | [notes/nextpilot/](notes/nextpilot/README.md) |
 | Windows 技巧 | 文件夹里直接开 cmd/powershell、地址栏与 Win+R 小技巧 | [notes/windows/](notes/windows/README.md) |
-| VS Code | 扩展推荐、推荐设置、项目级推荐配置 | [notes/vscode/](notes/vscode/README.md) |
+| VS Code | 扩展推荐（含当前工作区已装清单）、推荐设置、项目级推荐配置 | [notes/vscode/](notes/vscode/README.md) |
+| 理论笔记 | 控制理论（轨迹规划 + MATLAB 仿真）、基础定义（Physics；Electricity 待补）、数学目录待建 | [notes/Theory-Study/](notes/Theory-Study/README.md) |
 
 ### 编程语言与工具（`notes/Programming-Language/`）
 
@@ -74,6 +75,6 @@
 
 - **加网站：** 直接在 [websites.md](websites.md) 对应分类的表格里加一行，不需要新建文件。
 - **加笔记：** 语言 / 工具类放 `notes/Programming-Language/`，其余放 `notes/` 顶层；按主题建目录（英文小写短名，如 `bash`、`stm32`），目录内放 `README.md` 做索引，再更新本页表格，写法见 [notes/README.md](notes/README.md)。
-- **加软件安装：** 在 [app/README.md](app/README.md) 里按「用途 / 版本选择 / 安装步骤 / 验证」四段补一节。
+- **加软件安装：** 工具链（含 Git）放 [app/toolchains.md](app/toolchains.md)、pip 包放 [app/pip-package.md](app/pip-package.md)、其他桌面软件（如 KiCad）放 [app/software.md](app/software.md)，都按「用途 / 版本选择 / 安装步骤 / 验证」四段补一节，并在 [app/README.md](app/README.md) 速查表加一行。
 - 生成的中间文件（PDF 预览图、日志等）不要提交；辅助脚本和临时产物统一放 `build/`，该目录已被 `.gitignore` 排除。
 - 改完 Markdown 后可跑一次 `powershell -ExecutionPolicy Bypass -File build\scripts\check-links.ps1` 校验本地链接。

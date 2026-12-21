@@ -31,10 +31,9 @@ code --list-extensions > my-extensions.txt
 | Path Intellisense | `christian-kohler.path-intellisense` | 输入路径时自动补全文件名 |
 | Better Comments | `aaron-bond.better-comments` | 注释按 `TODO` `!` `?` 上色，扫代码更快 |
 | indent-rainbow | `oderwat.indent-rainbow` | 缩进层级上色，嵌套深的代码不迷路 |
-| GitLens | `eamodio.gitlens` | 每行谁改的、什么时候改的，看历史很省事 |
 | Git Graph | `mhutchie.git-graph` | 图形化提交历史，分支合并关系一目了然 |
 
-> Error Lens 装上会明显提高可读性；GitLens 功能多，嫌重可以只在需要看 blame 的时候开。
+> Error Lens 装上会明显提高可读性；Git Graph 看分支合并关系够用，这里不再推荐带付费功能的 GitLens。
 
 ### 2.1 EditorConfig 是干什么的
 
@@ -182,3 +181,30 @@ VS Code 里装了上表的 `editorconfig.editorconfig` 扩展后自动生效，�
 | 扩展更新后行为变化 | 关键工程可以锁扩展版本（扩展页右键 → "Install Another Version"） |
 | 公司网络装不上 | 扩展市场走 HTTPS；可配置代理 `http.proxy`，或离线 VSIX 安装 |
 | 中文乱码 | 设置 `files.encoding: utf8`，并确认文件本身是 UTF-8 |
+
+## 10. 当前工作区实际在用的扩展
+
+`my_collection` 工作区绑定的是 VS Code 默认配置文件（`__default__profile__`），用 `code --list-extensions --show-versions` 导出的当前已装扩展（2026-12-19 核对，共 16 个）：
+
+| 扩展 | 扩展 ID | 版本 | 说明 |
+|---|---|---|---|
+| Python | `ms-python.python` | 2026.14.0 | 语法、调试、虚拟环境入口 |
+| Python Debugger | `ms-python.debugpy` | 2026.6.0 | 随 Python 扩展自动装的调试后端 |
+| Pylance | `ms-python.vscode-pylance` | 2026.4.1 | 类型检查与补全 |
+| Python Environments | `ms-python.vscode-python-envs` | 1.46.0 | 统一管理 Python 环境（自动安装） |
+| C/C++ | `ms-vscode.cpptools` | 1.35.6 | IntelliSense、跳转、调试 |
+| C/C++ DevTools | `ms-vscode.cpp-devtools` | 0.9.3 | C/C++ 增强开发工具（微软，配合 cpptools） |
+| CMake Tools | `ms-vscode.cmake-tools` | 1.25.10 | 识别 `CMakeLists.txt`，一键 configure/build/debug |
+| Remote - WSL | `ms-vscode-remote.remote-wsl` | 1.104.7 | 在 WSL 里开发 |
+| EditorConfig | `editorconfig.editorconfig` | 0.18.2 | 按 `.editorconfig` 统一缩进/换行 |
+| Better Comments | `aaron-bond.better-comments` | 3.2.0 | 注释按 `TODO`/`!`/`?` 上色 |
+| Bookmarks | `alefragnani.bookmarks` | 14.2.0 | 给行打书签，快速跳转 |
+| Excel to Markdown table | `csholmq.excel-to-markdown-table` | 1.4.0 | 复制 Excel 内容转成 Markdown 表格，整理笔记用 |
+| Draw.io Integration | `hediet.vscode-drawio` | 1.24.0 | 在 VS Code 里画/改 `.drawio` 流程图 |
+| vscode-pdf | `tomoki1207.pdf` | 1.2.2 | 直接在编辑器里预览 PDF |
+| MATLAB | `mathworks.language-matlab` | 1.3.17 | MATLAB 语法高亮、代码分析与调试（配合本机 MATLAB） |
+| One Dark Pro | `zhuangtongfa.material-theme` | 3.20.7 | 配色主题（当前用 `One Dark Pro Darker`） |
+
+- 其中 Python Debugger、Pylance、Python Environments 是装 `ms-python.python` 时带的依赖，不必单独装。
+- 其余未列入第 2~6 节的扩展（Bookmarks、Excel to Markdown table、Draw.io、vscode-pdf、MATLAB、One Dark Pro、C/C++ DevTools）在本工作区确实在用，按需保留即可。
+- 备选里带付费功能的是 GitLens，已从推荐表移除；改用免费的 Git Graph（需看某行历史时可直接用 `git blame` / `git log -L`）。
