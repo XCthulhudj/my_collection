@@ -9,7 +9,7 @@
 | [makefile_demo/](makefile_demo/) | Windows + `mingw32-make` 示例：多源文件 + 头文件通配（`Makefile`、`main.c`、`src/usr_math.c`） | [Makefile 笔记](../notes/Programming-Language/CLI/makefile/README.md) |
 | [scons_demo/](scons_demo/) | SCons 示例：`SConstruct` + `SConscript`（C 源码编库 + C++ `main.cpp`） | [SCons 笔记](../notes/Programming-Language/CLI/scons/README.md) |
 | [python_demo/](python_demo/) | Python 包结构示例：`package/`（`usr_math.py` 四则运算、`usr_tcp.py` TCP 回显）+ `main.py` 入口 | [Python 笔记](../notes/Programming-Language/python/README.md) |
-| [vscode_c_demo/](vscode_c_demo/) | VS Code 调试配置示例（`.vscode/launch.json`、`tasks.json` + `main.c`），注意配置文件需放在工作区根目录 | [VS Code 笔记](../notes/vscode/README.md) |
+| [vscode_c_demo/](vscode_c_demo/) | VS Code 调试配置示例（`.vscode/launch.json`、`tasks.json` + `main.c`），注意配置文件需放在工作区根目录 | [VS Code 笔记](../notes/Recommended-Configurations/vscode-extension/README.md) |
 | [simulation/](simulation/) | 两个仿真子目录（见 [simulation/README.md](simulation/README.md)）：`matlab/`（机械臂 MDH 正逆运动学、雅可比、旋转误差、MLP 拟合示例）和 `mujoco/`（2D 龙门激光仿真：`co2_gantry_package/`、`examples/`、`xml_module/`） | [MuJoCo XML 笔记](../notes/Programming-Language/mujoco-xml/README.md)、[轨迹规划 sim](../notes/Theory-Study/Control-Theory/sim/README.md) |
 
 ## 约定

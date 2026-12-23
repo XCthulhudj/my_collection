@@ -1,74 +1,130 @@
 # 笔记与教程
 
-按主题分目录存放。语言与命令行工具统一放在 `notes/Programming-Language/` 下，系统 / 硬件 / 工程相关的放在 `notes/` 顶层。
+`notes/` 下按大类分目录，每个大类、每个主题目录都有 `README.md` 做入口。目前分五类：软件使用、编程语言与工具、推荐配置、快捷键、理论笔记。
+
+## 大类入口
+
+| 大类 | 入口 | 说明 |
+|---|---|---|
+| 软件使用 | [How2Use-Software/README.md](How2Use-Software/README.md) | 具体软件 / 项目怎么用 |
+| 编程语言与工具 | [Programming-Language/README.md](Programming-Language/README.md) | 语言笔记 + [CLI/](Programming-Language/CLI/README.md) 命令行与构建工具 |
+| 推荐配置 | [Recommended-Configurations/README.md](Recommended-Configurations/README.md) | 编辑器 / 工具推荐配置 |
+| 快捷键 | [Shortcut-Key/README.md](Shortcut-Key/README.md) | 各软件 / 系统的快捷键与操作技巧 |
+| 理论笔记 | [Theory-Study/README.md](Theory-Study/README.md) | 公式推导与图示为主的笔记 |
 
 ## 目录结构
 
 ```text
 notes/
-├── Programming-Language/          # 编程语言与命令行工具
-│   ├── CLI/                       # 各类命令行 / 构建工具
-│   │   ├── bash.md
-│   │   ├── CMD_PowerShell_Ubuntu_命令对照表.md
-│   │   ├── cmake/
-│   │   ├── git/
-│   │   ├── makefile/
-│   │   ├── pip/
-│   │   ├── powershell/
-│   │   ├── scons/
-│   │   ├── tcl/
-│   │   └── vim/
-│   ├── mujoco-xml/                # MJCF 模型描述
-│   ├── python/                    # Python 常用库与随记
+├── How2Use-Software/              # 软件使用：具体软件 / 项目怎么用
+│   └── nextpilot/                 # NextPilot bsps 目录与 QEMU 仿真
+├── Programming-Language/          # 编程语言与工具
+│   ├── arm-startup/               # 读懂 STM32 启动文件（汇编）
 │   ├── C_Cplusplus/               # C / C++（进行中）
 │   ├── html/                      # HTML 常用标签
-│   └── yaml/
-├── arm-startup/                   # 读懂 STM32 启动文件
-├── linux/ubuntu/                  # Ubuntu 桌面快捷键 + 终端命令（apt/dpkg）
-├── nextpilot/                     # NextPilot bsps 与 QEMU 仿真
-├── Theory-Study/                  # 理论笔记
-│   ├── Basic-Defination/          # 力、电等基础定义（Electricity 待补）
-│   ├── Control-Theory/            # 经典 / 现代 / 机械臂 / 轨迹规划（含 sim/ MATLAB 程序）
-│   └── Mathematics/               # Practical-Mathematics / Signal-Analysis（待建）
-├── vscode/                        # 扩展推荐与设置
-└── windows/                       # Windows 使用技巧
+│   ├── mujoco-xml/                # MJCF 模型标签与属性
+│   ├── python/                    # Python 常用库 + MuJoCo API（含 picture/）
+│   ├── yaml/                      # YAML 语法与常见坑
+│   └── CLI/                       # 命令行 / 构建工具
+│       ├── bash/                  # Shell 常用命令 + Ubuntu 终端命令（apt / dpkg）
+│       ├── cmd/                   # CMD 笔记（空，待补）
+│       ├── CMD_PowerShell_Ubuntu_命令对照表.md  (+.pdf)
+│       ├── cmake/                 # CMake 笔记 + example-basic / example-lib
+│       ├── git/                   # Git 常用命令（PDF + HTML 源）+ 进阶笔记
+│       ├── makefile/              # 基础 + Windows mingw32-make + example-windows
+│       ├── pip/                   # PyPI 镜像源
+│       ├── powershell/            # PowerShell 基础 + example/
+│       ├── scons/                 # SCons 写法 + example/
+│       ├── tcl/                   # Tcl 基础 + Vivado 命令
+│       └── vim/                   # Vim 模式、常用按键、最小 vimrc
+├── Recommended-Configurations/    # 推荐配置
+│   └── vscode-extension/          # VS Code 扩展推荐与推荐设置
+├── Shortcut-Key/                  # 快捷键与操作技巧
+│   ├── lceda-pro/                 # 嘉立创 EDA 专业版快捷键（空，待补）
+│   ├── linux/ubuntu/              # Ubuntu 桌面快捷键（PNG + PDF）
+│   ├── vscode/                    # VS Code 快捷键（空，待补）
+│   └── windows/                   # Windows 使用技巧
+└── Theory-Study/                  # 理论笔记
+    ├── Basic-Defination/          # 力、电等基础定义（Electricity 待补）
+    ├── Control-Theory/            # 经典 / 现代 / 机械臂 / 轨迹规划 + sim/ MATLAB
+    └── Mathematics/               # Practical-Mathematics / Signal-Analysis（待建，尚未建目录）
 ```
 
 ## 主题索引
 
-| 主题 | 目录 | 内容 |
-|---|---|---|
-| ARM 启动汇编 | [arm-startup/](arm-startup/README.md) | 指示 vs 指令、寄存器、向量表、`.data/.bss` 搬运、常见坑 |
-| Linux / Ubuntu | [linux/ubuntu/](linux/ubuntu/README.md) | 桌面快捷键（[shortcuts.md](linux/ubuntu/shortcuts.md)，含图片 + PDF + HTML 源文件）、终端命令（[terminal-commands.md](linux/ubuntu/terminal-commands.md)，apt / dpkg） |
-| NextPilot | [nextpilot/](nextpilot/README.md) | bsps 目录（ndt/px4/sitl+qemu）、QEMU 仿真链路、Kconfig 工具链 |
-| VS Code | [vscode/](vscode/README.md) | 扩展推荐（通用/C++/嵌入式/Python + 当前工作区已装清单）、推荐设置、项目级推荐 |
-| Windows 技巧 | [windows/](windows/README.md) | 文件夹里直接开 cmd/powershell、地址栏与 Win+R 技巧 |
-| 理论笔记 | [Theory-Study/](Theory-Study/README.md) | 控制理论（[轨迹规划](Theory-Study/Control-Theory/trajectory-planning.md) + [MATLAB 仿真](Theory-Study/Control-Theory/sim/README.md)，classic / modern / robotic-arm 待补）、基础定义（Physics 有内容、Electricity 待补）；数学目录待建 |
-
-### 编程语言与工具（`Programming-Language/`）
+### 1. 软件使用（`How2Use-Software/`）
 
 | 主题 | 入口 | 内容 |
 |---|---|---|
-| Python | [python/](Programming-Language/python/README.md) | 常用库索引、MuJoCo API（第 5 节）、日常随记 |
-| C / C++ | [C_Cplusplus/](Programming-Language/C_Cplusplus/README.md) | C 语言语法与官方库（进行中） |
-| HTML | [html/](Programming-Language/html/README.md) | 常用标签与用途 |
-| MuJoCo XML | [mujoco-xml/](Programming-Language/mujoco-xml/README.md) | MJCF 主要标签与属性写法 |
-| YAML | [yaml/](Programming-Language/yaml/README.md) | 语法符号、缩进规则、多行字符串、常见坑 |
-| Bash | [bash.md](Programming-Language/CLI/bash.md) | Shell 常用命令速查 |
-| CMD / PowerShell / Ubuntu 对照 | [对照表](Programming-Language/CLI/CMD_PowerShell_Ubuntu_命令对照表.md) | 三个平台常用命令对照 |
-| Git | [git/](Programming-Language/CLI/git/README.md) | 常用命令速查（PDF）与进阶笔记 |
-| Makefile | [makefile/](Programming-Language/CLI/makefile/README.md) | 基础语法 + Windows `mingw32-make` 实战（含可运行示例） |
-| pip 镜像源 | [pip/](Programming-Language/CLI/pip/README.md) | 常用 PyPI 镜像源、临时 `-i` 与永久配置 |
-| CMake | [cmake/](Programming-Language/CLI/cmake/README.md) | 最小工程、单可执行 / 可执行+库、常用函数与坑（含示例） |
-| SCons | [scons/](Programming-Language/CLI/scons/README.md) | `SConstruct` / `SConscript` 写法、常用 API、可运行示例 |
-| PowerShell | [powershell/](Programming-Language/CLI/powershell/README.md) | 输出/判断/循环/函数/删除/路径判断，含 `clean.ps1` 示例 |
-| Tcl | [tcl/](Programming-Language/CLI/tcl/README.md) | 基本语法、列表与过程、Vivado 常用命令、常见坑 |
-| Vim | [vim/](Programming-Language/CLI/vim/README.md) | 三种模式、常用按键、Git 默认编辑器、最小 vimrc |
+| NextPilot | [nextpilot/](How2Use-Software/nextpilot/README.md) | `bsps/` 目录（ndt / px4 / sitl + qemu）、QEMU 仿真链路与运行方式、Kconfig / menuconfig 工具链、阅读顺序、常见问题 |
+
+### 2. 编程语言（`Programming-Language/`）
+
+| 主题 | 入口 | 内容 |
+|---|---|---|
+| ARM 启动汇编 | [arm-startup/](Programming-Language/arm-startup/README.md) | 读 `startup_stm32f427xx.s`：汇编器指示 vs CPU 指令、寄存器与调用约定、向量表、Reset_Handler、`.data/.bss` 搬运、`__libc_init_array`、常见坑与练习 |
+| C / C++ | [C_Cplusplus/](Programming-Language/C_Cplusplus/README.md) | C 语法 / 官方库（`stdlib.h` 的 `strtol` 等），C++ 语法 / 官方库（进行中） |
+| HTML | [html/](Programming-Language/html/README.md) | 常用标签速查（`span`、`p`、`h1`~`h6`、语义化标签…）与 `div` / `span` 区别 |
+| MuJoCo XML | [mujoco-xml/](Programming-Language/mujoco-xml/README.md) | MJCF 主要标签：`model` / `option`、视觉与材质（texture / mesh）、`default` 继承、`worldbody`、`actuator` 及源码示例 |
+| Python | [python/](Programming-Language/python/README.md) | 常用库索引（math、numpy、pandas、struct、mujoco、OpenCV、PyTorch、socket、requests、threading、json、pathlib、PyQt6…）、MuJoCo API、综合示例（`co2_gantry`）、日常随记；配图在 `picture/` |
+| YAML | [yaml/](Programming-Language/yaml/README.md) | 语法符号速查、三种基本结构、缩进规则、`\|` / `>` 多行字符串、文档分隔、设备树 binding 示例、锚点引用、常见坑、与 JSON 的关系 |
+
+### 3. 命令行与构建工具（`Programming-Language/CLI/`）
+
+| 主题 | 入口 | 内容 |
+|---|---|---|
+| Bash | [bash/](Programming-Language/CLI/bash/README.md) | Linux Shell 常用命令速查：重定向与管道、文件、查找过滤（grep / find / sed / awk）、权限、进程、网络、压缩、开发相关命令 |
+| Ubuntu 终端命令 | [bash/terminal-commands.md](Programming-Language/CLI/bash/terminal-commands.md) | apt / dpkg 表格：查看已安装包、安装历史、手动安装的包、两者关系与命令对照 |
+| CMD | [cmd/README.md](Programming-Language/CLI/cmd/README.md) | 空文件（待补） |
+| CMD / PowerShell / Ubuntu 对照 | [对照表](Programming-Language/CLI/CMD_PowerShell_Ubuntu_命令对照表.md) | cmd / PowerShell / bash 常用命令对照（同目录有 PDF） |
+| Git | [git/](Programming-Language/CLI/git/README.md) | 常用命令速查（PDF + HTML 源）、进阶笔记（分支 / 远程 / fetch-pull-push / log / diff / reset / stash / merge / rebase / cherry-pick / tag） |
+| Makefile | [makefile/](Programming-Language/CLI/makefile/README.md) | 学习笔记、Windows `mingw32-make` 实战、可运行示例 `example-windows/` |
+| pip 镜像源 | [pip/](Programming-Language/CLI/pip/README.md) | 常用 PyPI 镜像源、临时 `-i`、永久配置、恢复官方源 |
+| CMake | [cmake/](Programming-Language/CLI/cmake/README.md) | 最小工程、单可执行 / 可执行 + 库两种结构（`example-basic/`、`example-lib/`）、命令与函数速查、常见坑 |
+| SCons | [scons/](Programming-Language/CLI/scons/README.md) | `SConstruct` / `SConscript` 写法、常用 API、增量构建签名、与 Makefile / CMake 对照、示例 `example/` |
+| PowerShell | [powershell/](Programming-Language/CLI/powershell/README.md) | 执行策略与编码、输出 / 判断 / 循环 / 函数 / 删除 / 路径判断、清理脚本示例 `example/` |
+| Tcl | [tcl/](Programming-Language/CLI/tcl/README.md) | 基本语法、列表与过程、Vivado 常用命令、自动创建 Zynq 工程 |
+| Vim | [vim/](Programming-Language/CLI/vim/README.md) | 三种模式、常用操作、Git 默认编辑器、最小 `~/.vimrc`、与 VS Code 的区别 |
+
+### 4. 推荐配置（`Recommended-Configurations/`）
+
+| 主题 | 入口 | 内容 |
+|---|---|---|
+| VS Code 扩展推荐 | [vscode-extension/](Recommended-Configurations/vscode-extension/README.md) | 按用途分组的扩展清单（通用 / C++ 与构建 / 嵌入式 / Python）、EditorConfig 说明、推荐 `settings.json`、项目级 `.vscode/extensions.json`、注意事项、当前工作区已装的 16 个扩展 |
+
+### 5. 快捷键与操作技巧（`Shortcut-Key/`）
+
+| 主题 | 入口 | 内容 |
+|---|---|---|
+| Ubuntu 桌面快捷键 | [linux/ubuntu/](Shortcut-Key/linux/ubuntu/README.md) | GNOME 窗口 / 工作区 / 终端 / 文件管理器 / 截图快捷键（配 PNG + PDF，A4 单页） |
+| Windows 使用技巧 | [windows/](Shortcut-Key/windows/README.md) | 资源管理器地址栏 `Alt + D` 直接开当前目录的命令行、其他打开方式、Win + R 技巧 |
+| 嘉立创 EDA 专业版 | [lceda-pro/README.md](Shortcut-Key/lceda-pro/README.md) | 空文件（待补） |
+| VS Code 快捷键 | [vscode/README.md](Shortcut-Key/vscode/README.md) | 空文件（待补） |
+
+### 6. 理论笔记（`Theory-Study/`）
+
+| 主题 | 入口 | 内容 |
+|---|---|---|
+| 基础定义 | [Basic-Defination/](Theory-Study/Basic-Defination/) | [Physics.md](Theory-Study/Basic-Defination/Physics.md)：转动惯量、角动量守恒、旋转形式的牛顿第二定律、刚度（配图）；`Electricity.md` 待补 |
+| 控制理论 | [Control-Theory/](Theory-Study/Control-Theory/) | [trajectory-planning.md](Theory-Study/Control-Theory/trajectory-planning.md)：五次多项式、梯形速度、七段 S 曲线、直线 / 圆弧插补、速度前瞻；[sim/](Theory-Study/Control-Theory/sim/README.md) MATLAB 程序与自检；`classic.md`、`modern.md`、`robotic-arm.md` 待补 |
+| 数学 | — | `Practical-Mathematics/`、`Signal-Analysis/` 目录待建 |
+
+## 空占位与待补
+
+| 位置 | 状态 |
+|---|---|
+| `notes/Programming-Language/CLI/cmd/README.md` | 0 字节，待补 |
+| `notes/Shortcut-Key/lceda-pro/README.md` | 0 字节，待补 |
+| `notes/Shortcut-Key/vscode/README.md` | 0 字节，待补 |
+| `notes/Theory-Study/Basic-Defination/Electricity.md` | 0 字节，待补 |
+| `notes/Theory-Study/Control-Theory/classic.md`、`modern.md`、`robotic-arm.md` | 0 字节，待补 |
+| `notes/Theory-Study/Mathematics/` | 目录尚未创建 |
+| `notes/Programming-Language/C_Cplusplus/` | 进行中（C 语法 / 官方库） |
 
 ## 新增主题的做法
 
-1. 语言、命令行工具类放 `notes/Programming-Language/` 下；系统、硬件、工程类放 `notes/` 顶层。
-2. 一个主题一个目录，目录内放 `README.md` 作入口，笔记正文和生成的文件（PDF、图片、示例工程）都放进去。
-3. 目录名用英文小写短名（如 `bash`、`stm32`、`pcb`），避免中文路径在命令里转义麻烦。
-4. 由 HTML / Markdown 生成的 PDF，把源文件一并保留，方便以后修改。
+1. 先选大类：软件怎么用放 `How2Use-Software/`，语言 / 命令行 / 构建工具放 `Programming-Language/`，推荐配置放 `Recommended-Configurations/`，快捷键放 `Shortcut-Key/`，理论推导放 `Theory-Study/`。
+2. 一个主题一个目录，目录内放 `README.md` 作入口，正文、生成的 PDF / 图片、示例工程都放同一目录。
+3. 目录名用英文小写短名（如 `cmake`、`ubuntu`），避免中文路径转义麻烦。
+4. 由 HTML / Markdown 生成的 PDF / 图片，把源文件一并保留，方便以后修改。
 5. 回到本页面的索引表格补一行。

@@ -1,6 +1,6 @@
 # Windows 使用技巧
 
-[← 返回笔记索引](../README.md)
+[← 返回笔记索引](../../README.md)
 
 记录日常操作里省时间的小技巧，先收一条最常用的：**在某个文件夹里直接打开命令行**。
 
@@ -29,7 +29,7 @@ dir
 | 地址栏输入 | 打开什么 | 说明 |
 |---|---|---|
 | `cmd` | 命令提示符 | 最通用，任何 Windows 都有 |
-| `powershell` | Windows PowerShell 5.1 | 支持脚本，见 [PowerShell 笔记](../Programming-Language/CLI/powershell/README.md) |
+| `powershell` | Windows PowerShell 5.1 | 支持脚本，见 [PowerShell 笔记](../../Programming-Language/CLI/powershell/README.md) |
 | `pwsh` | PowerShell 7+ | 装了 PowerShell 7 才有，语法更现代 |
 | `wt` | Windows Terminal | 装了 Windows Terminal 才有，可开多标签 |
 | `bash` | Git Bash /WSL | 装了 Git for Windows 或 WSL 且 `bash` 在 PATH 里才行 |

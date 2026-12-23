@@ -1,6 +1,6 @@
 # NextPilot 的 bsps 目录
 
-[← 返回笔记索引](../README.md)
+[← 返回笔记索引](../../README.md)
 
 NextPilot（基于 RT-Thread、移植了 PX4 飞控功能的开源飞控）里，`bsps/` 是 **BSP（Board Support Package，板级支持包）** 目录。同一套飞控代码，编译到哪个 `bsps` 子目录，就决定了它跑在什么硬件或仿真环境上。
 
@@ -133,9 +133,9 @@ scons -j10          # 需要 RT-Thread env 环境 + ARM GCC
 
 ## 6. 阅读顺序（配合本仓库其它笔记）
 
-1. `SConstruct` / `SConscript`：BSP 怎么组织、怎么选编译器 → [SCons 笔记](../Programming-Language/CLI/scons/README.md)
+1. `SConstruct` / `SConscript`：BSP 怎么组织、怎么选编译器 → [SCons 笔记](../../Programming-Language/CLI/scons/README.md)
 2. `rtconfig.h` / `Kconfig`：哪些模块编进来、哪些裁掉
-3. `link.lds`：`.text`/`.data`/`.bss` 布局，和启动汇编配合 → [ARM 启动汇编笔记](../arm-startup/README.md)
+3. `link.lds`：`.text`/`.data`/`.bss` 布局，和启动汇编配合 → [ARM 启动汇编笔记](../../Programming-Language/arm-startup/README.md)
 4. `applications/`：飞控应用模块在哪注册、启动顺序
 5. `drivers/`：仿真模式下这些驱动被条件编译裁掉了，对照真机 BSP 看差异最能理解 BSP 的作用
 6. MAVLink UDP 配置：14550/14551 端口怎么接地面站
@@ -212,8 +212,8 @@ python -c "import curses; print('ok')"   # 验证
 
 ## 9. 和其他笔记的关联
 
-- `bsps/sitl/qemu` 里就是 `SConstruct` + `SConscript`，编译命令也是 `scons -j10` → 见 [SCons 笔记](../Programming-Language/CLI/scons/README.md)；
-- `link.lds` 和启动汇编是同一套启动流程 → 见 [ARM 启动汇编笔记](../arm-startup/README.md)；
-- 交叉编译工具链装法 → 见 [软件安装记录 · Arm GNU Toolchain](../../app/toolchains.md)；
+- `bsps/sitl/qemu` 里就是 `SConstruct` + `SConscript`，编译命令也是 `scons -j10` → 见 [SCons 笔记](../../Programming-Language/CLI/scons/README.md)；
+- `link.lds` 和启动汇编是同一套启动流程 → 见 [ARM 启动汇编笔记](../../Programming-Language/arm-startup/README.md)；
+- 交叉编译工具链装法 → 见 [软件安装记录 · Arm GNU Toolchain](../../../app/toolchains.md)；
 - `menuconfig` 的配置项最终变成 `rtconfig.h` 里的宏，和 BSP 的编译裁剪直接相关 → 见第 1 节表格；
-- RT-Thread 官方的 QEMU + VS Code 开发笔记（AN0021）→ 收在 [websites.md](../../websites.md) 的参考文章里，和 `bsps/sitl/qemu` 是同一套思路，可对照阅读。
+- RT-Thread 官方的 QEMU + VS Code 开发笔记（AN0021）→ 收在 [websites.md](../../../websites.md) 的参考文章里，和 `bsps/sitl/qemu` 是同一套思路，可对照阅读。

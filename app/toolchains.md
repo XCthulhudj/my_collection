@@ -237,7 +237,7 @@ arm-none-eabi-size --version
 | `menuconfig` | 图形化配置界面（Kconfig），改完生成 `.config` 和 `rtconfig.h` |
 | `pkgs --update` | 拉取 / 更新软件包（在线包管理） |
 
-所以它本质上是**"RT-Thread 版的构建 + 配置工具链"**。NextPilot 这类基于 RT-Thread 的项目也是靠它编的，例如 `bsps/sitl/qemu` 里的 `scons -j10`（见 [NextPilot 笔记](../notes/nextpilot/README.md)）。
+所以它本质上是**"RT-Thread 版的构建 + 配置工具链"**。NextPilot 这类基于 RT-Thread 的项目也是靠它编的，例如 `bsps/sitl/qemu` 里的 `scons -j10`（见 [NextPilot 笔记](../notes/How2Use-Software/nextpilot/README.md)）。
 
 **选哪个版本：** Env 的版本和 Python 版本是绑定的，必须和 RT-Thread 内核版本对上，否则 `scons` / `menuconfig` 会直接报语法错或模块找不到。
 

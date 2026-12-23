@@ -7,7 +7,7 @@
 | 路径 | 说明 |
 |---|---|
 | [websites.md](websites.md) | 网站收藏，按 6 类分节，顶部有快速索引 |
-| [notes/](notes/README.md) | 笔记与教程，一个主题一个目录 |
+| [notes/](notes/README.md) | 笔记与教程：按大类（软件使用 / 编程语言与工具 / 推荐配置 / 快捷键 / 理论笔记）分目录，每个目录有 `README.md` 入口 |
 | [code/](code/README.md) | 代码示例：`cmake_demo`、`html_demo`、`makefile_demo`、`scons_demo`、`python_demo`、`vscode_c_demo`、`simulation`（matlab / mujoco） |
 | [app/](app/README.md) | 软件安装记录（索引）：工具链 [toolchains.md](app/toolchains.md)（含 Git）、pip 包 [pip-package.md](app/pip-package.md)、应用软件 [software.md](app/software.md) |
 | `build/` | 本地工作目录（脚本、临时产物），已在 `.gitignore` 中排除 |
@@ -32,27 +32,32 @@
 
 ## 笔记与教程
 
-语言与命令行工具在 `notes/Programming-Language/` 下，系统 / 硬件 / 工程相关的在 `notes/` 顶层，完整结构见 [notes/README.md](notes/README.md)。
+按大类放在 `notes/` 下：软件使用、编程语言与工具、推荐配置、快捷键、理论笔记，完整结构见 [notes/README.md](notes/README.md)。
+
+### 软件使用（`notes/How2Use-Software/`）
 
 | 主题 | 内容 | 入口 |
 |---|---|---|
-| ARM 启动汇编 | 读懂 STM32 启动文件：向量表、Reset_Handler、.data/.bss 搬运 | [notes/arm-startup/](notes/arm-startup/README.md) |
-| Linux / Ubuntu | 桌面快捷键速查（图片 + PDF，A4 单页）+ 终端命令（apt / dpkg） | [notes/linux/ubuntu/](notes/linux/ubuntu/README.md) |
-| NextPilot | bsps 目录说明（ndt/px4/sitl/qemu）、QEMU 仿真链路、入门顺序 | [notes/nextpilot/](notes/nextpilot/README.md) |
-| Windows 技巧 | 文件夹里直接开 cmd/powershell、地址栏与 Win+R 小技巧 | [notes/windows/](notes/windows/README.md) |
-| VS Code | 扩展推荐（含当前工作区已装清单）、推荐设置、项目级推荐配置 | [notes/vscode/](notes/vscode/README.md) |
-| 理论笔记 | 控制理论（轨迹规划 + MATLAB 仿真）、基础定义（Physics；Electricity 待补）、数学目录待建 | [notes/Theory-Study/](notes/Theory-Study/README.md) |
+| NextPilot | bsps 目录说明（ndt / px4 / sitl + qemu）、QEMU 仿真链路与运行、Kconfig 工具链 | [nextpilot/](notes/How2Use-Software/nextpilot/README.md) |
 
-### 编程语言与工具（`notes/Programming-Language/`）
+### 编程语言（`notes/Programming-Language/`）
 
 | 主题 | 内容 | 入口 |
 |---|---|---|
-| Python | 常用库索引、MuJoCo API、日常随记（推导式/格式化/异常/文件） | [python/](notes/Programming-Language/python/README.md) |
+| ARM 启动汇编 | 读懂 STM32 启动文件：向量表、Reset_Handler、.data/.bss 搬运 | [arm-startup/](notes/Programming-Language/arm-startup/README.md) |
 | C / C++ | C 语言语法与官方库（进行中） | [C_Cplusplus/](notes/Programming-Language/C_Cplusplus/README.md) |
 | HTML | 常用标签与用途 | [html/](notes/Programming-Language/html/README.md) |
 | MuJoCo XML | MJCF 标签与属性写法 | [mujoco-xml/](notes/Programming-Language/mujoco-xml/README.md) |
+| Python | 常用库索引、MuJoCo API、日常随记 | [python/](notes/Programming-Language/python/README.md) |
 | YAML | 语法符号、缩进、多行字符串、常见坑 | [yaml/](notes/Programming-Language/yaml/README.md) |
-| Bash | Shell 常用命令速查 | [bash.md](notes/Programming-Language/CLI/bash.md) |
+
+### 命令行与构建工具（`notes/Programming-Language/CLI/`）
+
+| 主题 | 内容 | 入口 |
+|---|---|---|
+| Bash | Shell 常用命令速查 | [bash/](notes/Programming-Language/CLI/bash/README.md) |
+| Ubuntu 终端命令 | apt / dpkg 软件包管理（表格） | [bash/terminal-commands.md](notes/Programming-Language/CLI/bash/terminal-commands.md) |
+| CMD | 空文件（待补） | [cmd/README.md](notes/Programming-Language/CLI/cmd/README.md) |
 | CMD / PowerShell / Ubuntu 对照 | 三个平台常用命令对照 | [对照表](notes/Programming-Language/CLI/CMD_PowerShell_Ubuntu_命令对照表.md) |
 | Git | 常用命令速查（PDF）与进阶笔记 | [git/](notes/Programming-Language/CLI/git/README.md) |
 | Makefile | 基础语法 + Windows mingw32-make 实战（含可运行示例） | [makefile/](notes/Programming-Language/CLI/makefile/README.md) |
@@ -62,6 +67,27 @@
 | PowerShell | 输出/判断/循环/函数/删除/路径判断，含 clean.ps1 示例 | [powershell/](notes/Programming-Language/CLI/powershell/README.md) |
 | Tcl | 基本语法、列表与过程、Vivado 常用命令、常见坑 | [tcl/](notes/Programming-Language/CLI/tcl/README.md) |
 | Vim | 三种模式、常用按键、Git 默认编辑器、最小 vimrc | [vim/](notes/Programming-Language/CLI/vim/README.md) |
+
+### 推荐配置（`notes/Recommended-Configurations/`）
+
+| 主题 | 内容 | 入口 |
+|---|---|---|
+| VS Code 扩展推荐 | 扩展推荐（含当前工作区已装清单）、推荐设置、项目级推荐配置 | [vscode-extension/](notes/Recommended-Configurations/vscode-extension/README.md) |
+
+### 快捷键（`notes/Shortcut-Key/`）
+
+| 主题 | 内容 | 入口 |
+|---|---|---|
+| Ubuntu 桌面快捷键 | 窗口 / 工作区 / 终端 / 文件管理器 / 截图（含 PNG + PDF） | [linux/ubuntu/](notes/Shortcut-Key/linux/ubuntu/README.md) |
+| Windows 技巧 | 地址栏直接开 cmd / powershell、Win + R 技巧 | [windows/](notes/Shortcut-Key/windows/README.md) |
+| 嘉立创 EDA 专业版 | 空文件（待补） | [lceda-pro/](notes/Shortcut-Key/lceda-pro/README.md) |
+| VS Code 快捷键 | 空文件（待补） | [vscode/](notes/Shortcut-Key/vscode/README.md) |
+
+### 理论笔记（`notes/Theory-Study/`）
+
+| 主题 | 内容 | 入口 |
+|---|---|---|
+| 理论笔记 | 控制理论（轨迹规划 + MATLAB 仿真）、基础定义（Physics；Electricity 待补）、数学目录待建 | [Theory-Study/](notes/Theory-Study/README.md) |
 
 ## 使用建议
 
@@ -74,7 +100,7 @@
 ## 维护约定
 
 - **加网站：** 直接在 [websites.md](websites.md) 对应分类的表格里加一行，不需要新建文件。
-- **加笔记：** 语言 / 工具类放 `notes/Programming-Language/`，其余放 `notes/` 顶层；按主题建目录（英文小写短名，如 `bash`、`stm32`），目录内放 `README.md` 做索引，再更新本页表格，写法见 [notes/README.md](notes/README.md)。
+- **加笔记：** 按大类放 `notes/` 下的 `How2Use-Software/`（软件使用）、`Programming-Language/`（语言与工具）、`Recommended-Configurations/`（推荐配置）、`Shortcut-Key/`（快捷键）、`Theory-Study/`（理论）；按主题建目录（英文小写短名，如 `bash`、`ubuntu`），目录内放 `README.md` 做索引，再更新本页表格，写法见 [notes/README.md](notes/README.md)。
 - **加软件安装：** 工具链（含 Git）放 [app/toolchains.md](app/toolchains.md)、pip 包放 [app/pip-package.md](app/pip-package.md)、其他桌面软件（如 KiCad）放 [app/software.md](app/software.md)，都按「用途 / 版本选择 / 安装步骤 / 验证」四段补一节，并在 [app/README.md](app/README.md) 速查表加一行。
 - 生成的中间文件（PDF 预览图、日志等）不要提交；辅助脚本和临时产物统一放 `build/`，该目录已被 `.gitignore` 排除。
 - 改完 Markdown 后可跑一次 `powershell -ExecutionPolicy Bypass -File build\scripts\check-links.ps1` 校验本地链接。

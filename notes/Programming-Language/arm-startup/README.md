@@ -1,6 +1,6 @@
 # ARM 汇编：读懂 STM32 启动文件
 
-[← 返回笔记索引](../README.md)
+[← 返回笔记索引](../../README.md)
 
 STM32 工程里那个 `startup_stm32f427xx.s`（几百行）不是普通的汇编教学代码，而是**启动汇编**：芯片上电后最先执行的一段，负责建栈、搬数据、清 .bss、跳进 `main`。
 
@@ -206,7 +206,7 @@ for (uint32_t *p = _sbss; p < _ebss; )
 
 ## 11. 动手练习（不用板子也能做）
 
-1. 装好 [Arm GNU Toolchain](../../app/toolchains.md)，随便写个 `.s`，用 `arm-none-eabi-as` 汇编、`arm-none-eabi-objdump -d` 反汇编，确认 `ldr r0, =xxx` 变成了文字池读取；
+1. 装好 [Arm GNU Toolchain](../../../app/toolchains.md)，随便写个 `.s`，用 `arm-none-eabi-as` 汇编、`arm-none-eabi-objdump -d` 反汇编，确认 `ldr r0, =xxx` 变成了文字池读取；
 2. 把 `startup_stm32f427xx.s` 里的 `Reset_Handler` 抄一遍，删掉 `.bss` 清零那段，观察未初始化变量变成脏值（需要能仿真或上板）；
 3. 对照 `STM32F427VITx_FLASH.ld`，把 `_sdata`、`_edata`、`_sidata`、`_sbss`、`_ebss` 的位置在 map 文件里找出来；
 4. 读完再看 `SystemInit`（C 代码，配时钟），启动链路就完整了。
