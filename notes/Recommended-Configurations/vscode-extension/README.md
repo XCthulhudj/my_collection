@@ -219,4 +219,8 @@ VS Code 里装了上表的 `editorconfig.editorconfig` 扩展后自动生效，�
 
 ## 11. 离线安装包
 
-第 10 节这些扩展的 `.vsix` 离线安装包放在 [package/](package/README.md)（与当前已装版本一致，共 22 个、约 235.4 MB），离线机器上可 `code --install-extension xxx.vsix` 安装。用浏览器打开 [package/index.html](package/index.html) 可以点哪个就直接下载哪个。
+第 10 节这些扩展的 `.vsix` 离线安装包（与当前已装版本一致，共 22 个、约 235.4 MB）已上传到 Netlify。
+
+**在线下载：** [扩展补给站 — 22 个 VS Code 离线扩展包](https://6b2b7eef4a76f03d01126ff4--gleaming-smakager-0410cc.netlify.app/)（点扩展名或「下载」按钮直接保存 `.vsix`）。
+
+下载后离线安装：`code --install-extension xxx.vsix`（4 个 `win32-x64` 平台包只能用在 Windows x64，其余为通用包）。

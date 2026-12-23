@@ -72,7 +72,8 @@ notes/
 │       └── vim/                     # Vim 模式、常用按键、Git 默认编辑器
 ├── Recommended-Configurations/      # 推荐配置
 │   ├── README.md                    # 大类索引
-│   └── vscode-extension/            # VS Code 扩展推荐与推荐设置；package/ 放 22 个离线 .vsix 安装包（与当前已装一致）
+│   ├── agents-constraint-template/  # 工作区三件套：AGENTS.md / CONTEXT.md / STAGE.md 模板（在线版）
+│   └── vscode-extension/            # VS Code 扩展推荐与推荐设置（离线包已上传 Netlify，下载链接见笔记第 11 节）
 ├── Shortcut-Key/                    # 快捷键与操作技巧
 │   ├── README.md                    # 大类索引
 │   ├── lceda-pro/                   # 嘉立创 EDA 专业版快捷键（空，待补）

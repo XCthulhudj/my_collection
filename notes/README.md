@@ -2,6 +2,13 @@
 
 `notes/` 下按大类分目录，每个大类、每个主题目录都有 `README.md` 做入口。目前分五类：软件使用、编程语言与工具、推荐配置、快捷键、理论笔记。
 
+> **说明：有些笔记里的资源不在仓库里，需要点外部链接打开 / 下载。** 体积大的文件（如 VS Code 离线扩展包 `.vsix`、模板 ZIP）不放进 Git，改为挂在 Netlify 的在线页上，仓库里只保留链接：
+>
+> - **VS Code 扩展离线安装包（22 个 `.vsix`）**：在线下载页 [扩展补给站 — 22 个 VS Code 离线扩展包](https://6b2b7eef4a76f03d01126ff4--gleaming-smakager-0410cc.netlify.app/)，入口在 [vscode-extension/README.md](Recommended-Configurations/vscode-extension/README.md) 第 11 节；
+> - **工作区三件套模板（`AGENTS.md` / `CONTEXT.md` / `STAGE.md` 与整套 ZIP）**：在线页 [工作区三件套 — 给 AI 的通用项目约束模板](https://6b263a22a7b5f66f8f2c2d6c--quiet-granita-a1e5b9.netlify.app/)，入口在 [agents-constraint-template/README.md](Recommended-Configurations/agents-constraint-template/README.md)。
+>
+> 这两个链接都带 `...--` 前缀，是 Netlify 的 deploy preview 地址，重新部署后可能变化；换了地址要同步更新对应 README。
+
 ## 大类入口
 
 | 大类 | 入口 | 说明 |
@@ -38,7 +45,8 @@ notes/
 │       ├── tcl/                   # Tcl 基础 + Vivado 命令
 │       └── vim/                   # Vim 模式、常用按键、最小 vimrc
 ├── Recommended-Configurations/    # 推荐配置
-│   └── vscode-extension/          # VS Code 扩展推荐与推荐设置
+│   ├── agents-constraint-template/ # 工作区三件套：AGENTS.md / CONTEXT.md / STAGE.md 模板（在线版）
+│   └── vscode-extension/          # VS Code 扩展推荐与推荐设置（离线包在线下载）
 ├── Shortcut-Key/                  # 快捷键与操作技巧
 │   ├── lceda-pro/                 # 嘉立创 EDA 专业版快捷键（空，待补）
 │   ├── linux/ubuntu/              # Ubuntu 桌面快捷键（PNG + PDF）
@@ -90,7 +98,8 @@ notes/
 
 | 主题 | 入口 | 内容 |
 |---|---|---|
-| VS Code 扩展推荐 | [vscode-extension/](Recommended-Configurations/vscode-extension/README.md) | 按用途分组的扩展清单（通用 / C++ 与构建 / 嵌入式 / Python）、EditorConfig 说明、推荐 `settings.json`、项目级 `.vscode/extensions.json`、注意事项、当前工作区已装的 22 个扩展（离线安装包 22 个在 [package/](Recommended-Configurations/vscode-extension/package/README.md)） |
+| VS Code 扩展推荐 | [vscode-extension/](Recommended-Configurations/vscode-extension/README.md) | 按用途分组的扩展清单（通用 / C++ 与构建 / 嵌入式 / Python）、EditorConfig 说明、推荐 `settings.json`、项目级 `.vscode/extensions.json`、注意事项、当前工作区已装的 22 个扩展（离线安装包在线下载：[扩展补给站](https://6b2b7eef4a76f03d01126ff4--gleaming-smakager-0410cc.netlify.app/)） |
+| 工作区三件套 | [agents-constraint-template/](Recommended-Configurations/agents-constraint-template/README.md) | 给 AI 的通用项目约束模板：`AGENTS.md` / `CONTEXT.md` / `STAGE.md` 的在线版与整套 ZIP 下载 |
 
 ### 5. 快捷键与操作技巧（`Shortcut-Key/`）
 
@@ -127,4 +136,5 @@ notes/
 2. 一个主题一个目录，目录内放 `README.md` 作入口，正文、生成的 PDF / 图片、示例工程都放同一目录。
 3. 目录名用英文小写短名（如 `cmake`、`ubuntu`），避免中文路径转义麻烦。
 4. 由 HTML / Markdown 生成的 PDF / 图片，把源文件一并保留，方便以后修改。
-5. 回到本页面的索引表格补一行。
+5. 大文件（扩展包、模板压缩包等）不要放仓库，挂在外部链接（如 Netlify）上，在 README 里写明链接，并写进本页开头的外部链接说明。
+6. 回到本页面的索引表格补一行。
