@@ -90,7 +90,7 @@ notes/
 
 | 主题 | 入口 | 内容 |
 |---|---|---|
-| VS Code 扩展推荐 | [vscode-extension/](Recommended-Configurations/vscode-extension/README.md) | 按用途分组的扩展清单（通用 / C++ 与构建 / 嵌入式 / Python）、EditorConfig 说明、推荐 `settings.json`、项目级 `.vscode/extensions.json`、注意事项、当前工作区已装的 16 个扩展 |
+| VS Code 扩展推荐 | [vscode-extension/](Recommended-Configurations/vscode-extension/README.md) | 按用途分组的扩展清单（通用 / C++ 与构建 / 嵌入式 / Python）、EditorConfig 说明、推荐 `settings.json`、项目级 `.vscode/extensions.json`、注意事项、当前工作区已装的 22 个扩展（离线安装包 22 个在 [package/](Recommended-Configurations/vscode-extension/package/README.md)） |
 
 ### 5. 快捷键与操作技巧（`Shortcut-Key/`）
 

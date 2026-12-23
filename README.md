@@ -72,7 +72,7 @@
 
 | 主题 | 内容 | 入口 |
 |---|---|---|
-| VS Code 扩展推荐 | 扩展推荐（含当前工作区已装清单）、推荐设置、项目级推荐配置 | [vscode-extension/](notes/Recommended-Configurations/vscode-extension/README.md) |
+| VS Code 扩展推荐 | 扩展推荐（含当前工作区已装清单与[离线安装包](notes/Recommended-Configurations/vscode-extension/package/README.md)）、推荐设置、项目级推荐配置 | [vscode-extension/](notes/Recommended-Configurations/vscode-extension/README.md) |
 
 ### 快捷键（`notes/Shortcut-Key/`）
 

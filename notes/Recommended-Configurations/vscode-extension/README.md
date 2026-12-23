@@ -24,7 +24,6 @@ code --list-extensions > my-extensions.txt
 
 | 扩展 | 扩展 ID | 作用 |
 |---|---|---|
-| Chinese (Simplified) Language Pack | `ms-ceintl.vscode-language-pack-zh-hans` | 中文界面，看菜单/设置不费劲 |
 | EditorConfig for VS Code | `editorconfig.editorconfig` | 统一缩进、换行风格（配合 `.editorconfig`） |
 | Error Lens | `usernamehw.errorlens` | 错误直接显示在出错行尾，不用悬停 |
 | Todo Tree | `gruntfuggly.todo-tree` | 汇总所有 `TODO` / `FIXME`，一眼看全 |
@@ -120,6 +119,8 @@ VS Code 里装了上表的 `editorconfig.editorconfig` 扩展后自动生效，�
 | markdownlint | `davidanson.vscode-markdownlint` | Markdown 风格检查 |
 | Remote - SSH | `ms-vscode-remote.remote-ssh` | 直接编辑远程开发板 / 服务器的代码 |
 | Remote - WSL | `ms-vscode-remote.remote-wsl` | 在 WSL 里开发，Linux 工具链直接用 |
+| vscode-icons | `vscode-icons-team.vscode-icons` | 文件和文件夹图标主题（装完 `File > Preferences > Theme > File Icon Theme > VSCode Icons` 启用） |
+| Colorize Folder Tree | `RajSrikar.colorize-folder-tree` | 资源管理器里按嵌套层级给文件夹树加 6 色循环的缩进边框，层级深浅一眼可见；限制见第 9 节 |
 
 ## 7. 推荐设置（settings.json）
 
@@ -181,10 +182,11 @@ VS Code 里装了上表的 `editorconfig.editorconfig` 扩展后自动生效，�
 | 扩展更新后行为变化 | 关键工程可以锁扩展版本（扩展页右键 → "Install Another Version"） |
 | 公司网络装不上 | 扩展市场走 HTTPS；可配置代理 `http.proxy`，或离线 VSIX 安装 |
 | 中文乱码 | 设置 `files.encoding: utf8`，并确认文件本身是 UTF-8 |
+| Colorize Folder Tree 改 VS Code 安装目录 | 它要改写 VS Code 安装目录里的 workbench HTML 来注入 CSS：开启 / 关闭或更新后自动恢复时需要写权限（系统安装版要管理员），VS Code 可能提示安装损坏（"installation appears to be corrupt"），属预期；只支持 VS Code 1.113.0 及以上；不想动安装目录就别装，改用 User Installer 可免管理员 |
 
 ## 10. 当前工作区实际在用的扩展
 
-`my_collection` 工作区绑定的是 VS Code 默认配置文件（`__default__profile__`），用 `code --list-extensions --show-versions` 导出的当前已装扩展（2026-12-19 核对，共 16 个）：
+`my_collection` 工作区绑定的是 VS Code 默认配置文件（`__default__profile__`），用 `code --list-extensions --show-versions` 导出的当前已装扩展（2026-12-19 核对，共 22 个）：
 
 | 扩展 | 扩展 ID | 版本 | 说明 |
 |---|---|---|---|
@@ -204,7 +206,17 @@ VS Code 里装了上表的 `editorconfig.editorconfig` 扩展后自动生效，�
 | vscode-pdf | `tomoki1207.pdf` | 1.2.2 | 直接在编辑器里预览 PDF |
 | MATLAB | `mathworks.language-matlab` | 1.3.17 | MATLAB 语法高亮、代码分析与调试（配合本机 MATLAB） |
 | One Dark Pro | `zhuangtongfa.material-theme` | 3.20.7 | 配色主题（当前用 `One Dark Pro Darker`） |
+| vscode-icons | `vscode-icons-team.vscode-icons` | 13.0.0 | 文件和文件夹图标主题 |
+| Colorize Folder Tree | `RajSrikar.colorize-folder-tree` | 0.0.8 | 资源管理器文件夹层级彩色缩进边框（6 色循环） |
+| Error Lens | `usernamehw.errorlens` | 3.30.0 | 错误直接显示在出错行尾，不用悬停 |
+| indent-rainbow | `oderwat.indent-rainbow` | 8.4.0 | 缩进层级上色，嵌套深的代码不迷路 |
+| Todo Tree | `Gruntfuggly.todo-tree` | 0.0.226 | 汇总所有 `TODO` / `FIXME`，一眼看全 |
+| Git Graph | `mhutchie.git-graph` | 1.30.0 | 图形化提交历史，分支合并关系一目了然 |
 
 - 其中 Python Debugger、Pylance、Python Environments 是装 `ms-python.python` 时带的依赖，不必单独装。
 - 其余未列入第 2~6 节的扩展（Bookmarks、Excel to Markdown table、Draw.io、vscode-pdf、MATLAB、One Dark Pro、C/C++ DevTools）在本工作区确实在用，按需保留即可。
 - 备选里带付费功能的是 GitLens，已从推荐表移除；改用免费的 Git Graph（需看某行历史时可直接用 `git blame` / `git log -L`）。
+
+## 11. 离线安装包
+
+第 10 节这些扩展的 `.vsix` 离线安装包放在 [package/](package/README.md)（与当前已装版本一致，共 22 个、约 235.4 MB），离线机器上可 `code --install-extension xxx.vsix` 安装。用浏览器打开 [package/index.html](package/index.html) 可以点哪个就直接下载哪个。
