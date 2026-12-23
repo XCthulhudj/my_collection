@@ -73,7 +73,7 @@
 | 主题 | 内容 | 入口 |
 |---|---|---|
 | VS Code 扩展推荐 | 扩展推荐（含当前工作区已装清单与[离线安装包](https://6b2b7eef4a76f03d01126ff4--gleaming-smakager-0410cc.netlify.app/)）、推荐设置、项目级推荐配置 | [vscode-extension/](notes/Recommended-Configurations/vscode-extension/README.md) |
-| 工作区三件套 | 给 AI 的通用项目约束模板 `AGENTS.md` / `CONTEXT.md` / `STAGE.md`（在线版 + ZIP 下载） | [agents-constraint-template/](notes/Recommended-Configurations/agents-constraint-template/README.md) |
+| 工作区三件套 | 给 AI 的通用项目约束模板 `AGENTS.md` / `CONTEXT.md` / `STAGE.md`（[在线版](https://6b263a22a7b5f66f8f2c2d6c--quiet-granita-a1e5b9.netlify.app/) + ZIP 下载） | [agents-constraint-template/](notes/Recommended-Configurations/agents-constraint-template/README.md) |
 
 ### 快捷键（`notes/Shortcut-Key/`）
 

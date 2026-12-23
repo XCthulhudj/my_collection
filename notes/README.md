@@ -85,7 +85,7 @@ notes/
 | Ubuntu 终端命令 | [bash/terminal-commands.md](Programming-Language/CLI/bash/terminal-commands.md) | apt / dpkg 表格：查看已安装包、安装历史、手动安装的包、两者关系与命令对照 |
 | CMD | [cmd/README.md](Programming-Language/CLI/cmd/README.md) | 空文件（待补） |
 | CMD / PowerShell / Ubuntu 对照 | [对照表](Programming-Language/CLI/CMD_PowerShell_Ubuntu_命令对照表.md) | cmd / PowerShell / bash 常用命令对照（同目录有 PDF） |
-| Git | [git/](Programming-Language/CLI/git/README.md) | 常用命令速查（PDF + HTML 源）、进阶笔记（分支 / 远程 / fetch-pull-push / log / diff / reset / stash / merge / rebase / cherry-pick / tag） |
+| Git | [git/](Programming-Language/CLI/git/README.md) | 常用命令速查（PDF + HTML 源）、进阶笔记（分支 / 远程 / fetch-pull-push / log / diff / reset / stash / merge / rebase / cherry-pick / tag）、修改中间的本地提交 |
 | Makefile | [makefile/](Programming-Language/CLI/makefile/README.md) | 学习笔记、Windows `mingw32-make` 实战、可运行示例 `example-windows/` |
 | pip 镜像源 | [pip/](Programming-Language/CLI/pip/README.md) | 常用 PyPI 镜像源、临时 `-i`、永久配置、恢复官方源 |
 | CMake | [cmake/](Programming-Language/CLI/cmake/README.md) | 最小工程、单可执行 / 可执行 + 库两种结构（`example-basic/`、`example-lib/`）、命令与函数速查、常见坑 |
@@ -99,7 +99,7 @@ notes/
 | 主题 | 入口 | 内容 |
 |---|---|---|
 | VS Code 扩展推荐 | [vscode-extension/](Recommended-Configurations/vscode-extension/README.md) | 按用途分组的扩展清单（通用 / C++ 与构建 / 嵌入式 / Python）、EditorConfig 说明、推荐 `settings.json`、项目级 `.vscode/extensions.json`、注意事项、当前工作区已装的 22 个扩展（离线安装包在线下载：[扩展补给站](https://6b2b7eef4a76f03d01126ff4--gleaming-smakager-0410cc.netlify.app/)） |
-| 工作区三件套 | [agents-constraint-template/](Recommended-Configurations/agents-constraint-template/README.md) | 给 AI 的通用项目约束模板：`AGENTS.md` / `CONTEXT.md` / `STAGE.md` 的在线版与整套 ZIP 下载 |
+| 工作区三件套 | [agents-constraint-template/](Recommended-Configurations/agents-constraint-template/README.md) | 给 AI 的通用项目约束模板：`AGENTS.md` / `CONTEXT.md` / `STAGE.md` 的[在线版](https://6b263a22a7b5f66f8f2c2d6c--quiet-granita-a1e5b9.netlify.app/)与整套 ZIP 下载 |
 
 ### 5. 快捷键与操作技巧（`Shortcut-Key/`）
 
