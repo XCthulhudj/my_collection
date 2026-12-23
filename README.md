@@ -9,7 +9,7 @@
 | [websites.md](websites.md) | 网站收藏，按 6 类分节，顶部有快速索引 |
 | [notes/](notes/README.md) | 笔记与教程：按大类（软件使用 / 编程语言与工具 / 推荐配置 / 快捷键 / 理论笔记）分目录，每个目录有 `README.md` 入口 |
 | [code/](code/README.md) | 代码示例：`cmake_demo`、`html_demo`、`makefile_demo`、`scons_demo`、`python_demo`、`vscode_c_demo`、`simulation`（matlab / mujoco） |
-| [app/](app/README.md) | 软件安装记录（索引）：工具链 [toolchains.md](app/toolchains.md)（含 Git）、pip 包 [pip-package.md](app/pip-package.md)、应用软件 [software.md](app/software.md) |
+| [app/](app/README.md) | 软件安装记录（索引）：工具链 [toolchains/](app/toolchains/README.md)、pip 包 [pip-package/](app/pip-package/README.md)、工具箱 [toolkits/](app/toolkits/README.md)、Windows / Linux / Android 应用软件 |
 | `build/` | 本地工作目录（脚本、临时产物），已在 `.gitignore` 中排除 |
 | `rt-thread/` | Git 子模块：RT-Thread v5.1.x 源码 |
 | [STRUCTURE.md](STRUCTURE.md) | 结构说明：各类内容怎么用、命名与维护约定 |
@@ -102,6 +102,6 @@
 
 - **加网站：** 直接在 [websites.md](websites.md) 对应分类的表格里加一行，不需要新建文件。
 - **加笔记：** 按大类放 `notes/` 下的 `How2Use-Software/`（软件使用）、`Programming-Language/`（语言与工具）、`Recommended-Configurations/`（推荐配置）、`Shortcut-Key/`（快捷键）、`Theory-Study/`（理论）；按主题建目录（英文小写短名，如 `bash`、`ubuntu`），目录内放 `README.md` 做索引，再更新本页表格，写法见 [notes/README.md](notes/README.md)。
-- **加软件安装：** 工具链（含 Git）放 [app/toolchains.md](app/toolchains.md)、pip 包放 [app/pip-package.md](app/pip-package.md)、其他桌面软件（如 KiCad）放 [app/software.md](app/software.md)，都按「用途 / 版本选择 / 安装步骤 / 验证」四段补一节，并在 [app/README.md](app/README.md) 速查表加一行。
+- **加软件安装：** 工具链放 [app/toolchains/](app/toolchains/README.md)、pip 包放 [app/pip-package/](app/pip-package/README.md)、工具箱放 [app/toolkits/](app/toolkits/README.md)、桌面软件按平台放 `app/software-for-windows/`、`app/software-for-linux/`、`app/software-for-android/`；按「用途 / 版本选择 / 安装步骤 / 验证」四段补一节，并在 [app/README.md](app/README.md) 的分类索引和速查表各加一行。
 - 生成的中间文件（PDF 预览图、日志等）不要提交；辅助脚本和临时产物统一放 `build/`，该目录已被 `.gitignore` 排除。
 - 改完 Markdown 后可跑一次 `powershell -ExecutionPolicy Bypass -File build\scripts\check-links.ps1` 校验本地链接。

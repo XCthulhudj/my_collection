@@ -1,6 +1,6 @@
 # 工具链与开发环境
 
-[← 返回软件安装记录](README.md)
+[← 返回软件安装记录](../README.md)
 
 记录开发工具链与运行环境的**用途 / 版本怎么选 / 安装步骤 / 怎么验证**。以 Windows 为主，Linux 有差异的地方单独标注。
 
@@ -18,7 +18,7 @@
 
 > 版本号会变，这里记的是"选哪个系列"的原则；具体小版本以官网为准。
 >
-> 用 pip 装的 Python 包（MuJoCo 等）见 [pip-package.md](pip-package.md)；KiCad 见 [software.md](software.md)，总索引见 [README.md](README.md)。
+> 用 pip 装的 Python 包（MuJoCo 等）见 [pip-package/README.md](../pip-package/README.md)；KiCad 见 [software-for-windows/README.md](../software-for-windows/README.md)，总索引见 [../README.md](../README.md)。
 
 ## Python
 
@@ -190,7 +190,7 @@ cmake -S . -B build          # 配置
 cmake --build build          # 编译
 ```
 
-详见 [CMake 笔记](../notes/Programming-Language/CLI/cmake/README.md)。
+详见 [CMake 笔记](../../notes/Programming-Language/CLI/cmake/README.md)。
 
 ## Arm GNU Toolchain
 
@@ -237,7 +237,7 @@ arm-none-eabi-size --version
 | `menuconfig` | 图形化配置界面（Kconfig），改完生成 `.config` 和 `rtconfig.h` |
 | `pkgs --update` | 拉取 / 更新软件包（在线包管理） |
 
-所以它本质上是**"RT-Thread 版的构建 + 配置工具链"**。NextPilot 这类基于 RT-Thread 的项目也是靠它编的，例如 `bsps/sitl/qemu` 里的 `scons -j10`（见 [NextPilot 笔记](../notes/How2Use-Software/nextpilot/README.md)）。
+所以它本质上是**"RT-Thread 版的构建 + 配置工具链"**。NextPilot 这类基于 RT-Thread 的项目也是靠它编的，例如 `bsps/sitl/qemu` 里的 `scons -j10`（见 [NextPilot 笔记](../../notes/How2Use-Software/nextpilot/README.md)）。
 
 **选哪个版本：** Env 的版本和 Python 版本是绑定的，必须和 RT-Thread 内核版本对上，否则 `scons` / `menuconfig` 会直接报语法错或模块找不到。
 
@@ -292,4 +292,4 @@ arm-none-eabi-gcc --version
 
 任何一条提示"不是内部或外部命令"，基本都是 **PATH 没配好**：改完 PATH 必须**重开终端**，PowerShell 里也可以先 `$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")` 临时刷新。
 
-pip 包的检查见 [pip-package.md](pip-package.md)，KiCad 见 [software.md](software.md)。
+pip 包的检查见 [pip-package/README.md](../pip-package/README.md)，KiCad 见 [software-for-windows/README.md](../software-for-windows/README.md)。

@@ -11,7 +11,7 @@
 | 网站收藏 | `websites.md` | 单个文件，按用途分 6 类，顶部有索引 |
 | 笔记与教程 | `notes/` | 按大类分目录（How2Use-Software / Programming-Language / Recommended-Configurations / Shortcut-Key / Theory-Study），每个大类与主题目录都有一份 `README.md` 做入口 |
 | 代码示例 | `code/` | 可运行的最小工程：构建工具、Python、VS Code 配置、仿真 |
-| 软件安装记录 | `app/` | 索引在 `README.md`（速查表），细则在 `toolchains.md` / `pip-package.md` / `software.md` |
+| 软件安装记录 | `app/` | 索引在 `README.md`（分类索引 + 速查表），细则在 `toolchains/`、`pip-package/`、`toolkits/`、`software-for-windows/`、`software-for-linux/`、`software-for-android/` |
 | 工作目录 | `build/` | 本机脚本与临时产物，**不进仓库** |
 | 上下文记录 | `log/` | 按 CONTEXT.md 模板记录的进度日志（由 AGENTS.md 的「上下文记录目录」启用） |
 
@@ -26,10 +26,13 @@ my_collection/
 ├── CONTEXT.md             # 上下文与进度记录模板（从属于 AGENTS.md，是否启用看 AGENTS.md 里的目录设置）
 ├── log/                   # 上下文与进度记录（入口 INDEX.md，AGENTS.md 的「上下文记录目录」）
 ├── app/
-│   ├── README.md          # 软件安装记录索引（速查表 + 文件索引）
-│   ├── toolchains.md      # 工具链与环境：Python、Git、CMake、Arm GNU、RT-Thread Env
-│   ├── pip-package.md     # pip 安装的 Python 包：MuJoCo
-│   └── software.md        # 应用软件：KiCad 等
+│   ├── README.md          # 软件安装记录索引（分类索引 + 软件速查表）
+│   ├── toolchains/        # 工具链与开发环境：Python、Git、CMake、Arm GNU、RT-Thread Env
+│   ├── pip-package/       # pip 安装的 Python 包：MuJoCo
+│   ├── toolkits/          # 工具箱：vscode-profile-sync（GUI / 终端）
+│   ├── software-for-windows/  # Windows 应用软件：KiCad 等
+│   ├── software-for-linux/    # Linux 应用软件（待补）
+│   └── software-for-android/  # Android 应用软件（待补）
 ├── code/                  # 代码示例：cmake_demo / html_demo / makefile_demo / scons_demo / python_demo / vscode_c_demo / simulation（总索引 code/README.md）
 ├── notes/                 # 笔记与教程（详见第 3 节）
 ├── rt-thread/             # Git 子模块：RT-Thread v5.1.x 源码
@@ -90,7 +93,7 @@ notes/
 
 **网站收藏**：`websites.md` 一个文件到底，分类加锚点。加新站不需要建文件，在对应分类表里加一行。
 
-**软件安装**：`app/README.md` 只做索引（速查表：软件 / 推荐版本 / 干什么用 / 安装方式 + 文件索引）；细则按类型分文件——`toolchains.md`（Python、Git、CMake、Arm GNU Toolchain、RT-Thread Env）、`pip-package.md`（pip 装的 Python 包，如 MuJoCo）、`software.md`（应用软件，如 KiCad）。每款软件固定四段：干什么用 / 选哪个版本 / 怎么装 / 怎么验证。
+**软件安装**：`app/README.md` 只做索引（分类索引 + 速查表：软件 / 推荐版本 / 干什么用 / 安装方式）；细则按类型分目录——`toolchains/`（Python、Git、CMake、Arm GNU Toolchain、RT-Thread Env）、`pip-package/`（pip 装的 Python 包，如 MuJoCo）、`toolkits/`（自写小工具，如 vscode-profile-sync）、`software-for-windows/` / `software-for-linux/` / `software-for-android/`（对应平台的应用软件，如 KiCad）。每款软件固定几段：干什么用 / 选哪个版本 / 怎么装 / 怎么验证。
 
 **笔记**：按大类放 `notes/` 下——`How2Use-Software/`（软件使用）、`Programming-Language/`（语言、命令行为主，命令行与构建工具在其中的 `CLI/`）、`Recommended-Configurations/`（推荐配置）、`Shortcut-Key/`（快捷键）、`Theory-Study/`（理论）。每个主题目录里 `README.md` 是入口，正文、生成的 PDF / 图片、示例工程都放同一目录。
 
@@ -126,7 +129,7 @@ Python 统一用虚拟环境 `.venv`
 ## 7. 维护约定
 
 - **加网站**：`websites.md` 对应分类表加一行。
-- **加软件**：细则写进对应分类文件（`toolchains.md` / `pip-package.md` / `software.md`，新类型就新建一个同目录 `.md`），四段齐全，并在 `app/README.md` 的速查表与文件索引各加一行。
+- **加软件**：按类型写进 `app/` 下对应目录（工具链 `toolchains/`、pip 包 `pip-package/`、工具箱 `toolkits/`、桌面向 `software-for-<平台>/`），在该目录 `README.md` 加一节，并在 `app/README.md` 的分类索引与速查表各加一行。
 - **加笔记**：按大类放 `notes/` 下对应目录（`How2Use-Software/`、`Programming-Language/`、`Recommended-Configurations/`、`Shortcut-Key/`、`Theory-Study/`）建主题目录 + `README.md` 入口，再更新该大类 `README.md`、`notes/README.md` 和根 `README.md` 的索引表。
 - **加代码示例**：放 `code/<主题>_demo/`，自带源码 + 简短 README，并在 [code/README.md](code/README.md) 登记一行；构建产物不进库（`build/`、`bin/` 已被 `.gitignore` 忽略）。
 - **不动手写笔记的内容**：`notes/Programming-Language/` 下的 `python/`、`C_Cplusplus/`、`mujoco-xml/`、`html/`、`CLI/bash/bash.md`、`CLI/CMD_PowerShell_Ubuntu_命令对照表.md`、`CLI/makefile/makefile学习笔记.md` 是个人手写内容，整理时只在索引里描述，不改正文；需要改先确认。
@@ -140,5 +143,6 @@ Python 统一用虚拟环境 `.venv`
 | `notes/Programming-Language/C_Cplusplus/` | 进行中（C 语法 / 官方库） |
 | `notes/Programming-Language/CLI/cmd/README.md` | 0 字节占位，待补 |
 | `notes/Shortcut-Key/lceda-pro/README.md`、`notes/Shortcut-Key/vscode/README.md` | 0 字节占位，待补 |
+| `app/software-for-linux/`、`app/software-for-android/` | 目前只有 README 占位，还没有软件条目 |
 | `code/simulation/mujoco/src/start_simulation.bat` | 启动脚本路径有误（激活的 `.venv` 位置不对、`examples.test_demo` 源码缺失），已在 `code/simulation/README.md` 记录，待确认后修 |
 | `rt-thread/` | 子模块（v5.1.x），初始化后约 4.6 万个文件，不计入链接校验 |

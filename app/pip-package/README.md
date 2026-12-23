@@ -1,16 +1,14 @@
 # Python 包安装记录（pip）
 
-[← 返回软件安装记录](README.md)
+[← 返回软件安装记录](../README.md)
 
-记录用 `pip` 安装到项目虚拟环境里的 Python 包。国内镜像源（临时 `-i` 用法与永久配置）见 [pip 镜像源笔记](../notes/Programming-Language/CLI/pip/README.md)。
+记录用 `pip` 安装到项目虚拟环境里的 Python 包。国内镜像源（临时 `-i` 与永久配置）见 [pip 镜像源笔记](../../notes/Programming-Language/CLI/pip/README.md)。
 
 ## 速查表
 
 | 包 | 推荐版本 | 干什么用 | 安装方式 |
 |---|---|---|---|
 | [MuJoCo](#mujoco) | PyPI 最新稳定版 | 物理仿真、机器人 / 强化学习 | `pip install mujoco` |
-
-> 版本号会变，以 PyPI 页面上的 Requires 为准。
 
 ## MuJoCo
 
@@ -46,7 +44,7 @@ $py = ".venv\Scripts\python.exe"
 
 - 可视化依赖 OpenGL / GLFW，远程桌面或虚拟机里可能报错；纯训练不需要 viewer，用无头模式即可；
 - 想跟 MuJoCo 的模型文件打交道，学一下 XML（MJCF），比写代码还重要；
-- 仿真里做倒立摆建模，可参考收藏的 [倒立摆建模教程](../websites.md)。
+- 仿真里做倒立摆建模，可参考收藏的 [倒立摆建模教程](../../websites.md)。
 
 ---
 
@@ -61,4 +59,4 @@ $py = ".venv\Scripts\python.exe"
 & $py -c "import mujoco; print(mujoco.__version__)"
 ```
 
-任何一条提示"不是内部或外部命令"，基本都是 **PATH 没配好**：改完 PATH 必须**重开终端**。工具链（Python、Git、CMake、arm-none-eabi 等）的检查见 [toolchains.md](toolchains.md)，KiCad 见 [software.md](software.md)。
+工具链（Python、Git、CMake、arm-none-eabi 等）的检查见 [toolchains/README.md](../toolchains/README.md)，Windows 软件（KiCad）见 [software-for-windows/README.md](../software-for-windows/README.md)。
