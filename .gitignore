@@ -8,7 +8,6 @@ __pycache__/
 venv/
 
 # 编辑器 / 系统
-.vscode/
 .idea/
 .DS_Store
 Thumbs.db

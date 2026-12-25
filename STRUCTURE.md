@@ -27,7 +27,7 @@ my_collection/
 ├── log/                   # 上下文与进度记录（入口 INDEX.md，AGENTS.md 的「上下文记录目录」）
 ├── app/
 │   ├── README.md          # 软件安装记录索引（分类索引 + 软件速查表）
-│   ├── toolchains/        # 工具链与开发环境：Python、Git、CMake、Arm GNU、RT-Thread Env
+│   ├── toolchains/        # 工具链与开发环境：Python、Git、CMake、Arm GNU、RT-Thread Env、USB 驱动
 │   ├── pip-package/       # pip 安装的 Python 包：MuJoCo
 │   ├── toolkits/          # 工具箱：vscode-profile-sync（GUI / 终端）
 │   ├── software-for-windows/  # Windows 应用软件：KiCad 等

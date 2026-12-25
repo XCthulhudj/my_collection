@@ -1,0 +1,23 @@
+{
+  // "files.encoding": "utf8",
+  // "files.eol": "\r\n",
+  "editor.renderWhitespace": "boundary", //显示行尾空格和缩进边界，方便发现混用的 Tab 和空格。
+  "editor.rulers": [100], //在 100 列显示参考线
+
+  "files.watcherExclude": { //大型目录 .venv、build、rt-thread 不参与文件监视，减轻 VS Code 的内存占用。
+    "**/.venv/**": true,
+    "**/build/**": true,
+    "**/rt-thread/**": true
+  },
+
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe", //默认使用项目里的 .venv\Scripts\python.exe
+  //设置编译工具，C/C++标准
+  // "C_Cpp.default.compilerPath": "D:/Toolchains/mingw64/bin/g++.exe",
+  // "C_Cpp.default.cppStandard": "c++17",
+  // "C_Cpp.default.cStandard": "c17",
+  // "C_Cpp.default.intelliSenseMode": "windows-gcc-x64",
+
+  "[markdown]": {
+    "editor.wordWrap": "on" //自动换行，只在markdown文件生效
+  }
+}

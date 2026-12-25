@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="一个只用 HTML、CSS 和 JavaScript 写成的简单待办清单示范。">
+  <meta name="theme-color" content="#182431">
+  <title>今日小清单 · 我的第一个网站</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="今日小站，回到顶部">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>今日小站</span>
+      </a>
+      <span class="pill">HTML · CSS · JS</span>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">DEMO 02 <span aria-hidden="true">/</span> A TINY WEBSITE</p>
+        <h1 id="page-title">把今天，<br>写成一张<span>小清单</span>。</h1>
+        <p class="lead">这是一个只用三个文件的网页：HTML 写内容，CSS 负责好看，JavaScript 让它能真的操作。</p>
+      </section>
+
+      <section class="todo-card" aria-labelledby="todo-title">
+        <header class="todo-head">
+          <div>
+            <p class="todo-kicker">MY TINY LIST</p>
+            <h2 id="todo-title">今天想完成的事</h2>
+          </div>
+          <p class="today" id="today">今天</p>
+        </header>
+
+        <form class="add-form" id="todo-form" novalidate>
+          <label class="sr-only" for="todo-input">添加一件待办</label>
+          <input id="todo-input" name="todo" type="text" maxlength="60" autocomplete="off" placeholder="写下一件小事，比如：读 10 页书…">
+          <button class="add-button" type="submit">添加 <span aria-hidden="true">＋</span></button>
+        </form>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+        <p class="empty-state" id="empty-state" hidden>清单空空的，先写一件小事吧。</p>
+
+        <footer class="todo-foot">
+          <p class="summary" id="summary" aria-live="polite">还有 0 件待办</p>
+          <button class="clear-button" id="clear-completed" type="button">清除已完成</button>
+        </footer>
+      </section>
+
+      <section class="parts" aria-label="三个文件各自负责什么">
+        <article class="part part-html">
+          <span class="part-no">01</span>
+          <h2>HTML</h2>
+          <p>骨架和内容</p>
+          <code>index.html</code>
+        </article>
+        <article class="part part-css">
+          <span class="part-no">02</span>
+          <h2>CSS</h2>
+          <p>颜色、间距和布局</p>
+          <code>style.css</code>
+        </article>
+        <article class="part part-js">
+          <span class="part-no">03</span>
+          <h2>JavaScript</h2>
+          <p>点击、修改、保存</p>
+          <code>script.js</code>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>一个很小的静态页面示范，数据只保存在当前浏览器里。</p>
+      <p>© <span id="year"></span> 今日小站</p>
+    </footer>
+  </div>
+
+  <noscript>
+    <p class="noscript">当前浏览器禁用了 JavaScript：页面能正常阅读，但添加和勾选待办需要启用 JavaScript。</p>
+  </noscript>
+</body>
+</html>

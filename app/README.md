@@ -8,7 +8,7 @@
 
 | 目录 | 内容 |
 |---|---|
-| [toolchains/README.md](toolchains/README.md) | 工具链与开发环境：Python、Git、CMake、Arm GNU Toolchain、RT-Thread Env |
+| [toolchains/README.md](toolchains/README.md) | 工具链与开发环境：Python、Git、CMake、Arm GNU Toolchain、RT-Thread Env，以及 USB 驱动（ST-Link / CH340 等） |
 | [pip-package/README.md](pip-package/README.md) | 用 pip 安装的 Python 包：MuJoCo |
 | [toolkits/README.md](toolkits/README.md) | 工具箱：vscode-profile-sync（VS Code Profile 扩展同步，GUI / 终端两版） |
 | [software-for-windows/README.md](software-for-windows/README.md) | Windows 应用软件：KiCad 等 |
@@ -24,6 +24,7 @@
 | [CMake](toolchains/README.md#cmake) | 3.20 以上（新项目 3.27+） | 生成构建文件（配合 make / VS / Ninja） | 官网 msi 安装包 |
 | [Arm GNU Toolchain](toolchains/README.md#arm-gnu-toolchain) | 13.x rel（arm-none-eabi） | 交叉编译 STM32 等 Cortex-M 裸机程序 | 官方 zip/msi，解压后加 PATH |
 | [RT-Thread Env](toolchains/README.md#rt-thread-env) | Env 2.x（Python 3） | RT-Thread 命令行开发环境：`scons` 编译、`menuconfig` 配置、`pkgs` 装软件包 | 官网下载 Env 工具（绿色包，自带 Python / SCons / GCC） |
+| [USB 驱动（ST-Link / CH340 等）](toolchains/README.md#usb-驱动) | 以官网最新为准 | 调试器、USB 转串口芯片（CH340 / CP210x / FTDI / J-Link 等）的驱动 | 芯片厂商官网下载 |
 | [MuJoCo](pip-package/README.md#mujoco) | PyPI 最新稳定版 | 物理仿真、机器人 / 强化学习 | `pip install mujoco` |
 | [KiCad](software-for-windows/README.md#kicad) | 10.x 稳定版 | 开源 EDA：原理图 + PCB + 封装库 + 3D + SPICE | 官网安装包（或华秋 KiCad 发行版） |
 

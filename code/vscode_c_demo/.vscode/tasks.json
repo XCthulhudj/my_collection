@@ -1,0 +1,17 @@
+{
+    "tasks" : [
+        {
+            "label": "vscode_c_demo_compile",
+            "type": "shell",
+            "command": "echo hello",
+            "options": {
+                "cwd": "${workspaceFolder}/code/vscode_c_demo"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ],
+    "version": "2.0.0"
+}

@@ -293,3 +293,26 @@ arm-none-eabi-gcc --version
 任何一条提示"不是内部或外部命令"，基本都是 **PATH 没配好**：改完 PATH 必须**重开终端**，PowerShell 里也可以先 `$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")` 临时刷新。
 
 pip 包的检查见 [pip-package/README.md](../pip-package/README.md)，KiCad 见 [software-for-windows/README.md](../software-for-windows/README.md)。
+
+---
+
+## USB 驱动
+
+嵌入式开发常用的 USB 驱动，主要分两类：**调试器驱动**（ST-Link、J-Link、DAP-Link）和 **USB 转串口驱动**（CH340、CP210x、FTDI 等）。
+
+> Windows 10/11 插上设备通常会自动通过 Windows Update 装好；设备管理器里对应设备出现黄色感叹号时再手动装。驱动请从芯片厂商官网下载，别用第三方下载站（容易捆绑）。
+
+| 驱动 | 适用设备 | 下载页面 | 说明 |
+|---|---|---|---|
+| STSW-LINK009 | ST-LINK / ST-LINK/V2 / ST-LINK/V2-1 / STLINK-V3 | [ST 官网（中文）](https://www.st.com.cn/zh/development-tools/stsw-link009.html) · [英文页](https://www.st.com/en/development-tools/stsw-link009.html) | ST-LINK 的 Windows USB 驱动，装完重新插拔；设备管理器里能看到 `STLink` 设备且无感叹号 |
+| CH341SER | CH340 / CH341 USB 转串口（开发板、下载器最常见） | [沁恒 WCH 官网](https://www.wch.cn/downloads/CH341SER_EXE.html) · [ZIP 版](https://www.wch.cn/downloads/CH341SER_ZIP.html) | 装完插上模块，设备管理器「端口 (COM 和 LPT)」会出现 `USB-SERIAL CH340 (COMx)`；CH343 / CH9102 等其他型号到 [WCH 驱动下载](https://www.wch.cn/downloads/category/67.html) 选对应的 SER 驱动 |
+| CP210x VCP | CP2102 / CP2104 等 Silicon Labs USB 转串口 | [Silicon Labs 官方](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers) | 页面里选 Windows 的 VCP 驱动（下载可能要填邮箱） |
+| FTDI VCP | FT232R / FT2232 等 FTDI USB 转串口 | [FTDI 官网](https://ftdichip.com/drivers/vcp-drivers/) | 按系统版本选 Windows 驱动 |
+| J-Link | SEGGER J-Link / J-Trace 调试器 | [SEGGER 下载页](https://www.segger.com/downloads/jlink/) | 安装 J-Link Software and Documentation Pack，自带驱动和 J-Link Commander |
+| CMSIS-DAP / DAP-Link | 常见开源 DAP-Link 调试器 | 一般免驱（HID） | Windows 10/11 插上通常直接识别；识别不到先换 USB 口和线，或重刷调试器固件 |
+
+**验证：**
+
+- **ST-Link**：插上后在设备管理器看到 STLink 相关设备、无黄色感叹号；Keil / STM32CubeProgrammer / OpenOCD 能识别到调试器。
+- **CH340**：设备管理器「端口 (COM 和 LPT)」里出现 `USB-SERIAL CH340 (COMx)`；串口助手能打开该 COM 口收发数据。
+- 识别不到时先换一根**能传数据的** USB 线或换个 USB 口（很多线只能充电），再看设备管理器有没有新设备。

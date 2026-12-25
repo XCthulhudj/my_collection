@@ -1,0 +1,27 @@
+root = true
+
+# 使用UTF-8编码
+# 使用Windows换行符CRLF(\r\n)
+# 使用空格缩进，而不是Tab
+# 每级缩进4个空格
+# 文件末尾自动保留一个换行符
+# 保存时删除行尾多余空格
+[*]
+charset = utf-8
+end_of_line = crlf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Markdown 的硬换行靠行尾空格，不能删
+[*.md]
+trim_trailing_whitespace = false
+
+# Makefile 必须 Tab —— 这条能防住最容易踩的坑
+[Makefile]
+indent_style = tab
+
+# JSON / YAML 通常 2 空格
+[*.{json,yml,yaml,html,css,js}]
+indent_size = 2
