@@ -1,6 +1,6 @@
 # VS Code Profile 扩展同步 · GUI 版
 
-窗口版 VS Code Profile 扩展同步工具。把 **Default Profile** 里已经安装的扩展补到所选的自定义 Profile：只补缺失，不删额外扩展，不改设置、快捷键或代码片段。
+窗口版 VS Code Profile 补缺工具。扩展只补 Default 已有而目标缺少的；快捷键只补 Default 的 `keybindings.json` 中目标缺少的规则。都不会覆盖或删除目标已有内容，也不改 settings、代码片段等。
 
 无需安装 Python、Node 或额外的运行库。`vscode-profile-sync-gui.exe` 是单文件 .NET Framework 4.x 启动器（Windows 自带），内嵌脚本并调用 Windows 自带的 Windows PowerShell 5.1 + WinForms；解压即用。同目录的 `.cmd` / `.ps1` 是可见控制台的备用入口。
 
@@ -24,6 +24,27 @@
 & .\vscode-profile-sync-gui.ps1 -CodeCommand code-insiders
 ```
 
+## 快捷键补缺
+
+主窗口右上角有 **「快捷键补缺…」** 按钮，进入快捷键补缺窗口：
+
+1. 窗口会对比 Default Profile 的 `keybindings.json` 和各用户自建 Profile 的 `keybindings.json`。
+2. 清单按 **目标 Profile / 快捷键 / 命令 / 条件 / 备注** 分列显示；点击每行左侧方框勾选（默认全部不勾选），也可以点「全选可补项」或「全部取消」。`条件 / 备注` 列会原样显示 `when` 条件，并标出「带参数」「移除规则」等备注。
+3. 下方 **「已跳过 / 无法读取（请留意）」** 区会用完整句子说明：哪条默认快捷键因为目标里已用同一个按键而没有补入，以及哪个 Profile 的 `keybindings.json` 无法读取（不会修改它）。
+4. 点 **「补入所选…」** 并确认，只把这批勾选的规则追加到对应目标文件；完成后会按 Profile 列出新增条数。
+
+![快捷键补缺窗口（模拟数据）](keybindings-preview.png)
+
+规则：
+
+- **只追加缺失**：只有目标完全没有的快捷键规则才会列为可补。目标已有相同规则会跳过；同一按键在目标里已有别的命令（即使 `when` 不同）视为按键被占用并跳过，不覆盖、不删除。
+- **保留注释/格式**：只把新条目追加到数组末尾，目标原有内容（含注释）保持原样。
+- **写入前备份**：目标 `keybindings.json` 已存在时，备份到 `User\profile-sync-backups\<时间戳>\<profile-location>\keybindings.json`；文件不存在则新建。
+- **写入后复核**：重新解析目标 `keybindings.json`，确认新增规则存在；失败会报告。
+- 如果目标文件在读取后被修改，会取消该 Profile 的写入并提示重新打开快捷键补缺。
+
+快捷键补缺只处理 `keybindings.json`，暂不做 settings、snippets、tasks 等。
+
 ## 界面说明
 
 - **源：** 固定为 Default Profile；顶部会显示 Default 扩展数、自建 Profile 数和缺失合计。
@@ -39,7 +60,7 @@
 ## 与终端版相同的边界
 
 - **单向补缺**：只从 Default Profile 同步到选中的自建 Profile；不反向删除或修改 Default。
-- **不卸载/不改配置**：不改设置、快捷键、代码片段；目标已有额外扩展保持不变。
+- **不卸载/不覆盖**：扩展补缺不卸载目标已有扩展；快捷键补缺只追加缺失规则，不覆盖或删除已有快捷键；不改设置、代码片段。
 - **只列用户自建 Profile**：排除 Default 和 `builtin/` 内置 Profile（如 Agents）。
 - **安装后复核**：每个 Profile 重新执行 `--list-extensions` 核对；即使安装命令退出码为 0，只要扩展仍缺失也会报告为失败。
 - **只处理本机扩展**：WSL、SSH、Dev Container 等远程窗口的扩展不在 `code --list-extensions` 列表中，需分别在远程环境管理。
@@ -55,6 +76,7 @@ vscode-profile-sync-gui/
 ├── vscode-profile-sync-gui.ps1   # WinForms 窗口与交互
 ├── profile-sync-worker.ps1       # 后台扫描、安装、复核进程
 ├── profile-sync-core.ps1         # 共享核心逻辑（必须与主程序放在一起）
+├── keybindings-preview.png       # 快捷键补缺窗口截图（模拟数据）
 ├── preview.png
 └── README.md
 ```

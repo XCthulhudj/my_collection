@@ -10,7 +10,7 @@
 |---|---|
 | [toolchains/README.md](toolchains/README.md) | 工具链与开发环境：Python、Git、CMake、Arm GNU Toolchain、RT-Thread Env，以及 USB 驱动（ST-Link / CH340 等） |
 | [pip-package/README.md](pip-package/README.md) | 用 pip 安装的 Python 包：MuJoCo |
-| [toolkits/README.md](toolkits/README.md) | 工具箱：vscode-profile-sync（VS Code Profile 扩展同步，GUI / 终端两版） |
+| [toolkits/README.md](toolkits/README.md) | 工具箱：vscode-profile-sync（VS Code Profile 扩展与快捷键补缺，GUI / 终端两版） |
 | [software-for-windows/README.md](software-for-windows/README.md) | Windows 应用软件：KiCad 等 |
 | [software-for-linux/README.md](software-for-linux/README.md) | Linux 应用软件（待补） |
 | [software-for-android/README.md](software-for-android/README.md) | Android 应用软件（待补） |

@@ -1,6 +1,6 @@
 # VS Code Profile 扩展同步 · 终端版
 
-把 **Default Profile** 里已经安装的扩展补到其他自定义 Profile。它只安装目标 Profile 缺少的扩展，不卸载目标已有的额外扩展，也不改设置、快捷键或代码片段。
+把 **Default Profile** 里已经安装的扩展补到其他自定义 Profile；也可以按「只补缺」方式补快捷键。扩展补缺只安装目标缺少的扩展；快捷键补缺只把 Default 的 `keybindings.json` 中目标没有的规则追加到目标，不覆盖、不删除目标已有快捷键，也不改设置或代码片段。
 
 这是原始终端工具的便携整理版：菜单、参数和输出行为保持不变；解压后即可直接运行，无需安装 Python、Node 或任何额外组件。`vscode-profile-sync.exe` 是单文件 .NET Framework 4.x 启动器（Windows 自带），内嵌脚本并调用系统自带的 Windows PowerShell 5.1+；同目录的 `.cmd` / `.ps1` 也可以继续使用。
 
@@ -37,6 +37,7 @@
 | `-Yes` | 跳过 `y` 确认，直接安装（适合确认过列表后的批处理） |
 | `-CodeCommand` | 指定 VS Code CLI 命令或完整路径；默认 `code`，可传 `code-insiders` |
 | `-UserDataDir` | 指定 VS Code 的 User 数据目录；一般不用填，工具会自动定位 |
+| `-Keybindings` | 进入快捷键补缺模式：只处理 `keybindings.json`，不动扩展；可与 `-Preview`、`-TargetProfile`、`-AllProfiles`、`-Yes` 组合 |
 
 示例：
 
@@ -53,13 +54,37 @@
 
 > 在 cmd 中传多个目标时，可以写 `"FPGA","esp"`；在 PowerShell 里可以用 `-TargetProfile FPGA,esp`。
 
+## 快捷键补缺
+
+加 `-Keybindings` 后进入快捷键补缺模式（不带它时行为与原来的扩展补缺相同）：
+
+```powershell
+# 只看 Default 的快捷键缺哪些（只读，不写文件）
+.\vscode-profile-sync.ps1 -Keybindings -AllProfiles -Preview
+
+# 给指定 Profile 补快捷键（会先列出将要追加的规则并询问确认）
+.\vscode-profile-sync.ps1 -Keybindings -TargetProfile "esp","ST"
+
+# 直接补，不再询问
+.\vscode-profile-sync.ps1 -Keybindings -AllProfiles -Yes
+```
+
+快捷键补缺规则：
+
+- 只读 Default Profile 的 `keybindings.json`（`User\keybindings.json`）和各用户自建 Profile 的 `User\profiles\<location>\keybindings.json`。
+- 只在目标缺少该规则时追加到目标数组末尾；目标已有完全相同的规则会跳过。
+- 同一按键在目标里已有别的规则（`command` / `when` 不同）视为按键已被占用并跳过，**不覆盖、不删除**目标已有规则。
+- 保留目标原有注释、空白和格式；只给新增条目加必要逗号和缩进。
+- 写入前备份原文件到 `User\profile-sync-backups\<时间戳>\<profile-location>\keybindings.json`；写入后重新解析复核。
+- 某个 Profile 的 `keybindings.json` 解析失败时只在列表中显示读取失败，不影响其他 Profile。
+
 ## 工作原理与边界
 
 - 运行前只读查询 `code --list-extensions`（Default）和 `code --profile <名称> --list-extensions`，通过 `%APPDATA%\Code\User\globalStorage\storage.json` 的 `userDataProfiles` 只读取自定义 Profile 名称；不读取或输出其中的其他配置。
 - 缺失列表 = Default 的扩展 ID 集合 − 目标 Profile 的扩展 ID 集合。已有额外扩展保持不变。
 - 仅在确认后执行 `code --profile "<名称>" --install-extension <扩展ID> --force`；安装完成后重新读取目标列表核实，若仍缺失会报告并非零退出。
 - 只覆盖 VS Code 能通过 CLI 列出的扩展；**WSL、SSH、Dev Container 等远程窗口中的扩展**不在此列表内，需分别在远程环境中管理。
-- 只从 Default 同步到目标 Profile，不反向删除，也不做扩展设置、快捷键或代码片段的跨 Profile 同步。
+- 只从 Default 同步到目标 Profile，不反向删除。扩展补缺不改设置、快捷键或代码片段；快捷键补缺只追加 `keybindings.json` 的缺失规则，不处理 settings、snippets、tasks 等。
 - 安装时使用扩展 ID，不指定旧版本；目标 Profile 获得的是当时 VS Code/Marketplace 提供的版本。安装后如果 VS Code 提示重新加载窗口，请按提示操作。
 - VS Code 稳定版与 Insiders 的 Profile 数据是分开的；使用 `-CodeCommand code-insiders` 时会自动定位对应 User 目录，特殊安装位置可用 `-UserDataDir` 指定。
 

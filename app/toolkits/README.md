@@ -6,4 +6,4 @@
 
 | 工具 | 入口 | 说明 |
 |---|---|---|
-| vscode-profile-sync | [vscode-profile-sync/](vscode-profile-sync/README.md) | VS Code Profile 扩展同步：把 Default Profile 的扩展补到其他自定义 Profile，有 GUI 与终端两版 |
+| vscode-profile-sync | [vscode-profile-sync/](vscode-profile-sync/README.md) | VS Code Profile 扩展与快捷键补缺：把 Default Profile 的扩展、缺失快捷键补到其他自定义 Profile，有 GUI 与终端两版 |

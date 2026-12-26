@@ -1,7 +1,12 @@
 {
 	"folders": [
 		{
-			"path": "D:/Data/Vscode/my_collection"
+			"path": "."
 		}
-	]
+	],
+
+    "settings": {
+        "todo-tree.tree.showBadges": true,
+        "todo-tree.tree.showCountsInTree": true
+    }
 }

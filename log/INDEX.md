@@ -2,6 +2,7 @@
 
 | 日期 | 文件 | 主题 | 状态 |
 |---|---|---|---|
+| 2026-12-26 | [2026-12-26-vscode-profile-sync快捷键补缺.md](2026-12-26-vscode-profile-sync快捷键补缺.md) | vscode-profile-sync 新增快捷键补缺（GUI + 终端） | 已完成 |
 | 2026-12-19 | [2026-12-19-USB驱动笔记.md](2026-12-19-USB驱动笔记.md) | toolchains 笔记补 ST-Link / CH340 等 USB 驱动 | 已完成 |
 | 2026-12-19 | [2026-12-19-toolchains目录改名.md](2026-12-19-toolchains目录改名.md) | app/toolchians 目录改名 toolchains | 已完成 |
 | 2026-12-19 | [2026-12-19-app目录整理与索引.md](2026-12-19-app目录整理与索引.md) | app 目录整理与索引 | 已完成 |

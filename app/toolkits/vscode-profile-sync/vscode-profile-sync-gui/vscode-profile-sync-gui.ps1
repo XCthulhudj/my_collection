@@ -12,6 +12,7 @@ Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
 [System.Windows.Forms.Application]::SetCompatibleTextRenderingDefault($false)
+. (Join-Path $PSScriptRoot 'profile-sync-core.ps1')
 
 $script:Ui = @{}
 $script:App = @{
@@ -354,6 +355,7 @@ function Set-ProfileSyncBusyUi {
 
     Set-ProfileSyncButtonStyle -Button $ui.RefreshButton -Enabled (-not $IsBusy) -Kind Secondary
     Set-ProfileSyncButtonStyle -Button $ui.AdvancedButton -Enabled (-not $IsBusy) -Kind Secondary
+    Set-ProfileSyncButtonStyle -Button $ui.KeybindingsButton -Enabled (-not $IsBusy) -Kind Secondary
     $ui.Grid.Enabled = -not $IsBusy
     Set-ProfileSyncButtonStyle -Button $ui.CloseButton -Enabled (-not $IsBusy) -Kind Secondary
 
@@ -534,6 +536,7 @@ function Complete-ProfileSyncWorker {
     $script:Ui.ProgressBar.Visible = $false
     Set-ProfileSyncButtonStyle -Button $script:Ui.RefreshButton -Enabled $true -Kind Secondary
     Set-ProfileSyncButtonStyle -Button $script:Ui.AdvancedButton -Enabled $true -Kind Secondary
+    Set-ProfileSyncButtonStyle -Button $script:Ui.KeybindingsButton -Enabled $true -Kind Secondary
     $script:Ui.Grid.Enabled = $true
     Set-ProfileSyncButtonStyle -Button $script:Ui.CloseButton -Enabled $true -Kind Secondary
 
@@ -807,6 +810,444 @@ function Show-ProfileSyncSettingsDialog {
     }
 }
 
+function Show-ProfileSyncKeybindingsDialog {
+    if ($script:App.Busy) { return }
+    $pal = $script:Palette
+
+    try {
+        $context = New-ProfileSyncContext -CodeCommand $script:App.CodeCommand -UserDataDir $script:App.UserDataDir
+        $snapshot = Get-ProfileSyncKeybindingsSnapshot -UserDataDir $context.UserDataDir
+    } catch {
+        [void][System.Windows.Forms.MessageBox]::Show(
+            $script:Ui.Form,
+            "无法读取 keybindings.json：`r`n`r`n$($_.Exception.Message)",
+            '快捷键补缺',
+            [System.Windows.Forms.MessageBoxButtons]::OK,
+            [System.Windows.Forms.MessageBoxIcon]::Warning
+        )
+        return
+    }
+
+    if ($snapshot.SourceCount -eq 0) {
+        [void][System.Windows.Forms.MessageBox]::Show(
+            $script:Ui.Form,
+            'Default Profile 没有自定义快捷键，无需补缺。',
+            '快捷键补缺',
+            [System.Windows.Forms.MessageBoxButtons]::OK,
+            [System.Windows.Forms.MessageBoxIcon]::Information
+        )
+        return
+    }
+    if (@($snapshot.Profiles).Count -eq 0) {
+        [void][System.Windows.Forms.MessageBox]::Show(
+            $script:Ui.Form,
+            '没有找到用户自建 Profile。',
+            '快捷键补缺',
+            [System.Windows.Forms.MessageBoxButtons]::OK,
+            [System.Windows.Forms.MessageBoxIcon]::Information
+        )
+        return
+    }
+
+    $missingEntries = @()
+    $conflictLines = @()
+    $errorLines = @()
+    foreach ($profile in @($snapshot.Profiles)) {
+        if (-not [string]::IsNullOrWhiteSpace([string]$profile.Error)) {
+            $errorMessage = [string]$profile.Error
+            if ($errorMessage.IndexOf([string]$profile.Name, [System.StringComparison]::OrdinalIgnoreCase) -lt 0) {
+                $errorMessage = "[$($profile.Name)] $errorMessage"
+            }
+            $errorLines += $errorMessage
+            continue
+        }
+        foreach ($item in @($profile.Missing)) {
+            $rule = $item.Entry
+            $keyText = [string]$item.Key
+            if ([string]::IsNullOrWhiteSpace($keyText)) { $keyText = '(非 Windows 按键)' }
+
+            $commandText = ''
+            $commandProperty = $rule.PSObject.Properties['command']
+            if ($null -ne $commandProperty -and $null -ne $commandProperty.Value) { $commandText = [string]$commandProperty.Value }
+            if ([string]::IsNullOrWhiteSpace($commandText)) { $commandText = '(空命令)' }
+
+            $noteParts = @()
+            $whenProperty = $rule.PSObject.Properties['when']
+            if ($null -ne $whenProperty -and $null -ne $whenProperty.Value) {
+                $whenText = ([string]$whenProperty.Value -replace '\s+', ' ').Trim()
+                if ($whenText.Length -gt 0) { $noteParts += $whenText }
+            }
+            if ($null -ne $rule.PSObject.Properties['args']) { $noteParts += '带参数' }
+            $systemWideProperty = $rule.PSObject.Properties['systemWide']
+            if ($null -ne $systemWideProperty -and $systemWideProperty.Value -eq $true) { $noteParts += '系统级' }
+            if ($commandText.StartsWith('-')) { $noteParts += '移除规则' }
+            $noteText = '—'
+            if ($noteParts.Count -gt 0) { $noteText = $noteParts -join '；' }
+
+            $missingEntries += [pscustomobject]@{
+                Profile     = [string]$profile.Name
+                Location    = [string]$profile.Location
+                Item        = $item
+                KeyText     = $keyText
+                CommandText = $commandText
+                NoteText    = $noteText
+            }
+        }
+        foreach ($conflict in @($profile.Conflicts)) {
+            $otherLabels = @($conflict.ConflictingLabels | Select-Object -First 2)
+            $otherText = $otherLabels -join '；'
+            if (@($conflict.ConflictingLabels).Count -gt 2) { $otherText += '；…' }
+            $conflictCommand = ''
+            $conflictCommandProperty = $conflict.Entry.PSObject.Properties['command']
+            if ($null -ne $conflictCommandProperty -and $null -ne $conflictCommandProperty.Value) {
+                $conflictCommand = [string]$conflictCommandProperty.Value
+            }
+            if ([string]::IsNullOrWhiteSpace($conflictCommand)) { $conflictCommand = $conflict.Label }
+            $conflictLines += "· $($profile.Name)：按键 $($conflict.Key) 在目标里已被别的命令占用，因此不补 $conflictCommand。目标现有：$otherText"
+        }
+    }
+
+    if ($missingEntries.Count -eq 0 -and $conflictLines.Count -eq 0 -and $errorLines.Count -eq 0) {
+        [void][System.Windows.Forms.MessageBox]::Show(
+            $script:Ui.Form,
+            '没有可补的缺失快捷键。',
+            '快捷键补缺',
+            [System.Windows.Forms.MessageBoxButtons]::OK,
+            [System.Windows.Forms.MessageBoxIcon]::Information
+        )
+        return
+    }
+
+    $resolvedUserDataDir = [string]$context.UserDataDir
+    $dialog = [System.Windows.Forms.Form]::new()
+    $dialog.Text = '快捷键补缺'
+    $dialog.ClientSize = [System.Drawing.Size]::new(900, 640)
+    $dialog.MinimumSize = [System.Drawing.Size]::new(880, 560)
+    $dialog.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterParent
+    $dialog.MaximizeBox = $false
+    $dialog.MinimizeBox = $false
+    $dialog.ShowInTaskbar = $false
+    $dialog.BackColor = $pal.Background
+    $dialog.Font = New-ProfileSyncUiFont -Size 9.5
+
+    $root = [System.Windows.Forms.TableLayoutPanel]::new()
+    $root.Dock = [System.Windows.Forms.DockStyle]::Fill
+    $root.ColumnCount = 1
+    $root.RowCount = 3
+    $root.BackColor = $pal.Background
+    $root.Margin = [System.Windows.Forms.Padding]::new(0)
+    $null = $root.ColumnStyles.Add([System.Windows.Forms.ColumnStyle]::new([System.Windows.Forms.SizeType]::Percent, 100))
+    $null = $root.RowStyles.Add([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Absolute, 80))
+    $null = $root.RowStyles.Add([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Percent, 100))
+    $null = $root.RowStyles.Add([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Absolute, 62))
+    $dialog.Controls.Add($root)
+
+    $header = [System.Windows.Forms.Panel]::new()
+    $header.Dock = [System.Windows.Forms.DockStyle]::Fill
+    $header.Margin = [System.Windows.Forms.Padding]::new(0)
+    $header.BackColor = $pal.Surface
+    $root.Controls.Add($header, 0, 0)
+
+    $title = New-ProfileSyncLabel -Text '快捷键补缺' -Size 16 -Bold -Color $pal.Ink
+    $title.Location = [System.Drawing.Point]::new(22, 12)
+    $header.Controls.Add($title)
+
+    $subtitle = New-ProfileSyncLabel -Text '从 Default Profile 补快捷键到其他 Profile：只补缺失，不覆盖已有；同一个按键已被占用时会跳过。' -Size 9.5 -Color $pal.Muted
+    $subtitle.Location = [System.Drawing.Point]::new(24, 46)
+    $header.Controls.Add($subtitle)
+
+    $headerRule = [System.Windows.Forms.Panel]::new()
+    $headerRule.Dock = [System.Windows.Forms.DockStyle]::Bottom
+    $headerRule.Height = 1
+    $headerRule.BackColor = $pal.Border
+    $header.Controls.Add($headerRule)
+
+    $body = [System.Windows.Forms.Panel]::new()
+    $body.Dock = [System.Windows.Forms.DockStyle]::Fill
+    $body.Margin = [System.Windows.Forms.Padding]::new(0)
+    $body.BackColor = $pal.Background
+    $body.Padding = [System.Windows.Forms.Padding]::new(20, 12, 20, 8)
+    $root.Controls.Add($body, 0, 1)
+
+    $bodyLayout = [System.Windows.Forms.TableLayoutPanel]::new()
+    $bodyLayout.Dock = [System.Windows.Forms.DockStyle]::Fill
+    $bodyLayout.ColumnCount = 1
+    $bodyLayout.RowCount = 5
+    $bodyLayout.BackColor = $pal.Background
+    $bodyLayout.Margin = [System.Windows.Forms.Padding]::new(0)
+    $null = $bodyLayout.ColumnStyles.Add([System.Windows.Forms.ColumnStyle]::new([System.Windows.Forms.SizeType]::Percent, 100))
+    $null = $bodyLayout.RowStyles.Add([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Absolute, 44))
+    $null = $bodyLayout.RowStyles.Add([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Absolute, 26))
+    $null = $bodyLayout.RowStyles.Add([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Percent, 100))
+    $null = $bodyLayout.RowStyles.Add([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Absolute, 22))
+    $null = $bodyLayout.RowStyles.Add([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Absolute, 104))
+    $body.Controls.Add($bodyLayout)
+
+    $summaryText = "Default Profile 共 $($snapshot.SourceCount) 条自定义快捷键；当前可补 $($missingEntries.Count) 条。"
+    $extraSummary = @()
+    if ($conflictLines.Count -gt 0) { $extraSummary += "$($conflictLines.Count) 条因按键已被占用而跳过" }
+    if ($errorLines.Count -gt 0) { $extraSummary += "$($errorLines.Count) 个 Profile 的配置文件无法读取" }
+    if ($extraSummary.Count -gt 0) { $summaryText += "`r`n另有 " + ($extraSummary -join '、') + "（详见下方）。" }
+    $summaryLabel = New-ProfileSyncLabel -Text $summaryText -Size 10 -Color $pal.Ink
+    $summaryLabel.Dock = [System.Windows.Forms.DockStyle]::Fill
+    $summaryLabel.TextAlign = [System.Drawing.ContentAlignment]::MiddleLeft
+    $summaryLabel.AutoSize = $false
+    $bodyLayout.Controls.Add($summaryLabel, 0, 0)
+
+    $listTitle = New-ProfileSyncLabel -Text '请勾选要补入的快捷键（点击每行左侧方框；默认都不勾选）' -Size 9.5 -Color $pal.Secondary
+    $listTitle.Dock = [System.Windows.Forms.DockStyle]::Fill
+    $listTitle.TextAlign = [System.Drawing.ContentAlignment]::MiddleLeft
+    $listTitle.AutoSize = $false
+    $bodyLayout.Controls.Add($listTitle, 0, 1)
+
+    $missingList = [System.Windows.Forms.ListView]::new()
+    $missingList.Dock = [System.Windows.Forms.DockStyle]::Fill
+    $missingList.Margin = [System.Windows.Forms.Padding]::new(0, 0, 0, 8)
+    $missingList.View = [System.Windows.Forms.View]::Details
+    $missingList.CheckBoxes = $true
+    $missingList.FullRowSelect = $true
+    $missingList.HideSelection = $false
+    $missingList.MultiSelect = $true
+    $missingList.GridLines = $true
+    $missingList.HeaderStyle = [System.Windows.Forms.ColumnHeaderStyle]::Nonclickable
+    $missingList.ShowItemToolTips = $true
+    $missingList.Font = New-ProfileSyncUiFont -Size 9.5
+    $missingList.BackColor = $pal.Surface
+    $missingList.ForeColor = $pal.Ink
+    $missingList.BorderStyle = [System.Windows.Forms.BorderStyle]::FixedSingle
+    $missingList.AccessibleName = '可补快捷键列表'
+    $null = $missingList.Columns.Add('目标 Profile', 120)
+    $null = $missingList.Columns.Add('快捷键', 135)
+    $null = $missingList.Columns.Add('命令', 350)
+    $null = $missingList.Columns.Add('条件 / 备注', 225)
+    foreach ($missingEntry in $missingEntries) {
+        $listItem = [System.Windows.Forms.ListViewItem]::new([string]$missingEntry.Profile)
+        [void]$listItem.SubItems.Add([string]$missingEntry.KeyText)
+        [void]$listItem.SubItems.Add([string]$missingEntry.CommandText)
+        [void]$listItem.SubItems.Add([string]$missingEntry.NoteText)
+        $listItem.Tag = $missingEntry
+        $listItem.ToolTipText = "快捷键：$($missingEntry.KeyText)`r`n命令：$($missingEntry.CommandText)`r`n条件 / 备注：$($missingEntry.NoteText)"
+        [void]$missingList.Items.Add($listItem)
+    }
+    $bodyLayout.Controls.Add($missingList, 0, 2)
+
+    $noticeLines = @()
+    if ($conflictLines.Count -gt 0) {
+        $noticeLines += '这些默认快捷键不会补入（按键在目标里已被占用）：'
+        $noticeLines += @($conflictLines | Select-Object -First 4)
+        if ($conflictLines.Count -gt 4) { $noticeLines += "· 另有 $($conflictLines.Count - 4) 条按键冲突未列出。" }
+    }
+    if ($errorLines.Count -gt 0) {
+        if ($noticeLines.Count -gt 0) { $noticeLines += '' }
+        $noticeLines += '这些 Profile 的 keybindings.json 无法读取（本次不会修改它）：'
+        $noticeLines += @($errorLines | Select-Object -First 2)
+        if ($errorLines.Count -gt 2) { $noticeLines += "· 另有 $($errorLines.Count - 2) 个读取失败未列出。" }
+    }
+    if ($noticeLines.Count -eq 0) {
+        $noticeLines += '只把缺失的快捷键追加到目标 keybindings.json 的末尾；不会删除或修改目标已有的快捷键。写入前会备份原文件。'
+    }
+    $noticeTitleText = '说明'
+    $noticeTitleColor = $pal.Secondary
+    if ($conflictLines.Count -gt 0 -or $errorLines.Count -gt 0) {
+        $noticeTitleText = '已跳过 / 无法读取（请留意）'
+        $noticeTitleColor = $pal.Amber
+    }
+    $noticeTitle = New-ProfileSyncLabel -Text $noticeTitleText -Size 9.5 -Bold -Color $noticeTitleColor
+    $noticeTitle.Dock = [System.Windows.Forms.DockStyle]::Fill
+    $noticeTitle.TextAlign = [System.Drawing.ContentAlignment]::MiddleLeft
+    $noticeTitle.AutoSize = $false
+    $bodyLayout.Controls.Add($noticeTitle, 0, 3)
+
+    $noticeBox = [System.Windows.Forms.TextBox]::new()
+    $noticeBox.Dock = [System.Windows.Forms.DockStyle]::Fill
+    $noticeBox.Margin = [System.Windows.Forms.Padding]::new(0)
+    $noticeBox.Multiline = $true
+    $noticeBox.ReadOnly = $true
+    $noticeBox.BorderStyle = [System.Windows.Forms.BorderStyle]::FixedSingle
+    $noticeBox.BackColor = $pal.Surface
+    $noticeBox.ForeColor = $pal.Secondary
+    $noticeBox.Font = New-ProfileSyncUiFont -Size 9
+    $noticeBox.ScrollBars = [System.Windows.Forms.ScrollBars]::Vertical
+    $noticeBox.WordWrap = $true
+    $noticeBox.TabStop = $false
+    $noticeBox.AccessibleName = '冲突与说明'
+    $noticeBox.Text = $noticeLines -join "`r`n"
+    $noticeBox.Select(0, 0)
+    $bodyLayout.Controls.Add($noticeBox, 0, 4)
+
+    $footer = [System.Windows.Forms.Panel]::new()
+    $footer.Dock = [System.Windows.Forms.DockStyle]::Fill
+    $footer.Margin = [System.Windows.Forms.Padding]::new(0)
+    $footer.BackColor = $pal.Surface
+    $root.Controls.Add($footer, 0, 2)
+
+    $dialogStatus = New-ProfileSyncLabel -Text "已勾选 0 条，共可补 $($missingEntries.Count) 条" -Size 9.5 -Color $pal.Muted
+    $dialogStatus.Location = [System.Drawing.Point]::new(20, 23)
+    $footer.Controls.Add($dialogStatus)
+
+    $footerFlow = [System.Windows.Forms.FlowLayoutPanel]::new()
+    $footerFlow.Dock = [System.Windows.Forms.DockStyle]::Right
+    $footerFlow.Width = 500
+    $footerFlow.FlowDirection = [System.Windows.Forms.FlowDirection]::RightToLeft
+    $footerFlow.WrapContents = $false
+    $footerFlow.BackColor = $pal.Surface
+    $footerFlow.Padding = [System.Windows.Forms.Padding]::new(0, 13, 18, 0)
+    $footerFlow.Margin = [System.Windows.Forms.Padding]::new(0)
+    $footer.Controls.Add($footerFlow)
+
+    $applyButton = New-ProfileSyncButton -Text '补入所选…' -Width 148 -Kind Primary
+    $applyButton.Margin = [System.Windows.Forms.Padding]::new(8, 0, 0, 0)
+    Set-ProfileSyncButtonStyle -Button $applyButton -Enabled $false -Kind Primary
+    $closeButton = New-ProfileSyncButton -Text '关闭' -Width 86
+    $closeButton.Margin = [System.Windows.Forms.Padding]::new(8, 0, 0, 0)
+    $clearAllButton = New-ProfileSyncButton -Text '全部取消' -Width 96
+    $clearAllButton.Margin = [System.Windows.Forms.Padding]::new(8, 0, 0, 0)
+    $selectAllButton = New-ProfileSyncButton -Text '全选可补项' -Width 104
+    $selectAllButton.Margin = [System.Windows.Forms.Padding]::new(8, 0, 0, 0)
+    $footerFlow.Controls.Add($applyButton)
+    $footerFlow.Controls.Add($closeButton)
+    $footerFlow.Controls.Add($clearAllButton)
+    $footerFlow.Controls.Add($selectAllButton)
+
+    $dialog.CancelButton = $closeButton
+    $dialog.ActiveControl = $missingList
+    $dialog.Add_Shown({ $missingList.Focus() })
+
+    $missingList.Add_ItemChecked({
+        param($sender, $eventArgs)
+        $checkedCount = @($missingList.CheckedItems).Count
+        $dialogStatus.Text = "已勾选 $checkedCount 条，共可补 $($missingEntries.Count) 条"
+        Set-ProfileSyncButtonStyle -Button $applyButton -Enabled ($checkedCount -gt 0) -Kind Primary
+    })
+    $selectAllButton.Add_Click({
+        for ($i = 0; $i -lt $missingList.Items.Count; $i++) { $missingList.Items[$i].Checked = $true }
+        $dialogStatus.Text = "已勾选 $($missingList.Items.Count) 条，共可补 $($missingEntries.Count) 条"
+        Set-ProfileSyncButtonStyle -Button $applyButton -Enabled ($missingList.Items.Count -gt 0) -Kind Primary
+    })
+    $clearAllButton.Add_Click({
+        for ($i = 0; $i -lt $missingList.Items.Count; $i++) { $missingList.Items[$i].Checked = $false }
+        $dialogStatus.Text = "已勾选 0 条，共可补 $($missingEntries.Count) 条"
+        Set-ProfileSyncButtonStyle -Button $applyButton -Enabled $false -Kind Primary
+    })
+    $closeButton.Add_Click({ $dialog.Close() })
+    $applyButton.Add_Click({
+        $selectedIndexes = @()
+        for ($i = 0; $i -lt $missingList.Items.Count; $i++) {
+            if ($missingList.Items[$i].Checked) { $selectedIndexes += $i }
+        }
+        if ($selectedIndexes.Count -eq 0) {
+            [void][System.Windows.Forms.MessageBox]::Show(
+                $dialog,
+                '还没有勾选要补的快捷键。',
+                '快捷键补缺',
+                [System.Windows.Forms.MessageBoxButtons]::OK,
+                [System.Windows.Forms.MessageBoxIcon]::Information
+            )
+            return
+        }
+
+        $itemsByProfile = @{}
+        $locations = @{}
+        $profileOrder = @()
+        foreach ($index in $selectedIndexes) {
+            $selected = $missingEntries[$index]
+            $profileName = [string]$selected.Profile
+            if (-not $itemsByProfile.ContainsKey($profileName)) {
+                $itemsByProfile[$profileName] = @()
+                $locations[$profileName] = [string]$selected.Location
+                $profileOrder += $profileName
+            }
+            $itemsByProfile[$profileName] += $selected.Item
+        }
+
+        $plan = @()
+        $planLines = @()
+        $totalSelected = 0
+        foreach ($profileName in $profileOrder) {
+            $selectedItems = @($itemsByProfile[$profileName])
+            $totalSelected += $selectedItems.Count
+            $planLines += ("  · {0}：{1} 条" -f $profileName, $selectedItems.Count)
+            $plan += [pscustomobject]@{
+                Name     = [string]$profileName
+                Location = [string]$locations[$profileName]
+                Missing  = [object[]]$selectedItems
+            }
+        }
+
+        $confirmText = "即将补入 $totalSelected 条快捷键（只追加，不修改已有快捷键）：`r`n`r`n" + ($planLines -join "`r`n")
+        $confirmText += "`r`n`r`n写入前会自动备份原 keybindings.json。`r`n确认开始补入吗？"
+        $answer = [System.Windows.Forms.MessageBox]::Show(
+            $dialog,
+            $confirmText,
+            '确认补入',
+            [System.Windows.Forms.MessageBoxButtons]::YesNo,
+            [System.Windows.Forms.MessageBoxIcon]::Question,
+            [System.Windows.Forms.MessageBoxDefaultButton]::Button2
+        )
+        if ($answer -ne [System.Windows.Forms.DialogResult]::Yes) { return }
+
+        try {
+            $applyResult = Invoke-ProfileSyncKeybindingsApply -UserDataDir $resolvedUserDataDir -Plan $plan
+        } catch {
+            [void][System.Windows.Forms.MessageBox]::Show(
+                $dialog,
+                "补快捷键时出错：`r`n`r`n$($_.Exception.Message)",
+                '快捷键补缺',
+                [System.Windows.Forms.MessageBoxButtons]::OK,
+                [System.Windows.Forms.MessageBoxIcon]::Warning
+            )
+            return
+        }
+
+        $failedProfiles = @($applyResult.Profiles | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_.Error) })
+        $resultLines = @()
+        if ($applyResult.AddedCount -gt 0) {
+            $resultLines += "已补入 $($applyResult.AddedCount) 条快捷键："
+            foreach ($addedProfile in @($applyResult.Profiles | Where-Object { $_.AddedCount -gt 0 })) {
+                $resultLines += ("  · {0}：{1} 条" -f $addedProfile.Name, $addedProfile.AddedCount)
+            }
+        } else {
+            $resultLines += '没有新增快捷键。'
+        }
+        if ($applyResult.AlreadyCount -gt 0) { $resultLines += "已存在（未重复添加）：$($applyResult.AlreadyCount) 条。" }
+        if ($applyResult.ConflictCount -gt 0) { $resultLines += "按键已被占用（已跳过）：$($applyResult.ConflictCount) 条。" }
+        if ($applyResult.AddedCount -gt 0 -and $failedProfiles.Count -eq 0) {
+            $resultLines += '原有快捷键和注释没有被修改。'
+        }
+        if ($failedProfiles.Count -gt 0) {
+            $resultLines += ''
+            $resultLines += '以下 Profile 未能补入：'
+            foreach ($failedProfile in $failedProfiles) {
+                $resultLines += "$($failedProfile.Name)：$($failedProfile.Error)"
+            }
+        }
+        if (-not [string]::IsNullOrWhiteSpace($applyResult.BackupRoot)) {
+            $resultLines += ''
+            $resultLines += "原文件备份在：`r`n$($applyResult.BackupRoot)"
+        }
+
+        if ($applyResult.Success) {
+            $resultTitle = '快捷键补缺完成'
+            $resultIcon = [System.Windows.Forms.MessageBoxIcon]::Information
+        } else {
+            $resultTitle = '快捷键补缺未完全成功'
+            $resultIcon = [System.Windows.Forms.MessageBoxIcon]::Warning
+        }
+        [void][System.Windows.Forms.MessageBox]::Show(
+            $dialog,
+            ($resultLines -join "`r`n"),
+            $resultTitle,
+            [System.Windows.Forms.MessageBoxButtons]::OK,
+            $resultIcon
+        )
+        $dialog.DialogResult = [System.Windows.Forms.DialogResult]::OK
+        $dialog.Close()
+    })
+
+    [void]$dialog.ShowDialog($script:Ui.Form)
+    $dialog.Dispose()
+}
+
 function Initialize-ProfileSyncUi {
     $ui = $script:Ui
     $pal = $script:Palette
@@ -886,7 +1327,7 @@ function Initialize-ProfileSyncUi {
     $toolbarRight = [System.Windows.Forms.FlowLayoutPanel]::new()
     $toolbarRight.Dock = [System.Windows.Forms.DockStyle]::Right
     $toolbarRight.AutoSize = $false
-    $toolbarRight.Width = 220
+    $toolbarRight.Width = 350
     $toolbarRight.FlowDirection = [System.Windows.Forms.FlowDirection]::RightToLeft
     $toolbarRight.WrapContents = $false
     $toolbarRight.BackColor = $pal.Background
@@ -896,10 +1337,13 @@ function Initialize-ProfileSyncUi {
 
     $refreshButton = New-ProfileSyncButton -Text '刷新列表' -Width 96
     $advancedButton = New-ProfileSyncButton -Text '高级设置' -Width 96
+    $keybindingsButton = New-ProfileSyncButton -Text '快捷键补缺…' -Width 128
     $refreshButton.Margin = [System.Windows.Forms.Padding]::new(8, 0, 0, 0)
     $advancedButton.Margin = [System.Windows.Forms.Padding]::new(8, 0, 0, 0)
+    $keybindingsButton.Margin = [System.Windows.Forms.Padding]::new(8, 0, 0, 0)
     $toolbarRight.Controls.Add($refreshButton)
     $toolbarRight.Controls.Add($advancedButton)
+    $toolbarRight.Controls.Add($keybindingsButton)
 
     $split = [System.Windows.Forms.SplitContainer]::new()
     $split.Orientation = [System.Windows.Forms.Orientation]::Horizontal
@@ -1143,6 +1587,7 @@ function Initialize-ProfileSyncUi {
     $ui.SummaryLabel = $summaryLabel
     $ui.RefreshButton = $refreshButton
     $ui.AdvancedButton = $advancedButton
+    $ui.KeybindingsButton = $keybindingsButton
     $ui.Grid = $grid
     $ui.SelectMissingLink = $selectMissingLink
     $ui.ClearSelectionLink = $clearSelectionLink
@@ -1195,6 +1640,7 @@ function Initialize-ProfileSyncUi {
     })
     $refreshButton.Add_Click({ Start-ProfileSyncScan })
     $advancedButton.Add_Click({ Show-ProfileSyncSettingsDialog })
+    $keybindingsButton.Add_Click({ Show-ProfileSyncKeybindingsDialog })
     $syncButton.Add_Click({ Start-ProfileSyncSelected })
     $stopButton.Add_Click({ Request-ProfileSyncStop })
     $closeButton.Add_Click({ $script:Ui.Form.Close() })
