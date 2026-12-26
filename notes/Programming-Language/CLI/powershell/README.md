@@ -4,6 +4,13 @@
 
 用最常见的 6 个语法写日常的项目构建、清理、复制、环境检查脚本。示例配合 [SCons 示例工程](../scons/example/) 讲解，脚本在 [example/](example/)，已实测运行。
 
+## 文件
+
+| 文件 | 说明 |
+|---|---|
+| [usually-used.md](usually-used.md) | 常用命令速记：`netstat -ano` 查端口占用 / 监听端口 / 指定端口、管道 `\|` |
+| [example/clean.ps1](example/clean.ps1)、[example/clean-whatif.ps1](example/clean-whatif.ps1) | 清理脚本示例（含 `-WhatIf` 预览版） |
+
 ## 0. 两个前提：执行策略与脚本编码
 
 这两个坑不开解决，脚本写了也跑不起来。

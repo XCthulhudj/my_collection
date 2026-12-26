@@ -1,3 +1,7 @@
+# CMD 批处理片段
+
+[← 返回笔记索引](../../../README.md)
+
 ## Get the user's input
 
 > 1. `set /p val=Please enter xxx:` Get one line of input from the keyboard.  

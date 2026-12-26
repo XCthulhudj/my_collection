@@ -34,13 +34,13 @@ notes/
 │   ├── yaml/                      # YAML 语法与常见坑
 │   └── CLI/                       # 命令行 / 构建工具
 │       ├── bash/                  # Shell 常用命令 + Ubuntu 终端命令（apt / dpkg）
-│       ├── cmd/                   # CMD 笔记（空，待补）
+│       ├── cmd/                   # CMD 笔记：set /p、choice、timeout 等批处理片段
 │       ├── CMD_PowerShell_Ubuntu_命令对照表.md  (+.pdf)
 │       ├── cmake/                 # CMake 笔记 + example-basic / example-lib
 │       ├── git/                   # Git 常用命令（PDF + HTML 源）+ 进阶笔记
 │       ├── makefile/              # 基础 + Windows mingw32-make + example-windows
 │       ├── pip/                   # PyPI 镜像源
-│       ├── powershell/            # PowerShell 基础 + example/
+│       ├── powershell/            # PowerShell 基础 + usually-used.md + example/
 │       ├── scons/                 # SCons 写法 + example/
 │       ├── tcl/                   # Tcl 基础 + Vivado 命令
 │       └── vim/                   # Vim 模式、常用按键、最小 vimrc
@@ -53,6 +53,7 @@ notes/
 │   ├── vscode/                    # VS Code 快捷键（空，待补）
 │   └── windows/                   # Windows 使用技巧
 └── Theory-Study/                  # 理论笔记
+    ├── English-words.md           # 常见斜杠符号的英文读法
     ├── Basic-Defination/          # 力、电等基础定义（Electricity 待补）
     ├── Control-Theory/            # 经典 / 现代 / 机械臂 / 轨迹规划 + sim/ MATLAB
     └── Mathematics/               # Practical-Mathematics / Signal-Analysis（待建，尚未建目录）
@@ -83,14 +84,14 @@ notes/
 |---|---|---|
 | Bash | [bash/](Programming-Language/CLI/bash/README.md) | Linux Shell 常用命令速查：重定向与管道、文件、查找过滤（grep / find / sed / awk）、权限、进程、网络、压缩、开发相关命令 |
 | Ubuntu 终端命令 | [bash/terminal-commands.md](Programming-Language/CLI/bash/terminal-commands.md) | apt / dpkg 表格：查看已安装包、安装历史、手动安装的包、两者关系与命令对照 |
-| CMD | [cmd/README.md](Programming-Language/CLI/cmd/README.md) | 空文件（待补） |
+| CMD | [cmd/README.md](Programming-Language/CLI/cmd/README.md) | 批处理小片段：`set /p` 键盘输入、`choice` 选项、`timeout /nobreak` 等待 |
 | CMD / PowerShell / Ubuntu 对照 | [对照表](Programming-Language/CLI/CMD_PowerShell_Ubuntu_命令对照表.md) | cmd / PowerShell / bash 常用命令对照（同目录有 PDF） |
 | Git | [git/](Programming-Language/CLI/git/README.md) | 常用命令速查（PDF + HTML 源）、进阶笔记（分支 / 远程 / fetch-pull-push / log / diff / reset / stash / merge / rebase / cherry-pick / tag）、修改中间的本地提交 |
 | Makefile | [makefile/](Programming-Language/CLI/makefile/README.md) | 学习笔记、Windows `mingw32-make` 实战、可运行示例 `example-windows/` |
 | pip 镜像源 | [pip/](Programming-Language/CLI/pip/README.md) | 常用 PyPI 镜像源、临时 `-i`、永久配置、恢复官方源 |
 | CMake | [cmake/](Programming-Language/CLI/cmake/README.md) | 最小工程、单可执行 / 可执行 + 库两种结构（`example-basic/`、`example-lib/`）、命令与函数速查、常见坑 |
 | SCons | [scons/](Programming-Language/CLI/scons/README.md) | `SConstruct` / `SConscript` 写法、常用 API、增量构建签名、与 Makefile / CMake 对照、示例 `example/` |
-| PowerShell | [powershell/](Programming-Language/CLI/powershell/README.md) | 执行策略与编码、输出 / 判断 / 循环 / 函数 / 删除 / 路径判断、清理脚本示例 `example/` |
+| PowerShell | [powershell/](Programming-Language/CLI/powershell/README.md) | 执行策略与编码、输出 / 判断 / 循环 / 函数 / 删除 / 路径判断、清理脚本示例 `example/`、常用命令速记 `usually-used.md` |
 | Tcl | [tcl/](Programming-Language/CLI/tcl/README.md) | 基本语法、列表与过程、Vivado 常用命令、自动创建 Zynq 工程 |
 | Vim | [vim/](Programming-Language/CLI/vim/README.md) | 三种模式、常用操作、Git 默认编辑器、最小 `~/.vimrc`、与 VS Code 的区别 |
 
@@ -116,13 +117,13 @@ notes/
 |---|---|---|
 | 基础定义 | [Basic-Defination/](Theory-Study/Basic-Defination/) | [Physics.md](Theory-Study/Basic-Defination/Physics.md)：转动惯量、角动量守恒、旋转形式的牛顿第二定律、刚度（配图）；`Electricity.md` 待补 |
 | 控制理论 | [Control-Theory/](Theory-Study/Control-Theory/) | [trajectory-planning.md](Theory-Study/Control-Theory/trajectory-planning.md)：五次多项式、梯形速度、七段 S 曲线、直线 / 圆弧插补、速度前瞻；[sim/](Theory-Study/Control-Theory/sim/README.md) MATLAB 程序与自检；`classic.md`、`modern.md`、`robotic-arm.md` 待补 |
+| 英语 / 符号读法 | [English-words.md](Theory-Study/English-words.md) | 常见斜杠符号的英文读法（Slash / Backslash / Double slash 等） |
 | 数学 | — | `Practical-Mathematics/`、`Signal-Analysis/` 目录待建 |
 
 ## 空占位与待补
 
 | 位置 | 状态 |
 |---|---|
-| `notes/Programming-Language/CLI/cmd/README.md` | 0 字节，待补 |
 | `notes/Shortcut-Key/lceda-pro/README.md` | 0 字节，待补 |
 | `notes/Shortcut-Key/vscode/README.md` | 0 字节，待补 |
 | `notes/Theory-Study/Basic-Defination/Electricity.md` | 0 字节，待补 |

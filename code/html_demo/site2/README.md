@@ -1,3 +1,7 @@
+# site2：网页与 Python http.server 的关系
+
+[← 返回 html_demo](../README.md)
+
 你的网页和 Python 之间不是函数调用（页面代码不会直接调用 `http.server` 里的函数），它们只通过 **HTTP 请求**打交道：Python 的 `http.server` 只负责把静态文件发给浏览器。
 
 以 `site2` 为例，运行 `python -m http.server 8080 --bind 127.0.0.1` 时，Python 的当前目录是 `site2`。整个过程如下：

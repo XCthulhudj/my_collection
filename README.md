@@ -57,7 +57,7 @@
 |---|---|---|
 | Bash | Shell 常用命令速查 | [bash/](notes/Programming-Language/CLI/bash/README.md) |
 | Ubuntu 终端命令 | apt / dpkg 软件包管理（表格） | [bash/terminal-commands.md](notes/Programming-Language/CLI/bash/terminal-commands.md) |
-| CMD | 空文件（待补） | [cmd/README.md](notes/Programming-Language/CLI/cmd/README.md) |
+| CMD | 批处理小片段：`set /p` 输入、`choice` 选项、`timeout` 等待 | [cmd/README.md](notes/Programming-Language/CLI/cmd/README.md) |
 | CMD / PowerShell / Ubuntu 对照 | 三个平台常用命令对照 | [对照表](notes/Programming-Language/CLI/CMD_PowerShell_Ubuntu_命令对照表.md) |
 | Git | 常用命令速查（PDF）与进阶笔记 | [git/](notes/Programming-Language/CLI/git/README.md) |
 | Makefile | 基础语法 + Windows mingw32-make 实战（含可运行示例） | [makefile/](notes/Programming-Language/CLI/makefile/README.md) |
@@ -88,7 +88,7 @@
 
 | 主题 | 内容 | 入口 |
 |---|---|---|
-| 理论笔记 | 控制理论（轨迹规划 + MATLAB 仿真）、基础定义（Physics；Electricity 待补）、数学目录待建 | [Theory-Study/](notes/Theory-Study/README.md) |
+| 理论笔记 | 控制理论（轨迹规划 + MATLAB 仿真）、基础定义（Physics；Electricity 待补）、英语符号读法（English-words.md）、数学目录待建 | [Theory-Study/](notes/Theory-Study/README.md) |
 
 ## 使用建议
 

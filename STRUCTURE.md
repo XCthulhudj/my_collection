@@ -63,13 +63,13 @@ notes/
 │       ├── README.md                # CLI 索引
 │       ├── bash/                    # Shell 常用命令 + Ubuntu 终端命令（apt / dpkg）
 │       │   └── README.md            # bash 目录索引
-│       ├── cmd/                     # CMD 笔记（空，待补）
+│       ├── cmd/                     # CMD 批处理片段（set /p、choice、timeout）
 │       ├── CMD_PowerShell_Ubuntu_命令对照表.md  (+.pdf)
 │       ├── cmake/                   # CMake 笔记 + example-basic / example-lib
 │       ├── git/                     # Git 常用命令（PDF + HTML 源）+ 进阶笔记
 │       ├── makefile/                # 基础 + Windows mingw32-make + example-windows
 │       ├── pip/                     # PyPI 镜像源（临时 -i / 永久配置）
-│       ├── powershell/              # PowerShell 基础 + example/
+│       ├── powershell/              # PowerShell 基础 + usually-used.md + example/
 │       ├── scons/                   # SCons 写法 + example/
 │       ├── tcl/                     # Tcl 基础 + Vivado 命令
 │       └── vim/                     # Vim 模式、常用按键、Git 默认编辑器
@@ -84,6 +84,7 @@ notes/
 │   ├── vscode/                      # VS Code 快捷键（空，待补）
 │   └── windows/                     # Windows 使用技巧
 └── Theory-Study/                    # 理论笔记（入口 README.md）
+    ├── English-words.md              # 常见斜杠符号的英文读法
     ├── Basic-Defination/            # 力、电等基础定义（Electricity 待补）
     ├── Control-Theory/              # 经典 / 现代 / 机械臂 / 轨迹规划，sim/ 放 MATLAB 程序
     └── Mathematics/                 # Practical-Mathematics / Signal-Analysis（待建）
@@ -141,7 +142,6 @@ Python 统一用虚拟环境 `.venv`
 |---|---|
 | `notes/Theory-Study/` | 有 README 入口；轨迹规划有笔记 + `sim/` 下 MATLAB 程序（自带 `selftest_trajectory` 自检）；Physics 有内容；Electricity / classic / modern / robotic-arm 仍是 0 字节占位，Mathematics 目录待建 |
 | `notes/Programming-Language/C_Cplusplus/` | 进行中（C 语法 / 官方库） |
-| `notes/Programming-Language/CLI/cmd/README.md` | 0 字节占位，待补 |
 | `notes/Shortcut-Key/lceda-pro/README.md`、`notes/Shortcut-Key/vscode/README.md` | 0 字节占位，待补 |
 | `app/software-for-linux/`、`app/software-for-android/` | 目前只有 README 占位，还没有软件条目 |
 | `code/simulation/mujoco/src/start_simulation.bat` | 启动脚本路径有误（激活的 `.venv` 位置不对、`examples.test_demo` 源码缺失），已在 `code/simulation/README.md` 记录，待确认后修 |

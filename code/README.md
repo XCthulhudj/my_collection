@@ -5,7 +5,7 @@
 | 目录 | 内容 | 对应笔记 |
 |---|---|---|
 | [cmake_demo/](cmake_demo/) | CMake 示例：C 源码编库（`src/usr_math.c`）+ C++ `main.cpp` 链接，`run.ps1` 一键跑 | [CMake 笔记](../notes/Programming-Language/CLI/cmake/README.md) |
-| [html_demo/](html_demo/) | HTML 示例：`site/index.html`（标题层级、段落与行内元素、语义化容器），直接浏览器打开 | [HTML 笔记](../notes/Programming-Language/html/README.md) |
+| [html_demo/](html_demo/) | HTML 示例：`site/index.html` 基础标签、`site1/` 我的第一个网站、`site2/` 今日小清单（HTML+CSS+JS 待办清单）、`launch.cmd` 本地服务器启动脚本（详见 [html_demo/README.md](html_demo/README.md)） | [HTML 笔记](../notes/Programming-Language/html/README.md) |
 | [makefile_demo/](makefile_demo/) | Windows + `mingw32-make` 示例：多源文件 + 头文件通配（`Makefile`、`main.c`、`src/usr_math.c`） | [Makefile 笔记](../notes/Programming-Language/CLI/makefile/README.md) |
 | [scons_demo/](scons_demo/) | SCons 示例：`SConstruct` + `SConscript`（C 源码编库 + C++ `main.cpp`） | [SCons 笔记](../notes/Programming-Language/CLI/scons/README.md) |
 | [python_demo/](python_demo/) | Python 包结构示例：`package/`（`usr_math.py` 四则运算、`usr_tcp.py` TCP 回显）+ `main.py` 入口 | [Python 笔记](../notes/Programming-Language/python/README.md) |
