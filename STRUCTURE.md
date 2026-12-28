@@ -8,7 +8,7 @@
 
 | 内容 | 位置 | 说明 |
 |---|---|---|
-| 网站收藏 | `websites.md` | 单个文件，按用途分 6 类，顶部有索引 |
+| 网站收藏 | `websites.md` | 单个文件，按用途分 9 类，顶部有索引 |
 | 笔记与教程 | `notes/` | 按大类分目录（How2Use-Software / Programming-Language / Recommended-Configurations / Shortcut-Key / Theory-Study），每个大类与主题目录都有一份 `README.md` 做入口 |
 | 代码示例 | `code/` | 可运行的最小工程：构建工具、Python、VS Code 配置、仿真 |
 | 软件安装记录 | `app/` | 索引在 `README.md`（分类索引 + 速查表），细则在 `toolchains/`、`pip-package/`、`toolkits/`、`software-for-windows/`、`software-for-linux/`、`software-for-android/` |
@@ -20,7 +20,7 @@
 ```text
 my_collection/
 ├── README.md              # 总入口：仓库结构、网站分类、笔记索引、维护约定
-├── websites.md            # 网站收藏（6 类 + 参考文章）
+├── websites.md            # 网站收藏（9 类：硬件 / 机械 / 嵌入式 / 控制 / Linux / 工具 / 代码托管 / AI / 社区）
 ├── STRUCTURE.md           # 本文件：结构说明
 ├── AGENTS.md              # 工作区 AI 约束（顶层规则）
 ├── CONTEXT.md             # 上下文与进度记录模板（从属于 AGENTS.md，是否启用看 AGENTS.md 里的目录设置）

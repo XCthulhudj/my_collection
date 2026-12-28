@@ -3,7 +3,6 @@
     "editorconfig.editorconfig",
     "usernamehw.errorlens",
     "gruntfuggly.todo-tree",
-    "christian-kohler.path-intellisense",
     "aaron-bond.better-comments",
     "oderwat.indent-rainbow",
     "mhutchie.git-graph",
@@ -15,6 +14,5 @@
     "tomoki1207.pdf",
     "mathworks.language-matlab",
     "vscode-icons-team.vscode-icons",
-    "yzhang.markdown-all-in-one"
   ]
 }

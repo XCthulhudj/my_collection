@@ -6,7 +6,7 @@
 
 | 路径 | 说明 |
 |---|---|
-| [websites.md](websites.md) | 网站收藏，按 6 类分节，顶部有快速索引 |
+| [websites.md](websites.md) | 网站收藏，按 9 类分节，顶部有快速索引 |
 | [notes/](notes/README.md) | 笔记与教程：按大类（软件使用 / 编程语言与工具 / 推荐配置 / 快捷键 / 理论笔记）分目录，每个目录有 `README.md` 入口 |
 | [code/](code/README.md) | 代码示例：`cmake_demo`、`html_demo`、`makefile_demo`、`scons_demo`、`python_demo`、`vscode_c_demo`、`simulation`（matlab / mujoco） |
 | [app/](app/README.md) | 软件安装记录（索引）：工具链 [toolchains/](app/toolchains/README.md)、pip 包 [pip-package/](app/pip-package/README.md)、工具箱 [toolkits/](app/toolkits/README.md)、Windows / Linux / Android 应用软件 |
@@ -19,14 +19,17 @@
 
 ## 网站收藏
 
-全部收录在 [websites.md](websites.md)，按以下 6 类组织：
+全部收录在 [websites.md](websites.md)，按以下 9 类组织：
 
 | 分类 | 收录内容 |
 |---|---|
-| 硬件设计与开源硬件 | 开源电子项目、原理图 / PCB、嵌入式 |
-| 机械模型与三维设计 | CAD 模型库、零件与装配体 |
-| 软件与工具资源 | Windows 软件、科研与开发工具 |
-| 代码托管与协作 | GitHub、Gitee、开源项目协作 |
+| 硬件与 PCB | 开源硬件项目、原理图 / PCB、电源与器件、KiCad / EDA |
+| 机械与三维 | CAD 模型库、零件与装配体 |
+| 嵌入式与构建工具 | RT-Thread / QEMU、Makefile、SCons |
+| 控制与机器人 | 倒立摆、轨迹规划、路径规划 |
+| Linux 与 WSL | Ubuntu 入门 / 安装 / 换源、WSL2 |
+| 软件与工具资源 | 软件资源站、部署平台、第三方服务 |
+| 代码托管与协作 | GitHub、Gitee |
 | AI 助手 | 对话式 AI、代码辅助 |
 | 技术学习与社区 | 技术博客、教程、问答 |
 
