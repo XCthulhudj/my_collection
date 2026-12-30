@@ -10,7 +10,7 @@
 | [机械与三维](#机械与三维) | CAD 模型库、机械零件与装配体 |
 | [嵌入式与构建工具](#嵌入式与构建工具) | RT-Thread / QEMU 开发、Makefile、SCons 等构建工具 |
 | [控制与机器人](#控制与机器人) | 倒立摆、轨迹规划、路径规划、运动控制 |
-| [Linux 与 WSL](#linux-与-wsl) | Ubuntu 入门与安装、换源、WSL2 安装与迁移 |
+| [Linux 与 WSL](#linux-与-wsl) | Ubuntu 入门与安装、换源、WSL2 安装与迁移、Python 多环境管理（pyenv） |
 | [软件与工具资源](#软件与工具资源) | 软件资源站、部署平台、第三方服务 |
 | [代码托管与协作](#代码托管与协作) | GitHub、Gitee 等 Git 托管与协作平台 |
 | [AI 助手](#ai-助手) | 对话式 AI、代码辅助 |
@@ -59,7 +59,7 @@
 
 ## Linux 与 WSL
 
-> Ubuntu 入门与安装软件、更换国内镜像源，WSL2 安装与目录迁移。
+> Ubuntu 入门与安装软件、更换国内镜像源，WSL2 安装与目录迁移，Python 多环境管理（pyenv）。
 
 | 名称 | 链接 | 用途 |
 |---|---|---|
@@ -69,6 +69,7 @@
 | WSL2 安装教程（知乎专栏） | <https://zhuanlan.zhihu.com/p/475021546> | Windows 上装 WSL2：开启 WSL 与虚拟机平台（`dism`/`启用或关闭 Windows 功能`）、安装 WSL2 内核更新、用 `wsl --set-default-version 2` 切到 WSL2、装 Linux 发行版并配置，常见报错（虚拟化未开、0x80370102 等）的处理。 |
 | Windows 终极开发环境：WSL2 从零到一实战指南（知乎 · 香生享IT） | <https://zhuanlan.zhihu.com/p/1961718875029758545> | WSL2 入门到实战：概念与轻量级 Hyper-V 原理、Windows 11 下 `wsl --install` 一键安装、`\\wsl$` 与 `/mnt/` 文件互通、VS Code Remote - WSL 开发、localhost 端口转发，以及 `wsl --update` / `--shutdown` / `--status` 日常维护。 |
 | WSL 修改默认安装目录到其他盘（博客园 · 闲云-野鹤） | <https://www.cnblogs.com/tl542475736/p/14855863.html> | 把 WSL 发行版从系统盘迁到其他盘：`wsl -l --all -v` 查分发版 → `wsl --export` 导出为 tar 备份 → `wsl --unregister` 注销 → `wsl --import` 重新导入到目标目录（如 `D:\wsl-ubuntu20.04`）→ `ubuntu2004 config --default-user` 恢复默认登录用户。注意 `--unregister` 会注销原分发版，操作前务必备份。 |
+| Python 多环境管理神器 pyenv（博客园 · doublexi） | <https://www.cnblogs.com/doublexi/p/15786911.html> | Python 多版本解释器与环境管理教程：pyenv 通过把目标解释器路径插到 `PATH` 最前面来切换版本；介绍 git clone / 安装脚本两种安装方式、`pyenv install` 安装指定版本、`pyenv versions` 查看版本、pyenv-virtualenv 管理虚拟环境，并与 venv / virtualenv 做对比。注意：pyenv 不支持 Windows，Windows 可用 pyenv-win 替代。 |
 
 ## 软件与工具资源
 
