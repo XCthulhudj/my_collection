@@ -10,7 +10,7 @@
 |---|---|
 | [Git常用命令速查.pdf](Git常用命令速查.pdf) | 成品，A4 两页，适合打印或手机查看 |
 | [git-cheatsheet.html](git-cheatsheet.html) | 源文件，改样式或内容后重新生成 PDF |
-| [Git命令(进阶).md](Git命令%28进阶%29.md) | 进阶笔记：状态标记、分支管理、远程仓库、Fetch/Pull/Push、Log/Show、Diff、Reset/Restore/Revert、Stash、Merge/Rebase、Cherry-pick、Tag |
+| [Git命令(进阶).md](Git命令%28进阶%29.md) | 进阶笔记：状态标记、分支管理、远程仓库、Fetch/Pull/Push、Log/Show、Diff、Reset/Restore/Revert、Stash、Merge/Rebase、Cherry-pick、Tag、`.gitattributes` 文件属性与常用命令（含 `merge=ours` 保留当前分支版本示例）、git config 各级配置查看 |
 | [修改中间本地提交方法.md](修改中间本地提交方法.md) | 用 `git rebase -i` 修改中间的未推送提交：`reword` 改说明、`edit` 改内容 / 删文件、冲突处理与备份 |
 
 ## 内容结构

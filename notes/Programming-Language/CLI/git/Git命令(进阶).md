@@ -595,6 +595,113 @@ git reset --hard def5678
 
 ---
 
+# **14. .gitattributes 文件属性**
+
+`.gitignore` 管「哪些文件不跟踪」，`.gitattributes` 管「已跟踪的文件用什么属性」（换行符、diff、语言统计、LFS、导出等）。文件放在仓库根目录，写法是「路径模式 + 属性」。
+
+## 常用命令
+
+| 命令 | 作用 |
+|---|---|
+| `git check-attr -a -- file.c` | 查看 `file.c` 上所有生效的属性（来自 `.gitattributes`） |
+| `git check-attr text eol diff -- file.c` | 只看指定的几个属性 |
+| `git check-attr --stdin -a` | 从标准输入读文件路径，批量查看属性（如 `git ls-files \| git check-attr --stdin -a`） |
+| `git ls-files --eol` | 查看所有已跟踪文件在 index / 工作区的换行符状态（`i/lf w/crlf attr/text=auto` 这类） |
+| `git ls-files --eol file.c` | 只查看指定文件的换行符状态 |
+| `git add --renormalize .` | 按最新的 `.gitattributes` 重新规范化已跟踪文件并更新暂存区 |
+| `git config --get core.autocrlf` | 查看全局换行符配置，和 `eol` 规则一起判断 |
+| `git config merge.<名字>.driver <命令>` | 定义 `.gitattributes` 里引用的自定义合并驱动（例如 `merge.ours.driver true`） |
+| `git config --list --show-origin` | 查看所有配置项及其来源文件 |
+| `git diff --check` | 检查空白字符 / 冲突标记问题（提交前检查） |
+
+## 常用属性写法
+
+| 写法 | 作用 |
+|---|---|
+| `* text=auto` | 让 Git 自动判断文本文件并统一换行符 |
+| `*.sh text eol=lf` | Shell 脚本固定用 LF |
+| `*.bat text eol=crlf` | 批处理固定用 CRLF |
+| `*.png binary` | 图片按二进制处理（等价于 `-diff -merge -text`） |
+| `*.vsix filter=lfs diff=lfs merge=lfs -text` | 大文件交给 Git LFS 管理（需先 `git lfs track "*.vsix"`） |
+| `docs/ export-ignore` | `git archive` 打包时不包含 `docs/` |
+| `*.c linguist-language=C` | 让 GitHub 的语言统计按指定语言算 |
+
+## 例：合并时保留当前分支的版本（`merge=ours`）
+
+场景：仓库里有 `dev` 和 `feature` 两个分支，`config.ini` 想在合并进 `dev` 时始终保留 `dev` 的版本（常见于本机配置、板级参数等文件）。
+
+**1. 在项目根目录建 `.gitattributes`：**
+
+```gitattributes
+config.ini merge=ours
+```
+
+`merge=ours` 的意思是：这个文件用名为 `ours` 的合并驱动（`ours` 只是名字，不是 Git 内置行为）。
+
+**2. 定义这个合并驱动：**
+
+```bash
+git config merge.ours.driver true
+```
+
+`true` 表示合并时直接返回成功、不写入新内容，于是当前分支（`dev`）里的 `config.ini` 保持不变。
+
+**配置级别：** 不带 `--global` 时，`git config` 只改当前仓库的 `.git/config`。
+
+| 命令 | 作用范围 | 配置文件 |
+|---|---|---|
+| `git config ...` | 当前仓库 | `.git/config` |
+| `git config --global ...` | 当前用户的所有仓库 | `~/.gitconfig` |
+| `git config --system ...` | 整个系统的所有用户 | Git 安装目录下的配置 |
+
+想全局使用：`git config --global merge.ours.driver true`；查看配置来源：`git config --list --show-origin`。项目专用的驱动用默认的本地配置就行，不必污染全局配置。
+
+**3. 效果：**
+
+| 分支 | `config.ini` |
+|---|---|
+| `dev` | `IP=192.168.1.100`、`PORT=8080` |
+| `feature` | `IP=192.168.1.200`、`PORT=9000` |
+
+在 `dev` 上 `git merge feature` 后，仍保留 `dev` 的 `IP=192.168.1.100`、`PORT=8080`。
+
+**注意：**
+
+- `.gitattributes` 要提交到仓库，队友才拿得到规则；`merge.ours.driver` 是本地 git config，不会随仓库走，队友要各自配（或配 `--global`）。
+- 只对正常的三方合并（两边都改了这个文件）有意义，不能理解成「这个文件永远不会被其他 Git 操作改」：`rebase` / `cherry-pick` 的 ours / theirs 方向与 `merge` 相反，且只有一方改动时 Git 可能直接采用改动、不调用合并驱动。
+
+---
+
+# **15. git config 查看特定级别的配置**
+
+优先级：**local（当前仓库 `.git/config`） > global（当前用户 `~/.gitconfig`） > system（Git 安装目录下的配置）**；命令行的 `-c` 又高于这三层。
+
+## 只看某一层或某一项
+
+| 目的 | 命令 |
+|---|---|
+| 只看当前仓库（local） | `git config --local --list` |
+| 只看当前用户（global） | `git config --global --list` |
+| 只看整个系统（system） | `git config --system --list` |
+| 只看指定的配置文件 | `git config --file <配置文件路径> --list` |
+| 只看全局里的某一项 | `git config --global --get user.name` |
+| 按前缀查全局里的所有 `user.*` | `git config --global --get-regexp '^user\.'` |
+
+## 看生效值和来源
+
+| 目的 | 命令 |
+|---|---|
+| 所有配置合并后的生效值 | `git config --list` |
+| 标注来源文件 | `git config --list --show-origin` |
+| 标注作用范围（system / global / local） | `git config --list --show-scope`（Git 2.26+） |
+| 某项最终生效值 | `git config --get user.email` |
+| 某项来自哪一层、哪个文件 | `git config --show-origin --get user.email` |
+| 某项在所有层的值 | `git config --show-scope --get-all user.email` |
+
+> `git config --get user.name` 是多层合并后的最终值；`git config --global --get user.name` 只看全局层，全局没设就是空。排查「这个配置哪来的」最常用 `git config --list --show-origin`。
+
+---
+
 # <div align="center">[常用指令](#0)</div>
 
 ```bash

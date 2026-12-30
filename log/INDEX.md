@@ -2,6 +2,10 @@
 
 | 日期 | 文件 | 主题 | 状态 |
 |---|---|---|---|
+| 2026-12-26 | [2026-12-26-gitconfig查看笔记.md](2026-12-26-gitconfig查看笔记.md) | Git 进阶笔记补 git config 查看命令 | 已完成 |
+| 2026-12-26 | [2026-12-26-git配置级别笔记.md](2026-12-26-git配置级别笔记.md) | Git 进阶笔记补 git config 三个级别 | 已完成 |
+| 2026-12-26 | [2026-12-26-gitattributes合并驱动示例.md](2026-12-26-gitattributes合并驱动示例.md) | Git 进阶笔记补 merge=ours 示例 | 已完成 |
+| 2026-12-26 | [2026-12-26-gitattributes笔记.md](2026-12-26-gitattributes笔记.md) | Git 进阶笔记补 .gitattributes 命令表 | 已完成 |
 | 2026-12-26 | [2026-12-26-websites重新分类.md](2026-12-26-websites重新分类.md) | websites.md 重新分类（6 类 → 9 类） | 已完成 |
 | 2026-12-26 | [2026-12-26-索引补全.md](2026-12-26-索引补全.md) | 索引检查与补全（html_demo / cmd / powershell / English-words） | 已完成 |
 | 2026-12-26 | [2026-12-26-vscode-profile-sync快捷键补缺.md](2026-12-26-vscode-profile-sync快捷键补缺.md) | vscode-profile-sync 新增快捷键补缺（GUI + 终端） | 已完成 |
