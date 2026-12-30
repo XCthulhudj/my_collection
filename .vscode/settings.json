@@ -19,5 +19,19 @@
 
   "[markdown]": {
     "editor.wordWrap": "on" //自动换行，只在markdown文件生效
+  },
+  "files.exclude": {
+    "**/__pycache__": false,
+    "**/*.o": false,
+    "**/*.obj": false,
+    "**/*.pyc": false,
+    "**/.sconsign.dblite": false
+  },
+  "search.exclude": {
+    "**/build/**": false,
+    "**/packages/**": false,
+    "rtos/**": false,
+    "**/vendor/**": false,
+    "**/upstream/**": false
   }
 }

@@ -2,14 +2,15 @@
 
 [← 返回笔记索引](../../../README.md)
 
-用最常见的 6 个语法写日常的项目构建、清理、复制、环境检查脚本。示例配合 [SCons 示例工程](../scons/example/) 讲解，脚本在 [example/](example/)，已实测运行。
+用最常见的 6 个语法写日常的项目构建、清理、复制、环境检查脚本。示例配合 [SCons 示例工程](../scons/example/) 讲解，脚本在 [examples/](examples/)，已实测运行。
 
 ## 文件
 
 | 文件 | 说明 |
 |---|---|
 | [usually-used.md](usually-used.md) | 常用命令速记：`netstat -ano` 查端口占用 / 监听端口 / 指定端口、管道 `\|` |
-| [example/clean.ps1](example/clean.ps1)、[example/clean-whatif.ps1](example/clean-whatif.ps1) | 清理脚本示例（含 `-WhatIf` 预览版） |
+| [examples/clean.ps1](examples/clean.ps1)、[examples/clean-whatif.ps1](examples/clean-whatif.ps1) | 清理脚本示例（含 `-WhatIf` 预览版） |
+| [examples/open-vscode.ps1](examples/open-vscode.ps1) | 批量执行 `start code` 打开几个常用 VS Code 工作区 |
 
 ## 0. 两个前提：执行策略与脚本编码
 
@@ -224,7 +225,7 @@ else {
 
 ## 7. 综合练习：清理脚本
 
-[example/clean.ps1](example/clean.ps1)：
+[examples/clean.ps1](examples/clean.ps1)：
 
 ```powershell
 function Clean-Dir($dir) {
@@ -264,7 +265,7 @@ Not Found: bin
 Clean completed!
 ```
 
-带安全开关的版本见 [example/clean-whatif.ps1](example/clean-whatif.ps1)，实测预览效果：
+带安全开关的版本见 [examples/clean-whatif.ps1](examples/clean-whatif.ps1)，实测预览效果：
 
 ```text
 $ .\clean-whatif.ps1 -WhatIf

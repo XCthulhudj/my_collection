@@ -58,6 +58,8 @@ notes/
 │   ├── html/                        # HTML 常用标签与用途
 │   ├── mujoco-xml/                  # MJCF 模型标签与属性
 │   ├── python/                      # Python 常用库 + MuJoCo API + 随记（含 picture/）
+│   │   ├── pip/                     # PyPI 镜像源（临时 -i / 永久配置）
+│   │   └── pyenv-linux/             # pyenv 多版本 Python 环境管理
 │   ├── yaml/                        # YAML 语法与常见坑
 │   └── CLI/                         # 命令行 / 构建工具
 │       ├── README.md                # CLI 索引
@@ -67,9 +69,9 @@ notes/
 │       ├── CMD_PowerShell_Ubuntu_命令对照表.md  (+.pdf)
 │       ├── cmake/                   # CMake 笔记 + example-basic / example-lib
 │       ├── git/                     # Git 常用命令（PDF + HTML 源）+ 进阶笔记
-│       ├── makefile/                # 基础 + Windows mingw32-make + example-windows
-│       ├── pip/                     # PyPI 镜像源（临时 -i / 永久配置）
-│       ├── powershell/              # PowerShell 基础 + usually-used.md + example/
+│       ├── makefile/                # 基础 + Windows mingw32-make + example-windows / example-linux
+│       ├── nano/                    # nano 编辑器（空，待补）
+│       ├── powershell/              # PowerShell 基础 + usually-used.md + examples/
 │       ├── scons/                   # SCons 写法 + example/
 │       ├── tcl/                     # Tcl 基础 + Vivado 命令
 │       └── vim/                     # Vim 模式、常用按键、Git 默认编辑器
@@ -98,7 +100,7 @@ notes/
 
 **笔记**：按大类放 `notes/` 下——`How2Use-Software/`（软件使用）、`Programming-Language/`（语言、命令行为主，命令行与构建工具在其中的 `CLI/`）、`Recommended-Configurations/`（推荐配置）、`Shortcut-Key/`（快捷键）、`Theory-Study/`（理论）。每个主题目录里 `README.md` 是入口，正文、生成的 PDF / 图片、示例工程都放同一目录。
 
-**示例工程**：笔记自带的可运行示例用 `example-*/` 命名（如 `cmake/example-basic`、`scons/example`、`makefile/example-windows`）；独立的可运行示例放在 `code/` 下（`cmake_demo`、`html_demo`、`makefile_demo`、`scons_demo`、`python_demo`、`vscode_c_demo`、`simulation/`），入口见 [code/README.md](code/README.md)，各配 `.gitignore` 忽略 `build/`、`bin/` 等产物。
+**示例工程**：笔记自带的可运行示例用 `example-*/` 命名（如 `cmake/example-basic`、`scons/example`、`makefile/example-windows`、`makefile/example-linux`）；独立的可运行示例放在 `code/` 下（`cmake_demo`、`html_demo`、`makefile_demo`、`scons_demo`、`python_demo`、`vscode_c_demo`、`simulation/`），入口见 [code/README.md](code/README.md)，各配 `.gitignore` 忽略 `build/`、`bin/` 等产物。
 
 ## 5. 命名与链接约定
 
@@ -142,6 +144,7 @@ Python 统一用虚拟环境 `.venv`
 |---|---|
 | `notes/Theory-Study/` | 有 README 入口；轨迹规划有笔记 + `sim/` 下 MATLAB 程序（自带 `selftest_trajectory` 自检）；Physics 有内容；Electricity / classic / modern / robotic-arm 仍是 0 字节占位，Mathematics 目录待建 |
 | `notes/Programming-Language/C_Cplusplus/` | 进行中（C 语法 / 官方库） |
+| `notes/Programming-Language/CLI/nano/README.md` | 0 字节占位，待补 |
 | `notes/Shortcut-Key/lceda-pro/README.md`、`notes/Shortcut-Key/vscode/README.md` | 0 字节占位，待补 |
 | `app/software-for-linux/`、`app/software-for-android/` | 目前只有 README 占位，还没有软件条目 |
 | `code/simulation/mujoco/src/start_simulation.bat` | 启动脚本路径有误（激活的 `.venv` 位置不对、`examples.test_demo` 源码缺失），已在 `code/simulation/README.md` 记录，待确认后修 |

@@ -1,5 +1,7 @@
 # <div align="center">pyenv</div>
 
+[← 返回 Python 笔记](../README.md)
+
 > `pyenv` is primarily used to manage Python interpreters, allowing you to handle multiple versions of Python on your system.  
 > It works by placing the path to a chosen interpreter at the beginning of the `PATH` environment variable; this effectively "overrides" any existing Python executables, enabling you to switch between different interpreters.  
 > `pyenv-virtualenv` functions in a similar way: it uses "shims" to manage the paths for commands within each virtual environment.  

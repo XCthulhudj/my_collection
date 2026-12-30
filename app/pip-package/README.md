@@ -2,7 +2,7 @@
 
 [← 返回软件安装记录](../README.md)
 
-记录用 `pip` 安装到项目虚拟环境里的 Python 包。国内镜像源（临时 `-i` 与永久配置）见 [pip 镜像源笔记](../../notes/Programming-Language/CLI/pip/README.md)。
+记录用 `pip` 安装到项目虚拟环境里的 Python 包。国内镜像源（临时 `-i` 与永久配置）见 [pip 镜像源笔记](../../notes/Programming-Language/python/pip/README.md)。
 
 ## 速查表
 

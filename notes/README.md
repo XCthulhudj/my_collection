@@ -31,6 +31,8 @@ notes/
 │   ├── html/                      # HTML 常用标签
 │   ├── mujoco-xml/                # MJCF 模型标签与属性
 │   ├── python/                    # Python 常用库 + MuJoCo API（含 picture/）
+│   │   ├── pip/                   # PyPI 镜像源（临时 -i / 永久配置）
+│   │   └── pyenv-linux/           # pyenv 多版本 Python 环境管理
 │   ├── yaml/                      # YAML 语法与常见坑
 │   └── CLI/                       # 命令行 / 构建工具
 │       ├── bash/                  # Shell 常用命令 + Ubuntu 终端命令（apt / dpkg）
@@ -38,9 +40,9 @@ notes/
 │       ├── CMD_PowerShell_Ubuntu_命令对照表.md  (+.pdf)
 │       ├── cmake/                 # CMake 笔记 + example-basic / example-lib
 │       ├── git/                   # Git 常用命令（PDF + HTML 源）+ 进阶笔记
-│       ├── makefile/              # 基础 + Windows mingw32-make + example-windows
-│       ├── pip/                   # PyPI 镜像源
-│       ├── powershell/            # PowerShell 基础 + usually-used.md + example/
+│       ├── makefile/              # 基础 + Windows mingw32-make + example-windows / example-linux
+│       ├── nano/                  # nano 编辑器（空，待补）
+│       ├── powershell/            # PowerShell 基础 + usually-used.md + examples/
 │       ├── scons/                 # SCons 写法 + example/
 │       ├── tcl/                   # Tcl 基础 + Vivado 命令
 │       └── vim/                   # Vim 模式、常用按键、最小 vimrc
@@ -76,6 +78,8 @@ notes/
 | HTML | [html/](Programming-Language/html/README.md) | 常用标签速查（`span`、`p`、`h1`~`h6`、语义化标签…）与 `div` / `span` 区别 |
 | MuJoCo XML | [mujoco-xml/](Programming-Language/mujoco-xml/README.md) | MJCF 主要标签：`model` / `option`、视觉与材质（texture / mesh）、`default` 继承、`worldbody`、`actuator` 及源码示例 |
 | Python | [python/](Programming-Language/python/README.md) | 常用库索引（math、numpy、pandas、struct、mujoco、OpenCV、PyTorch、socket、requests、threading、json、pathlib、PyQt6…）、MuJoCo API、综合示例（`co2_gantry`）、日常随记；配图在 `picture/` |
+| pip 镜像源 | [pip/](Programming-Language/python/pip/README.md) | 常用 PyPI 镜像源、临时 `-i`、永久配置、恢复官方源 |
+| pyenv（Linux） | [pyenv-linux/](Programming-Language/python/pyenv-linux/README.md) | pyenv 安装、依赖包、`pyenv install`、`pyenv versions`、`pyenv global` / `shell` 等用法 |
 | YAML | [yaml/](Programming-Language/yaml/README.md) | 语法符号速查、三种基本结构、缩进规则、`\|` / `>` 多行字符串、文档分隔、设备树 binding 示例、锚点引用、常见坑、与 JSON 的关系 |
 
 ### 3. 命令行与构建工具（`Programming-Language/CLI/`）
@@ -87,11 +91,11 @@ notes/
 | CMD | [cmd/README.md](Programming-Language/CLI/cmd/README.md) | 批处理小片段：`set /p` 键盘输入、`choice` 选项、`timeout /nobreak` 等待 |
 | CMD / PowerShell / Ubuntu 对照 | [对照表](Programming-Language/CLI/CMD_PowerShell_Ubuntu_命令对照表.md) | cmd / PowerShell / bash 常用命令对照（同目录有 PDF） |
 | Git | [git/](Programming-Language/CLI/git/README.md) | 常用命令速查（PDF + HTML 源）、进阶笔记（分支 / 远程 / fetch-pull-push / log / diff / reset / stash / merge / rebase / cherry-pick / tag）、修改中间的本地提交 |
-| Makefile | [makefile/](Programming-Language/CLI/makefile/README.md) | 学习笔记、Windows `mingw32-make` 实战、可运行示例 `example-windows/` |
-| pip 镜像源 | [pip/](Programming-Language/CLI/pip/README.md) | 常用 PyPI 镜像源、临时 `-i`、永久配置、恢复官方源 |
+| Makefile | [makefile/](Programming-Language/CLI/makefile/README.md) | 学习笔记、Windows `mingw32-make` 实战、可运行示例 `example-windows/` 与 Linux 示例 `example-linux/` |
 | CMake | [cmake/](Programming-Language/CLI/cmake/README.md) | 最小工程、单可执行 / 可执行 + 库两种结构（`example-basic/`、`example-lib/`）、命令与函数速查、常见坑 |
 | SCons | [scons/](Programming-Language/CLI/scons/README.md) | `SConstruct` / `SConscript` 写法、常用 API、增量构建签名、与 Makefile / CMake 对照、示例 `example/` |
-| PowerShell | [powershell/](Programming-Language/CLI/powershell/README.md) | 执行策略与编码、输出 / 判断 / 循环 / 函数 / 删除 / 路径判断、清理脚本示例 `example/`、常用命令速记 `usually-used.md` |
+| nano | [nano/](Programming-Language/CLI/nano/README.md) | 空文件（待补） |
+| PowerShell | [powershell/](Programming-Language/CLI/powershell/README.md) | 执行策略与编码、输出 / 判断 / 循环 / 函数 / 删除 / 路径判断、清理脚本示例 `examples/`、常用命令速记 `usually-used.md` |
 | Tcl | [tcl/](Programming-Language/CLI/tcl/README.md) | 基本语法、列表与过程、Vivado 常用命令、自动创建 Zynq 工程 |
 | Vim | [vim/](Programming-Language/CLI/vim/README.md) | 三种模式、常用操作、Git 默认编辑器、最小 `~/.vimrc`、与 VS Code 的区别 |
 
@@ -124,6 +128,7 @@ notes/
 
 | 位置 | 状态 |
 |---|---|
+| `notes/Programming-Language/CLI/nano/README.md` | 0 字节，待补 |
 | `notes/Shortcut-Key/lceda-pro/README.md` | 0 字节，待补 |
 | `notes/Shortcut-Key/vscode/README.md` | 0 字节，待补 |
 | `notes/Theory-Study/Basic-Defination/Electricity.md` | 0 字节，待补 |

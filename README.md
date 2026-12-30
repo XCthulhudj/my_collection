@@ -27,7 +27,7 @@
 | 机械与三维 | CAD 模型库、零件与装配体 |
 | 嵌入式与构建工具 | RT-Thread / QEMU、Makefile、SCons |
 | 控制与机器人 | 倒立摆、轨迹规划、路径规划 |
-| Linux 与 WSL | Ubuntu 入门 / 安装 / 换源、WSL2 |
+| Linux 与 WSL | Ubuntu 入门 / 安装 / 换源、WSL2、pyenv |
 | 软件与工具资源 | 软件资源站、部署平台、第三方服务 |
 | 代码托管与协作 | GitHub、Gitee |
 | AI 助手 | 对话式 AI、代码辅助 |
@@ -52,6 +52,8 @@
 | HTML | 常用标签与用途 | [html/](notes/Programming-Language/html/README.md) |
 | MuJoCo XML | MJCF 标签与属性写法 | [mujoco-xml/](notes/Programming-Language/mujoco-xml/README.md) |
 | Python | 常用库索引、MuJoCo API、日常随记 | [python/](notes/Programming-Language/python/README.md) |
+| pip 镜像源 | 常用 PyPI 镜像源、临时 `-i` 与永久配置 | [pip/](notes/Programming-Language/python/pip/README.md) |
+| pyenv（Linux） | Python 多版本解释器管理：pyenv 安装、版本切换与常用命令 | [pyenv-linux/](notes/Programming-Language/python/pyenv-linux/README.md) |
 | YAML | 语法符号、缩进、多行字符串、常见坑 | [yaml/](notes/Programming-Language/yaml/README.md) |
 
 ### 命令行与构建工具（`notes/Programming-Language/CLI/`）
@@ -63,13 +65,13 @@
 | CMD | 批处理小片段：`set /p` 输入、`choice` 选项、`timeout` 等待 | [cmd/README.md](notes/Programming-Language/CLI/cmd/README.md) |
 | CMD / PowerShell / Ubuntu 对照 | 三个平台常用命令对照 | [对照表](notes/Programming-Language/CLI/CMD_PowerShell_Ubuntu_命令对照表.md) |
 | Git | 常用命令速查（PDF）与进阶笔记 | [git/](notes/Programming-Language/CLI/git/README.md) |
-| Makefile | 基础语法 + Windows mingw32-make 实战（含可运行示例） | [makefile/](notes/Programming-Language/CLI/makefile/README.md) |
-| pip 镜像源 | 常用 PyPI 镜像源、临时 `-i` 与永久配置 | [pip/](notes/Programming-Language/CLI/pip/README.md) |
+| Makefile | 基础语法 + Windows mingw32-make 实战 / Linux 示例（含可运行示例） | [makefile/](notes/Programming-Language/CLI/makefile/README.md) |
 | CMake | 最小工程、两种常用结构、常用函数与坑（含可运行示例） | [cmake/](notes/Programming-Language/CLI/cmake/README.md) |
 | SCons | SConstruct/SConscript 写法、常用 API、可运行示例 | [scons/](notes/Programming-Language/CLI/scons/README.md) |
-| PowerShell | 输出/判断/循环/函数/删除/路径判断，含 clean.ps1 示例 | [powershell/](notes/Programming-Language/CLI/powershell/README.md) |
+| PowerShell | 输出/判断/循环/函数/删除/路径判断，含 examples/ 脚本示例 | [powershell/](notes/Programming-Language/CLI/powershell/README.md) |
 | Tcl | 基本语法、列表与过程、Vivado 常用命令、常见坑 | [tcl/](notes/Programming-Language/CLI/tcl/README.md) |
 | Vim | 三种模式、常用按键、Git 默认编辑器、最小 vimrc | [vim/](notes/Programming-Language/CLI/vim/README.md) |
+| nano | 空文件（待补） | [nano/](notes/Programming-Language/CLI/nano/README.md) |
 
 ### 推荐配置（`notes/Recommended-Configurations/`）
 

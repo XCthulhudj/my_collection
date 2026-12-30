@@ -16,14 +16,23 @@ Make 是 C/C++ 项目最常见的构建工具，这里放两篇：一篇是基�
 | 目录 | 说明 |
 |---|---|
 | [example-windows/](example-windows/) | 对应 Windows 笔记的完整工程，`mingw32-make` 直接可编（需 g++ 在 PATH） |
+| [example-linux/](example-linux/) | Linux 下 Makefile 示例，`make` 直接可编（需 gcc 在 PATH） |
 
 跑法：
 
 ```powershell
-cd notes\makefile\example-windows
+cd notes\Programming-Language\CLI\makefile\example-windows
 mingw32-make        # 编译
 mingw32-make run    # 编译并运行
 mingw32-make clean  # 清理
+```
+
+Linux 示例（在 `example-linux/` 下）：
+
+```bash
+make        # 编译
+make run    # 编译并运行
+make clean  # 清理
 ```
 
 ## 相关笔记

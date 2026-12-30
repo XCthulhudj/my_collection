@@ -1,5 +1,7 @@
 # <b id="f">Python 常用库学习笔记<sub>[(推荐教程)](https://www.runoob.com/python3/python3-basic-syntax.html)</sub></b>
 
+> 子目录：[pip 镜像源](pip/README.md) · [pyenv（Linux 多环境管理）](pyenv-linux/README.md)
+
 | 类别 | 常用库 | 主要用途 |
 | :---: | :---: | :---: |
 | [数学计算](#1)  | `math`、`numpy`      | 数学运算、矩阵计算 |
